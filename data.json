@@ -1,13 +1,13 @@
 {
-"generatedAt":"2026-11-21T23:17:15Z",
+"generatedAt":"2026-11-28T21:54:32Z",
 "status":{
 "seededAt":"2026-11-21T22:15:00Z",
-"lastRun":"2026-11-21T23:00:00Z",
+"lastRun":"2026-11-22T00:25:00Z",
 "note":"Initial research seeded by Claude on Nov 21-22, 2026",
-"_v":3,
+"_v":4,
 "createdAt":"2026-11-21T22:04:00Z",
-"lastRunResult":"58 checked · 38 changed · 3 new stores · 0 expired",
-"lastRunType":"FULL"
+"lastRunResult":"21 checked · 5 changed · 2 new stores · 0 expired",
+"lastRunType":"QUICK"
 },
 "config":{
 "quickCheck":"every 4 hours (03:18, 07:18, 11:18 Riyadh time and every 4 h after)",
@@ -156,36 +156,59 @@
 "6thstreet.com (redirects to aivi.com)",
 "aritzia.com"
 ]
+},
+{
+"added":2,
+"at":"2026-11-22T00:25:00Z",
+"changed":5,
+"checked":21,
+"expired":0,
+"summary":"21 checked · 5 changed · 2 new stores · 0 expired",
+"type":"QUICK",
+"unreachable":[
+"namshi.com",
+"ounass.sa",
+"al-dawaa.com",
+"stylishop.com",
+"centrepointstores.com",
+"maxfashion.com",
+"vogacloset.com",
+"boutiqaat.com",
+"trendyol.com",
+"hudabeauty.com",
+"nahdionline.com (no readable promo)"
+]
 }
 ],
 "stores":{
 "ulta-beauty":{
-"name":"Ulta Beauty",
-"domain":"ulta.com",
 "category":"makeup",
+"domain":"ulta.com",
 "kind":"retailer",
-"origin":"US",
+"name":"Ulta Beauty",
 "offers":{
+"sa":{
+"promo":"Saudi offer not yet checked",
+"shipping":"Unverified",
+"status":"VERIFYING"
+},
 "us":{
-"status":"UPCOMING",
-"promo":"Black Friday event: up to 50% off select products; BOGO mascara & lip; second wave Tue Nov 24 (Clinique, Estée Lauder, Olaplex 30%)",
 "discount":50,
-"scope":"Select",
-"start":"2026-11-22T02:00:00Z",
 "end":"2026-11-29T05:59:00Z",
+"note":"Online start 8pm CT Nov 21; in stores Nov 22. Cyber Monday online Nov 29–Dec 1.",
+"promo":"Black Friday event: up to 50% off select products; BOGO mascara & lip; second wave Tue Nov 24 (Clinique, Estée Lauder, Olaplex 30%)",
 "salePage":"https://www.ulta.com/promotion/black-friday",
+"scope":"Select",
 "shipping":"US-based",
 "shippingVerified":true,
-"note":"Online start 8pm CT Nov 21; in stores Nov 22. Cyber Monday online Nov 29–Dec 1.",
-"src":"ULTA"
-},
-"sa":{
-"status":"VERIFYING",
-"promo":"Saudi offer not yet checked",
-"shipping":"Unverified"
+"src":"ULTA",
+"start":"2026-11-22T02:00:00Z",
+"status":"UPCOMING",
+"verifiedAt":"2026-11-22T00:25:00Z"
 }
 },
-"_v":2
+"origin":"US",
+"_v":3
 },
 "sephora":{
 "name":"Sephora",
@@ -656,32 +679,33 @@
 "_v":2
 },
 "tarte":{
-"name":"tarte",
-"domain":"tartecosmetics.com",
 "category":"makeup",
+"domain":"tartecosmetics.com",
 "kind":"brand",
-"origin":"US",
+"name":"tarte",
 "offers":{
+"sa":{
+"promo":"Saudi offer not yet checked",
+"shipping":"Unverified",
+"status":"VERIFYING"
+},
 "us":{
-"status":"UPCOMING",
-"promo":"Up to 83% off select items, hot drops from $5; bigger savings from Nov 26",
 "discount":83,
-"scope":"Select",
-"start":"2026-11-22",
 "end":"2026-11-30",
+"note":"Ulta: up to 50% off select tarte makeup. Official page showed a waitlist (not yet live) on Nov 22.",
+"promo":"Up to 83% off select items, hot drops from $5; bigger savings from Nov 26",
 "salePage":"https://tartecosmetics.com/collections/black-friday",
+"scope":"Select",
 "shipping":"US-based",
 "shippingVerified":true,
-"note":"Ulta: up to 50% off select tarte makeup.",
-"src":"TARTE"
-},
-"sa":{
-"status":"VERIFYING",
-"promo":"Saudi offer not yet checked",
-"shipping":"Unverified"
+"src":"TARTE",
+"start":"2026-11-22",
+"status":"UPCOMING",
+"verifiedAt":"2026-11-22T00:25:00Z"
 }
 },
-"_v":2
+"origin":"US",
+"_v":3
 },
 "nyx-professional-makeup":{
 "name":"NYX Professional Makeup",
@@ -4902,12 +4926,24 @@
 "name":"noon",
 "offers":{
 "sa":{
-"note":"noon.com/saudi-en homepage showed no sale text on 2026-11-22; recheck.",
-"promo":"Runs 'Yellow Friday' in KSA (2025: Nov 20–30); 2026 dates not yet confirmed",
+"currency":"SAR",
+"history":[
+{
+"at":"2026-11-22T00:25:00Z",
+"detail":"Yellow Friday Sale link live on noon.com/saudi-en",
+"event":"now live"
+}
+],
+"lastUpdated":"2026-11-22T00:25:00Z",
+"promo":"Yellow Friday Sale running on noon KSA (linked in site navigation); no headline % published on homepage",
+"scope":"Select",
 "shipping":"Saudi-based",
 "shippingVerified":true,
-"src":"NOON",
-"status":"VERIFYING"
+"sourceName":"noon KSA homepage (Yellow Friday Sale link)",
+"sourceType":"official",
+"sourceUrl":"https://www.noon.com/saudi-en/",
+"status":"LIVE",
+"verifiedAt":"2026-11-22T00:25:00Z"
 },
 "us":{
 "promo":"US offer not yet checked",
@@ -4917,7 +4953,7 @@
 },
 "origin":"UAE",
 "saUrl":"https://www.noon.com/saudi-en/",
-"_v":2
+"_v":3
 },
 "faces":{
 "category":"makeup",
@@ -5023,9 +5059,10 @@
 "name":"Level Shoes",
 "offers":{
 "sa":{
-"note":"Couldn't reach levelshoes.com on 2026-11-22.",
+"note":"levelshoes.com/en-sa reached 2026-11-22: no White Friday text on homepage.",
 "promo":"Not yet checked for White Friday 2026",
-"shipping":"Unverified",
+"shipping":"Saudi-based",
+"shippingVerified":true,
 "status":"VERIFYING"
 },
 "us":{
@@ -5035,7 +5072,8 @@
 }
 },
 "origin":"UAE",
-"_v":2
+"saUrl":"https://www.levelshoes.com/en-sa/",
+"_v":3
 },
 "6thstreet":{
 "category":"fashion",
@@ -5044,7 +5082,7 @@
 "name":"6thStreet",
 "offers":{
 "sa":{
-"note":"6thstreet.com/sa-en redirected to aivi.com/sa-en on 2026-11-22; not checked.",
+"note":"6thstreet.com/sa-en now redirects to aivi.com/sa-en (Apparel Group's AIVI); no sale text readable on 2026-11-22.",
 "promo":"Not yet checked for White Friday 2026",
 "shipping":"Unverified",
 "status":"VERIFYING"
@@ -5056,7 +5094,7 @@
 }
 },
 "origin":"UAE",
-"_v":2
+"_v":3
 },
 "styli":{
 "category":"fashion",
@@ -5233,10 +5271,25 @@
 "name":"Zara Saudi",
 "offers":{
 "sa":{
-"note":"Saudi shipping not yet verified.",
-"promo":"Not yet checked for White Friday 2026",
-"shipping":"Unverified",
-"status":"VERIFYING"
+"currency":"SAR",
+"firstSeen":"2026-11-22T00:25:00Z",
+"history":[
+{
+"at":"2026-11-22T00:25:00Z",
+"detail":"Friday 26 special prices on zara.com/sa",
+"event":"new deal found"
+}
+],
+"lastUpdated":"2026-11-22T00:25:00Z",
+"promo":"\"Friday 26\": special prices on seasonal collections (no % published)",
+"scope":"Select",
+"shipping":"Saudi-based",
+"shippingVerified":true,
+"sourceName":"Zara Saudi storefront",
+"sourceType":"official",
+"sourceUrl":"https://www.zara.com/sa/en/",
+"status":"LIVE",
+"verifiedAt":"2026-11-22T00:25:00Z"
 },
 "us":{
 "promo":"US offer not yet checked",
@@ -5245,7 +5298,8 @@
 }
 },
 "origin":"Spain",
-"_v":2
+"saUrl":"https://www.zara.com/sa/en/",
+"_v":3
 },
 "iherb":{
 "category":"skincare",
@@ -5254,19 +5308,58 @@
 "name":"iHerb",
 "offers":{
 "sa":{
-"note":"Saudi shipping not yet verified.",
-"promo":"Not yet checked for White Friday 2026",
-"shipping":"Unverified",
-"status":"VERIFYING"
+"code":"NOVDEAL26",
+"codeVerified":true,
+"currency":"SAR",
+"discount":20,
+"firstSeen":"2026-11-22T00:25:00Z",
+"history":[
+{
+"at":"2026-11-22T00:25:00Z",
+"detail":"Green Friday: 20% off with code NOVDEAL26; 30% with SAIB Visa (min SAR 315)",
+"event":"new deal found"
+}
+],
+"lastUpdated":"2026-11-22T00:25:00Z",
+"note":"Saudi storefront in SAR; free shipping over SAR 150. No end date published.",
+"promo":"Green Friday: 20% off with code NOVDEAL26; 30% off with SAIB Visa cards (min SAR 315, code 30SAIB)",
+"scope":"Select",
+"shipping":"Saudi-based",
+"shippingVerified":true,
+"sourceName":"iHerb Saudi storefront banner",
+"sourceType":"official",
+"sourceUrl":"https://sa.iherb.com/",
+"status":"LIVE",
+"verifiedAt":"2026-11-22T00:25:00Z"
 },
 "us":{
-"promo":"US offer not yet checked",
-"shipping":"Unverified",
-"status":"VERIFYING"
+"code":"BFCMSALE30",
+"codeVerified":true,
+"discount":30,
+"firstSeen":"2026-11-22T00:25:00Z",
+"history":[
+{
+"at":"2026-11-22T00:25:00Z",
+"detail":"Up to 30% off ~20,000 products, code BFCMSALE30",
+"event":"new deal found"
+}
+],
+"lastUpdated":"2026-11-22T00:25:00Z",
+"note":"No dates shown on banner.",
+"promo":"Black Friday sale: up to 30% off ~20,000 products with code BFCMSALE30",
+"scope":"Select",
+"shipping":"US-based",
+"shippingVerified":false,
+"sourceName":"iHerb homepage banner",
+"sourceType":"official",
+"sourceUrl":"https://www.iherb.com/",
+"status":"LIVE",
+"verifiedAt":"2026-11-22T00:25:00Z"
 }
 },
 "origin":"US",
-"_v":2
+"saUrl":"https://sa.iherb.com/",
+"_v":3
 },
 "shein":{
 "category":"fashion",
@@ -5275,19 +5368,46 @@
 "name":"SHEIN",
 "offers":{
 "sa":{
-"note":"Saudi shipping not yet verified.",
-"promo":"Not yet checked for White Friday 2026",
-"shipping":"Unverified",
-"status":"VERIFYING"
+"currency":"SAR",
+"history":[
+{
+"at":"2026-11-22T00:25:00Z",
+"detail":"No White Friday banner on ar.shein.com",
+"event":"not announced yet"
+}
+],
+"lastUpdated":"2026-11-22T00:25:00Z",
+"note":"ar.shein.com (GCC store) states free shipping to Saudi on SAR 99+; only generic flash sales shown.",
+"promo":"No 2026 White Friday offer published as of 2026-11-22",
+"shipping":"Direct to KSA",
+"shippingVerified":true,
+"sourceName":"SHEIN Arabia storefront",
+"sourceType":"official",
+"sourceUrl":"https://ar.shein.com/",
+"status":"NOT_ANNOUNCED",
+"verifiedAt":"2026-11-22T00:25:00Z"
 },
 "us":{
-"promo":"US offer not yet checked",
+"history":[
+{
+"at":"2026-11-22T00:25:00Z",
+"detail":"No Black Friday banner on us.shein.com",
+"event":"not announced yet"
+}
+],
+"lastUpdated":"2026-11-22T00:25:00Z",
+"promo":"No 2026 Black Friday offer published as of 2026-11-22",
 "shipping":"Unverified",
-"status":"VERIFYING"
+"sourceName":"SHEIN US homepage",
+"sourceType":"official",
+"sourceUrl":"https://us.shein.com/",
+"status":"NOT_ANNOUNCED",
+"verifiedAt":"2026-11-22T00:25:00Z"
 }
 },
 "origin":"Singapore",
-"_v":2
+"saUrl":"https://ar.shein.com/",
+"_v":3
 },
 "trendyol":{
 "category":"fashion",
@@ -5296,7 +5416,7 @@
 "name":"Trendyol",
 "offers":{
 "sa":{
-"note":"Saudi shipping not yet verified.",
+"note":"Couldn't reach trendyol.com/en/sa on 2026-11-22.",
 "promo":"Not yet checked for White Friday 2026",
 "shipping":"Unverified",
 "status":"VERIFYING"
@@ -5308,7 +5428,7 @@
 }
 },
 "origin":"Turkey",
-"_v":2
+"_v":3
 },
 "boutiqaat":{
 "category":"makeup",
@@ -5448,6 +5568,71 @@
 },
 "origin":"Japan",
 "url":"https://www.shiseido.com/us/en/",
+"_v":1
+},
+"clarins":{
+"category":"skincare",
+"domain":"clarinsusa.com",
+"kind":"brand",
+"name":"Clarins",
+"offers":{
+"sa":{
+"promo":"Saudi offer not yet checked",
+"shipping":"Unverified",
+"status":"VERIFYING"
+},
+"us":{
+"discount":30,
+"firstSeen":"2026-11-22T00:25:00Z",
+"history":[
+{
+"at":"2026-11-22T00:25:00Z",
+"detail":"Club Clarins early access up to 30% off skincare (coming soon)",
+"event":"new deal found"
+}
+],
+"lastUpdated":"2026-11-22T00:25:00Z",
+"note":"No dates published; early access needs free Club Clarins membership.",
+"promo":"Black Friday 2026 \"coming soon\"; Club Clarins early access: up to 30% off skincare essentials",
+"salePage":"https://www.clarinsusa.com/en/early-access",
+"scope":"Select",
+"shipping":"Ships to US (unverified)",
+"shippingVerified":false,
+"sourceName":"Clarins USA Black Friday early access page",
+"sourceType":"official",
+"sourceUrl":"https://www.clarinsusa.com/en/early-access",
+"status":"UPCOMING",
+"verifiedAt":"2026-11-22T00:25:00Z"
+}
+},
+"origin":"France",
+"url":"https://www.clarinsusa.com/",
+"_v":1
+},
+"cult-beauty":{
+"category":"skincare",
+"domain":"cultbeauty.com",
+"kind":"retailer",
+"name":"Cult Beauty",
+"offers":{
+"sa":{
+"note":"Official delivery page: ships to KSA (standard £6.95, free over £40; DHL priority £36). Site banner on 2026-11-22: 25% off 20 bestselling brands + goody bag with €200 spend — not labelled Black Friday, so not recorded as a BF deal yet. Some brands excluded for KSA (e.g. Charlotte Tilbury, Too Faced).",
+"promo":"Saudi offer not yet checked",
+"shipping":"Direct to KSA",
+"shippingVerified":true,
+"sourceName":"Cult Beauty Saudi delivery page",
+"sourceType":"official",
+"sourceUrl":"https://www.cultbeauty.com/c/info/delivery-information/middle-east/saudi-arabia/",
+"status":"VERIFYING"
+},
+"us":{
+"promo":"US offer not yet checked",
+"shipping":"Unverified",
+"status":"VERIFYING"
+}
+},
+"origin":"UK",
+"url":"https://www.cultbeauty.com/",
 "_v":1
 }
 }
