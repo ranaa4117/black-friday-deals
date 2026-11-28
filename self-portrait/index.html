@@ -424,6 +424,7 @@ nav.tabs .soonlink small{font:300 10px var(--sans);letter-spacing:.08em;text-tra
 .mk-contents ul{padding-left:18px;margin:6px 0}
 .mk-camp{font:400 28px var(--serif);margin:18px 0 10px}.mk-camp small{font-size:16px;font-style:italic;color:var(--stone);margin-inline-start:8px}
 .mk-dates{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:4px 0 18px;font-size:14px}.chip.ok{background:#eaf6ee;border-color:#9fd0ae}
+.orig-btn{display:block;margin-top:10px;border:1px dashed #8a6d3b;color:#5c4519;background:#fbf6ea}.orig-list .orig-btn{margin-top:6px}
 .mk-bfb{background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:44px 20px;margin:6px 0 14px;text-align:center}
 .mk-bfb.cy{background:#3b1667}.mkb-pct{font:400 clamp(40px,7vw,76px)/1 var(--serif);letter-spacing:.02em}.mkb-ar{font-size:20px}
 .mkb-soon{margin-top:10px;font-size:14px;letter-spacing:.16em;border:1px solid rgba(255,255,255,.6);padding:6px 14px}
@@ -604,7 +605,7 @@ const PASS_HASH = "d6f7961e955b42afb04e910ef174ce7b82af4efe180a05605bc68aee28cad
 const REPO = "ranaa4117/black-friday-deals";
 const WORKFLOW = "self-portrait-update.yml";
 const LS = "sp-edit-v1";
-const APP_VERSION = "47";
+const APP_VERSION = "48";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
@@ -778,6 +779,12 @@ const when = iso => iso ? new Date(iso).toLocaleString("en-GB", { timeZone:"Asia
 const ago = iso => { if (!iso) return ""; const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m/60) + " h ago" : Math.round(m/1440) + " days ago"; };
 const img = (src, w) => !src ? "" : /victoriassecret\.com\/p\//.test(src) ? src.replace(/\/p\/\d+x\d+\//, w <= 400 ? "/p/380x507/" : "/p/760x1013/") : /elisabettafranchi\.com/.test(src) ? src.split("?")[0].replace("/on/demandware.static/", "/dw/image/v2/BGQZ_PRD/on/demandware.static/").replace("/dw/image/v2/BGQZ_PRD/dw/image/v2/BGQZ_PRD/", "/dw/image/v2/BGQZ_PRD/") + "?sw=" + w : /macysassets\.com/.test(src) ? src.split("?")[0] + "?wid=" + w + "&fmt=jpeg&qlt=85" : /cdn\.shopify\.com|self-portrait\.com\/cdn|macduggal\.com\/cdn/.test(src) ? src + (src.includes("?") ? "&" : "?") + "width=" + w : src;
 const url = p => p.url || ("https://eu.self-portrait.com/es-es/products/" + p.handle);
+/* Admin only: the exact product page in the original store. Customers never get this button. */
+const ORIG_LABEL = 'View Original Product — <span lang="ar">عرض القطعة في المتجر الأصلي</span>';
+const adminOrigUrl = (u, label) => !OWNER ? "" : /^https:\/\/[^/]+\/./.test(u || "") ? `<a class="guide-btn orig-btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${label || ORIG_LABEL}</a>` : '<p class="warnline" lang="ar">لا يوجد رابط محفوظ لهذه القطعة</p>';
+const adminOrig = (p, v) => !OWNER || !p ? "" : isMacys(p) && !v && (p.variants || []).filter(x => x.url).length > 1
+  ? `<div class="orig-list">${p.variants.filter(x => x.url).map(x => adminOrigUrl(x.url, ORIG_LABEL + " · " + esc(x.color || x.name || ""))).join("")}</div>`
+  : adminOrigUrl((v && v.url) || url(p));
 const img2 = (src, w) => !src ? "" : /cdn\.shopify\.com|self-portrait\.com\/cdn|macduggal\.com\/cdn/.test(src) ? src + (src.includes("?") ? "&" : "?") + "width=" + w : src;
 const plink = p => p._link || "#item-" + p.handle;
 /* Victoria's Secret listings: every available colour is its own card (linked to the style's page with that colour selected) */
@@ -950,9 +957,9 @@ function card(p, showCat){
     ${COSTS() ? `<p class="calc">${eur(p.price)}${spExtra(p) ? " × " + (1 - spExtra(p) / 100).toFixed(2) : ""} × ${rate().toFixed(3)} + ${fmt(extraFor(p))} SAR</p>` : ""}`}
     ${sizesHTML(p)}
     ${!isDress(p) && dims ? `<p class="dims">${esc(dims)}</p>` : ""}
-    ${isVS(p) ? `<a class="guide-btn macys" href="${esc(url(p))}" target="_blank" rel="noopener">View on Victoria's Secret</a>` : isMacys(p) ? `<a class="guide-btn macys" href="${esc(url(p))}" target="_blank" rel="noopener">View on Macy's</a>` : isEF(p) ? `<a class="guide-btn macys" href="${esc(url(p))}" target="_blank" rel="noopener">View on Elisabetta Franchi</a>` : `<button class="guide-btn" data-guide="${esc(p.handle)}">${isDress(p) ? "View size guide" : "View dimensions"}</button>`}
+    ${isVS(p) || isMacys(p) || isEF(p) ? "" : `<button class="guide-btn" data-guide="${esc(p.handle)}">${isDress(p) ? "View size guide" : "View dimensions"}</button>`}
     ${favLine(p)}
-    ${OWNER ? `<div class="acts"><button data-edit="${esc(p.handle)}">Edit</button>${COSTS() && !isMacys(p) && !isEF(p) && !isVS(p) ? `<a href="${esc(url(p))}" target="_blank" rel="noopener">Store page</a>` : ""}</div>` : ""}
+    ${OWNER ? `<div class="acts"><button data-edit="${esc(p.handle)}">Edit</button></div>` : ""}
     ${waLink(p)}
   </article>`;
 }
@@ -1516,12 +1523,12 @@ function viewItem(all, handle){
       <div class="pdp-sizes">${isVS(p) ? "" : isDress(p) ? `<p class="small">${out ? "Sold out in every size" : catOf(p) === "scarves" ? "Size" : isEF(p) ? "Available IT sizes" : isVS(p) && catOf(p) === "slippers" ? "Available sizes (S = US 5–6 · M = 7–8 · L = 9–10 · XL = 11–12)" : isUS(p) ? "Available US sizes" : "Available UK sizes"}</p>${sizesHTML(p)}
         ${!out && isSP(p) && S.settings.sizes.length ? `<p class="small" style="margin-top:8px">${avail.some(s => anyFits(s, S.settings.sizes)) ? "In your size" : "Not available in your saved sizes"}</p>` : ""}`
         : `<p class="small">${out ? "Sold out" : "In stock"}</p>${dims ? `<p class="dims">Dimensions: ${esc(dims)}</p>` : ""}`}
-        ${isVS(p) ? `<a class="guide-btn macys" href="${esc(vsv && vsv.url || url(p))}" target="_blank" rel="noopener">View on Victoria's Secret</a>` : isMacys(p) ? (p.variants && p.variants.length > 1 ? p.variants.map(v => `<a class="guide-btn macys" href="${esc(v.url)}" target="_blank" rel="noopener">View ${esc(v.color)} on Macy's</a>`).join(" ") : `<a class="guide-btn macys" href="${esc(url(p))}" target="_blank" rel="noopener">View on Macy's</a>`) : isEF(p) ? `<a class="guide-btn macys" href="${esc(url(p))}" target="_blank" rel="noopener">View on Elisabetta Franchi</a>` : `<button class="guide-btn" data-guide="${esc(p.handle)}">${isDress(p) ? "View size guide" : "View dimensions"}</button>`}</div>
+        ${isVS(p) || isMacys(p) || isEF(p) ? "" : `<button class="guide-btn" data-guide="${esc(p.handle)}">${isDress(p) ? "View size guide" : "View dimensions"}</button>`}</div>
       <button class="btn ${fav ? "" : "solid"} favbtn" data-fav="${esc(p.handle)}" aria-pressed="${fav}">${fav ? (isDress(p) && favOf(p.handle).size ? "Saved · " + esc(favOf(p.handle).size) + " — change" : "Saved to favorites") : "Save to favorites"}</button>
       ${fav && isDress(p) && favOf(p.handle).size && !favSizeOk(p) ? `<p class="warnline">${esc(favOf(p.handle).size)} is no longer available</p>` : ""}
       ${waLink(p)}
       ${p.details ? (isVS(p) ? `<div class="details" dir="rtl" lang="ar"><h2>الوصف</h2><p>${esc(p.details)}</p></div>` : `<div class="details"><h2>Details</h2><p>${esc(p.details)}</p></div>`) : ""}
-      ${OWNER ? `<div class="acts"><button data-edit="${esc(p.handle)}">Edit</button>${COSTS() && !isMacys(p) && !isEF(p) && !isVS(p) ? `<a href="${esc(url(p))}" target="_blank" rel="noopener">Store page</a>` : ""}</div>` : ""}
+      ${OWNER ? `<div class="acts"><button data-edit="${esc(p.handle)}">Edit</button></div>${adminOrig(p, isVS(p) ? vsv : null)}` : ""}
       <div class="pn">${prev ? `<a href="${plink(prev)}">‹ Previous</a>` : "<span></span>"}${next ? `<a href="${plink(next)}">Next ›</a>` : ""}</div>
     </div>
   </section>
@@ -2183,11 +2190,11 @@ function offerCard(o){
   if (o.onlineOnly) chips.push('<span class="chip" lang="ar">أونلاين فقط</span>');
   if (o.inStoreOnly) chips.push('<span class="chip" lang="ar">في المتاجر فقط</span>');
   const KIND = { sample:"عينات مجانية", gwp:"هدية مع الشراء", points:"نقاط إضافية", subscription:"اشتراك", card:"بطاقة سيفورا", code:"كود خصم", sale:"تخفيض", other:"عرض" };
-  return `<article class="offer" id="of-${esc(o.id)}">${o.image ? `<a class="of-img" href="${esc(o.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(o.image)}" alt="${esc(o.imageAlt)}"></a>` : ""}
+  return `<article class="offer" id="of-${esc(o.id)}">${o.image ? `<span class="of-img"><img loading="lazy" src="${esc(o.image)}" alt="${esc(o.imageAlt)}"></span>` : ""}
     <div class="of-body"><p class="of-kind" lang="ar">${KIND[o.kind] || "عرض"}</p><h4 dir="ltr">${esc(o.title)}</h4>${o.desc ? `<p dir="ltr">${esc(o.desc)}</p>` : ""}
     <div class="chips">${chips.join("")}</div>${o.legal ? `<p class="small muted" dir="ltr">${esc(o.legal)}</p>` : ""}
     ${(o.products || []).length ? `<div class="of-prods">${o.products.slice(0, 6).map(p => `<a href="#mk-${esc(p.id)}" title="${esc(p.brand + " " + p.title)}">${p.image ? `<img loading="lazy" src="${esc(mkImg(p.image, 160))}" alt="${esc(p.title)}">` : esc(p.title)}</a>`).join("")}</div>` : ""}
-    <a class="btn quiet" href="${esc(o.url)}" target="_blank" rel="noopener" lang="ar">تفاصيل العرض في سيفورا</a></div></article>`;
+    ${OWNER ? adminOrigUrl(o.url) : ""}</div></article>`;
 }
 const fmtPT = iso => { try { const d = new Date(iso); return d.toLocaleString("ar-SA-u-nu-latn", { timeZone:"America/Los_Angeles", day:"numeric", month:"long", hour:"numeric", minute:"2-digit" }) + " بتوقيت المحيط الهادئ (" + d.toLocaleString("ar-SA-u-nu-latn", { timeZone:"Asia/Riyadh", day:"numeric", month:"long", hour:"numeric", minute:"2-digit" }) + " بتوقيت الرياض)"; } catch { return iso; } };
 const fmtDay = iso => { try { return new Date(iso).toLocaleDateString("ar-SA-u-nu-latn", { timeZone:"America/Los_Angeles", day:"numeric", month:"long" }); } catch { return iso; } };
@@ -2274,6 +2281,7 @@ function mkItem(id){
     ${vs.length > 1 ? `<fieldset class="mk-shades"><legend lang="ar">الدرجة: <bdi dir="ltr">${esc(v.name)}</bdi></legend>${vs.map((x, i) => `<button data-mkshade="${i}" aria-pressed="${i === k}" ${x.a ? "" : 'class="na"'} dir="ltr" title="${esc(x.name)}${x.a ? "" : " — sold out"}">${esc(x.name)}</button>`).join("")}</fieldset>` : ""}
     ${p.set && (p.contents || []).length ? `<div class="mk-contents"><h4 lang="ar">محتوى المجموعة (${arN(p.items)})</h4><ul dir="ltr">${p.contents.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>` : p.set && p.items ? `<p lang="ar">تحتوي المجموعة على ${arN(p.items)} منتجات.</p>` : ""}
     <a class="wa" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${waSVG}<span lang="ar" dir="rtl">للطلب والاستفسار عبر واتساب</span></a>
+    ${OWNER ? adminOrig(p, v) : ""}
     </div></div>${mkAlsoLike(p)}`;
 }
 /* YOU MAY ALSO LIKE — real products from the catalog: same use first, then what completes it */
