@@ -341,10 +341,12 @@ def main():
 
     # 4) the site is up
     for name, url, must in (("الموقع", "https://raghad-outlet.pages.dev/", "Raghad"),
-                            ("بيانات المنتجات", "https://ranaa4117.github.io/black-friday-deals/self-portrait/data.json", '"products"')):
+                            ("بيانات المنتجات", "https://ranaa4117.github.io/black-friday-deals/self-portrait/data.json", '"products"'),
+                            ("بيانات فكتوريا سيكرت", "https://ranaa4117.github.io/black-friday-deals/self-portrait/vs.json", '"products"'),
+                            ("رقم إصدار الموقع", "https://ranaa4117.github.io/black-friday-deals/self-portrait/version.txt", "")):
         try:
             body = U.fetch(url + ("?t=%d" % time.time()), accept="text/html,application/json")
-            if must not in body:
+            if must not in body or not body.strip():
                 raise RuntimeError("unexpected content")
             F.resolve("site:" + url, "عاد يعمل وتم التحقق.")
         except Exception:  # noqa: BLE001
