@@ -272,14 +272,40 @@ async def rendered_cards(url):
         return cards
 
 
+CATALOGS = ("accessories-catalog", "shoes-catalog", "sleepwear-and-lingerie-catalog", "clothing-catalog")
+CARD_CATALOG = {}   # product id -> the catalog its card on the official slippers page links to (this run)
+
+
+def read_any_catalog(pid, catalog):
+    """The product's own official page. If the stored catalog address shows an empty page ("Buy undefined"),
+    the same product id is tried under the store's other catalogs (the store sometimes re-files a product).
+    Returns (productData, catalog). A 404/410 on the stored address is passed on unchanged (removal rule)."""
+    first = None
+    for cat in [catalog] + [c for c in CATALOGS if c != catalog]:
+        try:
+            return read_page(f"{SITE}/us/vs/{cat}/{pid}", tries=3 if cat == catalog else 1), cat
+        except U.Gone:
+            if cat == catalog:
+                raise
+        except RuntimeError as e:
+            first = first or e
+            if "product data" not in str(e):
+                break
+    raise first
+
+
 def find_slippers():
     """Every product on the official slippers page, checked one by one on its own page: kept when it is a
     Victoria's Secret-branded slipper (not socks, not other brands) with a sale price right now."""
     cards = asyncio.run(rendered_cards(SLIPPERS_PAGE))
     ids = {}
     for c in cards:
-        if c["catalog"] in ("accessories-catalog", "shoes-catalog"):
+        # a slipper may be filed under any of the store's catalogs (e.g. the silk slippers under sleepwear);
+        # the name check below still keeps only real slippers
+        if c["catalog"] in CATALOGS:
             ids.setdefault(c["id"], c["catalog"])
+    CARD_CATALOG.update(ids)
+    print("slippers page cards:", sorted({(c["id"], c["catalog"]) for c in cards}))
     found = {}
     for pid, catalog in ids.items():
         try:
@@ -338,7 +364,7 @@ def main():
         ids = set(meta["slipperIds"]) | set(sl)
         meta["slipperIds"] = sorted(ids)
         for pid in sorted(ids):
-            cat, nm = sl.get(pid) or (old.get("vs-" + pid, {}).get("catalog") or "accessories-catalog", old.get("vs-" + pid, {}).get("title"))
+            cat, nm = sl.get(pid) or (CARD_CATALOG.get(pid) or old.get("vs-" + pid, {}).get("catalog") or "accessories-catalog", old.get("vs-" + pid, {}).get("title"))
             if nm:
                 targets.append((pid, cat, "slippers", nm))
     except Exception as e:  # noqa: BLE001
@@ -352,7 +378,10 @@ def main():
         h = "vs-" + pid
         o = old.get(h)
         try:
-            pd = read_page(f"{SITE}/us/vs/{catalog}/{pid}")
+            if section == "slippers":
+                pd, catalog = read_any_catalog(pid, catalog)
+            else:
+                pd = read_page(f"{SITE}/us/vs/{catalog}/{pid}")
             n, why = build(pid, catalog, section, name, pd)
             if os.environ.get("VS_DEBUG") == "1":
                 GAL[h] = [{"g": g.get("label"), "choice": code, "color": c.get("label"), "images": c.get("images")}
