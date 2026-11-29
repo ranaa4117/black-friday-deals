@@ -1,11 +1,11 @@
 {
- "at": "2026-11-29T11:42:29Z",
+ "at": "2026-11-29T17:42:35Z",
  "results": [
   {
    "n": 1,
    "test": "Black Embellished Mesh Long Sleeve Gown vs its official page",
    "result": "PASS",
-   "detail": "official price $598, label on its page: Extra 25% Off, system status: active, extra 25%"
+   "detail": "official price $400.7, label on its page: Extra 25% Off, system status: active, extra 25%"
   },
   {
    "n": 2,
@@ -41,7 +41,7 @@
    "n": 7,
    "test": "Permanently removed from the official site",
    "result": "PASS",
-   "detail": "«Burgundy Pointelle Knit Midi Dress»: data and official page both 'not found' → kept on 1st check, deleted only after 3 checks over 24h"
+   "detail": "«Cream Cord Lace Bow Midi Dress»: data and official page both 'not found' → kept on 1st check, deleted only after 3 checks over 24h"
   },
   {
    "n": 8,
