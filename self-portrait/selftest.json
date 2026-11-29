@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T17:42:35Z",
+ "at": "2026-11-29T23:38:54Z",
  "results": [
   {
    "n": 1,
@@ -9,9 +9,9 @@
   },
   {
    "n": 2,
-   "test": "Mac Duggal dresses previously marked 'extra ended' (198)",
-   "result": "PASS",
-   "detail": "re-read the 40 most recent: label still shown on 24 (+16 checkout-verify) → the updater gives these their 25% back; truly no label on 0; unreadable 0; e.g. Lilac Sleeveless V Neck Bow Detail Mermaid Gown, Gold Metallic Faux Wrap Spaghetti Strap Gown, Black Floral Embellished Jersey Column Gown, Slate Blue Sequin Draped Sleeve V-Neck Gown"
+   "test": "Mac Duggal dresses previously marked 'extra ended' (0)",
+   "result": "LIMIT",
+   "detail": "re-read the 0 most recent: label still shown on 0 (+0 checkout-verify) → the updater gives these their 25% back; truly no label on 0; unreadable 0"
   },
   {
    "n": 3,
