@@ -1,6 +1,19 @@
 {
  "audits": [
   {
+   "at": "2026-11-30T11:47:57Z",
+   "ok": false,
+   "problems": 3,
+   "fixed": 0,
+   "auto": false,
+   "src": "claude",
+   "notes": [
+    "فحص شامل: كل اختبارات الخصم والحذف ناجحة (5 نجاح، 3 لا يوجد ما يُختبر).",
+    "Self-Portrait وMac Duggal وElisabetta Franchi وفكتوريا سيكرت تعمل وأسعارها مطابقة.",
+    "باقٍ: أسعار Macy's لا تتحدّث (لا إذن بفتح macys.com)، وشبشب Pure Silk Bow صفحته فارغة في المتجر الرسمي."
+   ]
+  },
+  {
    "at": "2026-11-30T11:47:01Z",
    "ok": false,
    "problems": 3,
@@ -292,16 +305,6 @@
   },
   {
    "at": "2026-11-29T11:55:53Z",
-   "ok": false,
-   "problems": 2,
-   "fixed": 0,
-   "auto": true,
-   "notes": [
-    "تمت مقارنة 18 منتجاً مع المتاجر الأصلية؛ روابط غير مؤكدة: 0"
-   ]
-  },
-  {
-   "at": "2026-11-29T11:02:02Z",
    "ok": false,
    "problems": 2,
    "fixed": 0,
