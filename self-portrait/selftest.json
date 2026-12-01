@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T05:40:00Z",
+ "at": "2026-12-01T11:39:58Z",
  "results": [
   {
    "n": 1,
@@ -39,9 +39,9 @@
   },
   {
    "n": 7,
-   "test": "Product missing from the store's data but its official page still exists",
+   "test": "Permanently removed from the official site",
    "result": "PASS",
-   "detail": "«Blue One Shoulder Open Back Chiffon A-Line Gown»: data feed 'not found', official page still there (sold out) → kept, NOT deleted"
+   "detail": "«Cream Satin Flower Midi Dress»: data and official page both 'not found' → kept on 1st check, deleted only after 3 checks over 24h"
   },
   {
    "n": 8,
