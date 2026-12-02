@@ -63,9 +63,36 @@ def page_data(html):
     return None
 
 
+class SoldOut(Exception):
+    """The store's own product data says the whole product is out of stock (no colour or size can be bought)."""
+
+
+def api_sold_out(url, html):
+    """The product page itself loads its data from the store's product API (endpoint 'productPageInstance').
+    When the page arrives without product data ("Buy undefined"), ask that same official API. Returns True only
+    when the API answers for this exact product id with isOutOfStock = true and no colours/sizes left."""
+    pid = re.search(r"/(\d{8,})(?:[?#]|$)", url)
+    if not pid:
+        return False
+    pid = pid.group(1)
+    m = re.search(r'"key":"productPageInstance".*?"version":"(v\d+)","path":"(page/' + pid + r'[^"]*)"', html or "")
+    path = (m.group(1) + "/" + m.group(2).replace("\\u0026", "&")) if m else f"v37/page/{pid}?isWishlistEnabled=true"
+    try:
+        d = json.loads(U.fetch("https://api.victoriassecret.com/products/" + path
+                               + ("&" if "?" in path else "?") + "activeCountry=US&brand=vs&platform=web&isDomestic=true"))
+    except Exception as e:  # noqa: BLE001
+        print("   product API unreadable:", pid, e)
+        return False
+    pr = (d or {}).get("product") or {}
+    sel = pr.get("selectors") or {}
+    empty = not (sel.get("choice") or []) and not ((sel.get("size1") or {}).get("items") or [])
+    return str(pr.get("id")) == pid and pr.get("isOutOfStock") is True and empty
+
+
 def read_page(url, tries=3):
-    """The product's own official page. Returns productData, raises U.Gone on 404/410, RuntimeError when unreadable."""
-    last = None
+    """The product's own official page. Returns productData, raises U.Gone on 404/410, SoldOut when the store's
+    own product data says nothing can be bought, RuntimeError when unreadable."""
+    last, last_html = None, ""
     for i in range(tries):
         try:
             h = U.fetch(url + ("&" if "?" in url else "?") + "_rc=%d" % time.time(), accept="text/html")
@@ -78,6 +105,7 @@ def read_page(url, tries=3):
         pd = page_data(h)
         if pd:
             return pd
+        last_html = h
         t = re.search(r"<title[^>]*>(.*?)</title>", h or "", re.S | re.I)
         last = RuntimeError("page did not include its product data (%d bytes, title: %s)"
                             % (len(h or ""), (t.group(1).strip()[:60] if t else "-")))
@@ -91,6 +119,10 @@ def read_page(url, tries=3):
             return pd
     except Exception as e:  # noqa: BLE001
         print("   browser read failed:", url, e)
+    # Third safe way: the same official product data the page asks for. An empty page together with the store's
+    # own "isOutOfStock" answer means the product is completely sold out (kept on the site as unavailable).
+    if last_html and api_sold_out(url, last_html):
+        raise SoldOut("the store's own product data says it is sold out in every colour and size")
     raise RuntimeError(str(last))
 
 
@@ -399,6 +431,27 @@ def main():
                     continue
                 out.append(dict(o, status="unavailable", goneChecks=checks))
             print("  not found:", pid, name)
+            continue
+        except SoldOut as e:
+            # Sold out is never a removal and never ends a discount: keep the record and its last confirmed prices,
+            # mark every colour and size as not available (status "unavailable" = how a fully sold-out product shows).
+            print("  sold out:", pid, name, e)
+            if o:
+                n = json.loads(json.dumps(o))
+                for v in n.get("variants", []):
+                    v["a"] = False
+                    for r in v.get("sizes", []):
+                        r["a"] = False
+                for r in n.get("sizes", []):
+                    r["a"] = False
+                n.update(status="unavailable", soldOutAt=o.get("soldOutAt") or ts, checkedAt=ts)
+                n.pop("verifyFail", None)
+                if n.get("discPct"):
+                    n["promoStatus"] = "unverified"   # price can't be read while sold out; discount is not ended
+                if o.get("status") != "unavailable":
+                    n["lastChanged"], n["changes"] = ts, ["Sold out at the store (all colours and sizes)"]
+                    items.append(U.change_item(n, n["changes"], o))
+                out.append(n)
             continue
         except Exception as e:  # noqa: BLE001
             meta["errors"].append(f"{name}: {e}")
