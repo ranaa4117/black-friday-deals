@@ -1,10 +1,10 @@
 {
- "at": "2026-12-03T11:45:07Z",
+ "at": "2026-12-03T11:56:08Z",
  "results": [
   {
    "n": 1,
    "test": "Black Embellished Mesh Long Sleeve Gown vs its official page",
-   "result": "FAIL",
+   "result": "PASS",
    "detail": "official price $598, label on its page: none, system status: none, extra 0%"
   },
   {
@@ -22,8 +22,8 @@
   {
    "n": 4,
    "test": "Discount returns",
-   "result": "FAIL",
-   "detail": "previous status expired → live label found → expired 0% at once"
+   "result": "LIMIT",
+   "detail": "the official store shows no extra-% label right now — nothing to test against"
   },
   {
    "n": 5,
@@ -34,8 +34,8 @@
   {
    "n": 6,
    "test": "Out of stock but still on the official site",
-   "result": "LIMIT",
-   "detail": "no fully sold-out product found to test"
+   "result": "FAIL",
+   "detail": "«Nude Multi Embellished Floral Detail A Line Gown»: official page found, every size sold out → kept on the site (not deleted)"
   },
   {
    "n": 7,
@@ -48,6 +48,12 @@
    "test": "Deletion timing rule",
    "result": "PASS",
    "detail": "1 check → kept; 3 checks within 10h → kept; 3 checks over 25h (+ official page gone) → deleted"
+  },
+  {
+   "n": 9,
+   "test": "Product page unreadable / redirected (copied record)",
+   "result": "PASS",
+   "detail": "«Nude Multi Embellished Floral Detail A Line Gown»: last check active/25% → page not readable → unverified/25%"
   }
  ]
 }
