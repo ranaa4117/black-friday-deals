@@ -620,7 +620,7 @@ const PASS_HASH = "d6f7961e955b42afb04e910ef174ce7b82af4efe180a05605bc68aee28cad
 const REPO = "ranaa4117/black-friday-deals";
 const WORKFLOW = "self-portrait-update.yml";
 const LS = "sp-edit-v1";
-const APP_VERSION = "55";
+const APP_VERSION = "56";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
@@ -2572,7 +2572,7 @@ async function sgFonts(){
    Drawn as two runs (Arabic right, number left) so the number is never re-ordered by right-to-left text. */
 const SG_CONTACT_AR = "للطلبات والتواصل", SG_CONTACT_NUM = "+966 59 404 8036";
 function sgContact(x){
-  const y = 1590, gap = 16;
+  const y = 1612, gap = 16;
   x.save(); x.direction = "rtl"; x.font = `500 36px Tajawal, "Noto Naskh Arabic", "Geeza Pro", Arial, sans-serif`; const aw = x.measureText(SG_CONTACT_AR).width;
   x.direction = "ltr"; x.font = `400 36px ${SG_SANS}`; const nw = x.measureText(SG_CONTACT_NUM).width;
   const total = aw + gap + nw, left = SG_W / 2 - total / 2;
