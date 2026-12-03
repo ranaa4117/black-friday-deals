@@ -245,7 +245,23 @@ jobs:
           touch self-portrait/changes.json self-portrait/selftest.json self-portrait/ef_verify.json self-portrait/vs.json self-portrait/mk_brands.json self-portrait/mk_more.json self-portrait/makeup.json; mkdir -p self-portrait/snap self-portrait/snapimg; git add -A self-portrait/snap self-portrait/snapimg;  git add self-portrait/data.json self-portrait/more.json self-portrait/full.json self-portrait/sitemap.xml self-portrait/audit.json self-portrait/changes.json self-portrait/fixes.json self-portrait/selftest.json self-portrait/ef_verify.json self-portrait/vs.json self-portrait/mk_brands.json self-portrait/mk_more.json self-portrait/makeup.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Self-Portrait sale check $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do git pull --rebase --autostash -X theirs origin main && git push && exit 0; sleep 5; done
+          for i in 1 2 3; do
+            if git pull --rebase --autostash -X theirs origin main; then git push && exit 0
+            else
+              # Another update replaced the same generated Snapchat images meanwhile (rename/delete can't be merged):
+              # keep this run's images; tools/vs_snap.py removes any leftover old ones on the next run.
+              ok=1; n=0
+              while [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; do
+                n=$((n+1)); [ "$n" -le 10 ] || { ok=0; break; }
+                for d in self-portrait/snap self-portrait/snapimg; do [ ! -d "$d" ] || git add -A "$d"; done
+                if [ -n "$(git diff --name-only --diff-filter=U)" ]; then ok=0; break; fi
+                GIT_EDITOR=true git rebase --continue || [ -z "$(git diff --name-only --diff-filter=U)" ] || { ok=0; break; }
+              done
+              if [ "$ok" = "1" ]; then git push && exit 0; fi
+              git rebase --abort 2>/dev/null || true
+            fi
+            sleep 5
+          done
           exit 1
       - name: Record a failed update for the Admin page
         if: failure()
