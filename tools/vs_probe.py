@@ -60,25 +60,51 @@ for i, l in enumerate(("/us/vs/sleepwear/pajamas", "/us/vs/sleepwear", "/us/offe
     ctx(t, l, 20)
     time.sleep(2)
 
-# The pajama offer: its official details text and the products its own collection page lists.
-import asyncio
-import vs_update as V
-allpages = "".join(open(f"/tmp/vs/{f}", errors="ignore").read() for f in os.listdir("/tmp/vs") if f.endswith(".html"))
-overlays = sorted(set(re.findall(r'(/us/overlay/[^"?]*(?:bogo|pj|pajama|sleep|offer|details)[^"?]*)', allpages, re.I)))
-print("overlays:", overlays)
-for i, o in enumerate(overlays[:10]):
-    t = get(SITE + o + "?brand=vs", f"overlay_{i}.html")
-    txt = re.sub(r"<[^>]+>", " ", t)
-    for s in re.findall(r'"text":"([^"]{6,})"', t):
-        print("   [overlay %s] %s" % (o, s[:600]))
-    m = re.search(r"(?is)(buy one.{0,1500})", txt)
-    if m:
-        print("   [overlay text]", re.sub(r"\s+", " ", m.group(1))[:1500])
-for page in ("/us/vs/sleepwear/offer?brand=vs",):
-    try:
-        cards = asyncio.run(V.rendered_cards(SITE + page))
-        print("offer collection", page, len(cards), "cards")
-        for c in cards:
-            print("   card", c["id"], c["catalog"], "|", c["text"][:160])
-    except Exception as e:  # noqa: BLE001
-        print("offer collection FAIL", page, e)
+# The pajama offer in a real browser: its official "Details" text and the products its own collection lists.
+import subprocess, asyncio
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "playwright"], check=False)
+from playwright.async_api import async_playwright
+
+
+async def browse():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        pg = await b.new_page(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+                              viewport={"width": 1400, "height": 1000})
+        await pg.goto(SITE + "/us/vs/sleepwear", wait_until="domcontentloaded", timeout=90000)
+        await pg.wait_for_timeout(8000)
+        for sel in ("a[href*='bogo-free-pjs']", "[href*='bogo-free-pjs']"):
+            if await pg.locator(sel).count():
+                await pg.locator(sel).first.click(force=True)
+                await pg.wait_for_timeout(5000)
+                break
+        dlg = pg.locator("[role=dialog]")
+        print("DETAILS:", re.sub(r"\s+", " ", (await dlg.first.inner_text()) if await dlg.count() else "(no dialog)")[:3000])
+        await pg.screenshot(path="/tmp/vs/details.png")
+        for page in ("/us/vs/sleepwear/offer?brand=vs", "/us/vs/sleepwear/pajamas?brand=vs"):
+            await pg.goto(SITE + page, wait_until="domcontentloaded", timeout=90000)
+            await pg.wait_for_timeout(7000)
+            last = -1
+            for _ in range(30):
+                n = await pg.evaluate("document.querySelectorAll('a[href*=catalog]').length")
+                if n == last:
+                    break
+                last = n
+                await pg.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                await pg.wait_for_timeout(2500)
+            head = re.sub(r"\s+", " ", await pg.inner_text("main") if await pg.locator("main").count() else "")[:600]
+            print("PAGE", page, "|", head)
+            cards = await pg.evaluate("""() => { const o = [], s = new Set();
+              document.querySelectorAll('a[href*="-catalog/"]').forEach(a => { const m = a.getAttribute('href').match(/catalog\\/(\\d+)/); if (!m) return;
+                let el = a; for (let i = 0; i < 6 && el && !(el.innerText || '').match(/\\$\\d/); i++) el = el.parentElement;
+                const t = el ? el.innerText.replace(/\\s+/g, ' ').trim() : ''; const k = m[1] + t.slice(0, 60); if (s.has(k)) return; s.add(k); o.push(m[1] + ' | ' + t.slice(0, 200)); });
+              return o; }""")
+            print("  cards:", len(cards))
+            for c in cards:
+                print("   card", c)
+        await b.close()
+
+try:
+    asyncio.run(browse())
+except Exception as e:  # noqa: BLE001
+    print("BROWSER FAIL", e)
