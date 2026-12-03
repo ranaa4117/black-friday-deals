@@ -181,7 +181,7 @@ def read_ef(u):
 
 def read_vs(u):
     import vs_update as V
-    m = re.search(r"/(\w+-catalog)/(\d{8,})", u)
+    m = re.search(r"/([\w-]+-catalog)/(\d{8,})", u)
     if not m:
         return item(u, "review", "لم يُعرف رقم المنتج من الرابط (…/<catalog>/<رقم>)")
     catalog, pid = m.group(1), m.group(2)
@@ -213,11 +213,15 @@ def read_makeup(u, b):
     mk = load(os.path.join(ROOT, "makeup.json"), {})
     h = shopify_handle(u)
     path = urllib.parse.urlsplit(u).path.rstrip("/")
-    for k in ("makeup", "gifts"):
-        for p in mk.get(k, []):
+    camp = [p for c in mk.get("campaigns", []) for sct in c.get("sections", []) for p in (sct.get("products") or [])]
+    pid = (re.search(r"(P\d{4,})", u) or [None, ""])[1]
+    for k, lst in (("makeup", mk.get("makeup", [])), ("gifts", mk.get("gifts", [])), ("sephora", camp)):
+        for p in lst:
+            if pid and pid in (p.get("url") or ""):
+                return item(u, "exists", "موجودة في قسم المكياج", brand="mk", existing={"id": p["id"], "title": p.get("title"), "brand": p.get("brand")})
             pu = p.get("url") or ""
             if (h and h in pu) or (path and urllib.parse.urlsplit(pu).path.rstrip("/") == path):
-                return item(u, "exists", "موجودة في قسم المكياج (%s)" % ("الهدايا" if k == "gifts" else "Makeup Sale"),
+                return item(u, "exists", "موجودة في قسم المكياج (%s)" % {"gifts": "الهدايا", "sephora": "Sephora Sale"}.get(k, "Makeup Sale"),
                             brand="mk", existing={"id": p["id"], "title": p.get("title"), "brand": p.get("brand")})
     return item(u, "review", "منتجات المكياج تُضاف تلقائياً من المتجر الرسمي الأمريكي للماركة حسب قواعد قسم المكياج "
                 "(بدون عطور، مكياج فقط، أسعار 30/40/60…). هذا المنتج غير موجود في القسم الآن — إما لأن قواعدك تستبعده أو لأن متجر الماركة لا يعرضه. لا يمكن إضافته يدوياً بدون قاعدة سعر.", brand=b)
@@ -388,6 +392,11 @@ def main():
         op_fetch(cmd, db)
     elif cmd.get("op") == "apply":
         op_apply(cmd, db)
+    if cmd.get("dry"):
+        print("DRY RUN — nothing saved:", json.dumps(db["jobs"][0] if db["jobs"] else {}, ensure_ascii=False)[:3000])
+        for f in (ADDED, VS_ADDED, MACYS_Q):
+            os.system(f"git checkout -- {f} 2>/dev/null")
+        return
     db["jobs"] = db["jobs"][:60]
     db["updatedAt"] = U.now_iso()
     json.dump(db, open(INTAKE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
