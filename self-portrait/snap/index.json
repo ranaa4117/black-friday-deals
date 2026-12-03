@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-03T15:45:18Z",
- "sig": "70df38e06ba6374e",
+ "generatedAt": "2026-12-03T16:22:00Z",
+ "sig": "7c9f93b4bf3b23c5",
  "rate": 3.75,
  "add": 248,
- "products": 70,
+ "products": 69,
  "images": [
   {
-   "file": "vs-pajamas-12031544-01.jpg",
+   "file": "vs-pajamas-12031620-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-02.jpg",
+   "file": "vs-pajamas-12031620-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -64,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-03.jpg",
+   "file": "vs-pajamas-12031620-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-04.jpg",
+   "file": "vs-pajamas-12031620-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-05.jpg",
+   "file": "vs-pajamas-12031620-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -151,7 +151,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-06.jpg",
+   "file": "vs-pajamas-12031620-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-07.jpg",
+   "file": "vs-pajamas-12031620-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -209,7 +209,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-08.jpg",
+   "file": "vs-pajamas-12031620-08.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -238,7 +238,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-09.jpg",
+   "file": "vs-pajamas-12031620-09.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -267,7 +267,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-10.jpg",
+   "file": "vs-pajamas-12031620-10.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -296,7 +296,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-11.jpg",
+   "file": "vs-pajamas-12031620-11.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -325,7 +325,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-12.jpg",
+   "file": "vs-pajamas-12031620-12.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -354,7 +354,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-13.jpg",
+   "file": "vs-pajamas-12031620-13.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -383,7 +383,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-14.jpg",
+   "file": "vs-pajamas-12031620-14.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -412,7 +412,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-15.jpg",
+   "file": "vs-pajamas-12031620-15.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -441,7 +441,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-16.jpg",
+   "file": "vs-pajamas-12031620-16.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -470,7 +470,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-17.jpg",
+   "file": "vs-pajamas-12031620-17.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -499,7 +499,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-18.jpg",
+   "file": "vs-pajamas-12031620-18.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -528,7 +528,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-19.jpg",
+   "file": "vs-pajamas-12031620-19.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -557,7 +557,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-20.jpg",
+   "file": "vs-pajamas-12031620-20.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -586,7 +586,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-21.jpg",
+   "file": "vs-pajamas-12031620-21.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -615,7 +615,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-22.jpg",
+   "file": "vs-pajamas-12031620-22.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -644,7 +644,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-23.jpg",
+   "file": "vs-pajamas-12031620-23.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -673,7 +673,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-24.jpg",
+   "file": "vs-pajamas-12031620-24.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -702,7 +702,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-25.jpg",
+   "file": "vs-pajamas-12031620-25.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -720,8 +720,8 @@
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
-     "color": "Angel Pink Bubbly",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/11/23/23/112541417UTH_OF_F.jpg",
+     "color": "Angel Pink Wings",
+     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/09/24/01/112541417WBY_OF_F.jpg",
      "usd": 32.48,
      "usdWas": 89.95,
      "pct": 64,
@@ -731,21 +731,10 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031544-26.jpg",
+   "file": "vs-pajamas-12031620-26.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
-    {
-     "h": "vs-5000000279",
-     "title": "Signature Satin Long Pajama Set",
-     "color": "Angel Pink Wings",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/09/24/01/112541417WBY_OF_F.jpg",
-     "usd": 32.48,
-     "usdWas": 89.95,
-     "pct": 64,
-     "now": 370,
-     "was": 585
-    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -756,14 +745,7 @@
      "pct": 64,
      "now": 370,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12031544-27.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -774,7 +756,14 @@
      "pct": 64,
      "now": 370,
      "was": 585
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12031620-27.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -785,14 +774,7 @@
      "pct": 64,
      "now": 370,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12031544-28.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -803,7 +785,14 @@
      "pct": 64,
      "now": 370,
      "was": 585
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12031620-28.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -814,14 +803,7 @@
      "pct": 64,
      "now": 370,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12031544-29.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -832,7 +814,14 @@
      "pct": 63,
      "now": 389,
      "was": 623
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12031620-29.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -843,14 +832,7 @@
      "pct": 64,
      "now": 370,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12031544-30.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -861,7 +843,14 @@
      "pct": 64,
      "now": 370,
      "was": 585
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12031620-30.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -872,14 +861,7 @@
      "pct": 64,
      "now": 370,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12031544-31.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -890,7 +872,14 @@
      "pct": 64,
      "now": 370,
      "was": 585
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12031620-31.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -901,14 +890,7 @@
      "pct": 63,
      "now": 389,
      "was": 623
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12031544-32.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -919,7 +901,14 @@
      "pct": 64,
      "now": 370,
      "was": 585
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12031620-32.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -930,14 +919,7 @@
      "pct": 64,
      "now": 370,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12031544-33.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -948,7 +930,14 @@
      "pct": 44,
      "now": 435,
      "was": 585
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12031620-33.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -959,14 +948,7 @@
      "pct": 64,
      "now": 370,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12031544-34.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -977,7 +959,14 @@
      "pct": 64,
      "now": 370,
      "was": 585
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12031620-34.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -988,14 +977,7 @@
      "pct": 64,
      "now": 370,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12031544-35.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -1006,7 +988,14 @@
      "pct": 64,
      "now": 370,
      "was": 585
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12031620-35.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
