@@ -830,6 +830,16 @@ def ef_promo_decide(n, o, ts, fresh_read=True):
     return n
 
 
+def mark_promo_unread(n):
+    """A record copied from the last check (its product page could not be read or no longer shows the product):
+    the last verified discount is kept, but it is "unverified" — never "active", never "expired"."""
+    if n.get("brand") == "md" and (n.get("extraPct") or n.get("extra25")):
+        n["promoStatus"] = "unverified"
+    if n.get("brand") == "ef" and n.get("discPct"):
+        n["promoStatus"] = "unverified"
+    return n
+
+
 def md_promo_decide(n, o, ts, fresh_read=True):
     """Decide a Mac Duggal product's extra-discount status from a fresh official read (n) and its previous record (o).
     - label on the product now            -> active / checkout (restored at once if it had ended)
@@ -1121,6 +1131,7 @@ def main():
                     (meta.get("verifyFail") or {}).pop(h, None)
                     if state == "withdrawn":
                         fresh[h]["withdrawnAt"] = p.get("withdrawnAt") or ts
+                    mark_promo_unread(fresh[h])   # its own page could not show a label: not a fresh promotion read
                     print("  data feed says not found; official page", "redirects away" if state == "withdrawn" else "exists",
                           "— kept as unavailable:", h)
                     continue
@@ -1129,6 +1140,7 @@ def main():
                     vf = meta.setdefault("verifyFail", {})
                     vf.setdefault(h, {"t": p.get("title", h), "b": p.get("brand", "sp"), "since": ts})["last"] = ts
                     fresh[h] = dict(old.get(h, p), listed=False)
+                    mark_promo_unread(fresh[h])
                     continue
                 retired += 1
                 checks = [t for t in p.get("goneChecks", []) if t] + [ts]
