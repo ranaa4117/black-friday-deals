@@ -59,3 +59,26 @@ for i, l in enumerate(("/us/vs/sleepwear/pajamas", "/us/vs/sleepwear", "/us/offe
     t = get(SITE + l, f"cat_{i}.html")
     ctx(t, l, 20)
     time.sleep(2)
+
+# The pajama offer: its official details text and the products its own collection page lists.
+import asyncio
+import vs_update as V
+allpages = "".join(open(f"/tmp/vs/{f}", errors="ignore").read() for f in os.listdir("/tmp/vs") if f.endswith(".html"))
+overlays = sorted(set(re.findall(r'(/us/overlay/[^"?]*(?:bogo|pj|pajama|sleep|offer|details)[^"?]*)', allpages, re.I)))
+print("overlays:", overlays)
+for i, o in enumerate(overlays[:10]):
+    t = get(SITE + o + "?brand=vs", f"overlay_{i}.html")
+    txt = re.sub(r"<[^>]+>", " ", t)
+    for s in re.findall(r'"text":"([^"]{6,})"', t):
+        print("   [overlay %s] %s" % (o, s[:600]))
+    m = re.search(r"(?is)(buy one.{0,1500})", txt)
+    if m:
+        print("   [overlay text]", re.sub(r"\s+", " ", m.group(1))[:1500])
+for page in ("/us/vs/sleepwear/offer?brand=vs",):
+    try:
+        cards = asyncio.run(V.rendered_cards(SITE + page))
+        print("offer collection", page, len(cards), "cards")
+        for c in cards:
+            print("   card", c["id"], c["catalog"], "|", c["text"][:160])
+    except Exception as e:  # noqa: BLE001
+        print("offer collection FAIL", page, e)
