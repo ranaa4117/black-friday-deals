@@ -620,7 +620,7 @@ const PASS_HASH = "d6f7961e955b42afb04e910ef174ce7b82af4efe180a05605bc68aee28cad
 const REPO = "ranaa4117/black-friday-deals";
 const WORKFLOW = "self-portrait-update.yml";
 const LS = "sp-edit-v1";
-const APP_VERSION = "54";
+const APP_VERSION = "55";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
@@ -2564,9 +2564,22 @@ function sgCover(x, fr, X, Y, w, h){ const c = fr.canvas, s = Math.max(w / c.wid
 async function sgFonts(){
   let l = document.getElementById("sgFonts");
   if (!l){ l = document.createElement("link"); l.id = "sgFonts"; l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap";
+    l.href = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&family=Tajawal:wght@400;500&display=swap";
     const done = new Promise(r => { l.onload = r; l.onerror = r; setTimeout(r, 8000); }); document.head.appendChild(l); await done; }
-  try { await Promise.all(['600 46px "Cormorant Garamond"', 'italic 500 34px "Cormorant Garamond"', '300 25px Jost', '400 30px Jost', '500 104px Jost'].map(f => document.fonts.load(f, "RAGHAD 0123"))); await document.fonts.ready; } catch {}
+  try { await Promise.all(['600 46px "Cormorant Garamond"', 'italic 500 34px "Cormorant Garamond"', '300 25px Jost', '400 30px Jost', '500 104px Jost', '500 34px Tajawal'].map(f => document.fonts.load(f, /Tajawal/.test(f) ? "للطلبات والتواصل" : "RAGHAD 0123"))); await document.fonts.ready; } catch {}
+}
+/* mandatory on every design: the order / contact line, centred at the bottom inside Snapchat's safe area.
+   Drawn as two runs (Arabic right, number left) so the number is never re-ordered by right-to-left text. */
+const SG_CONTACT_AR = "للطلبات والتواصل", SG_CONTACT_NUM = "+966 59 404 8036";
+function sgContact(x){
+  const y = 1590, gap = 16;
+  x.save(); x.direction = "rtl"; x.font = `500 36px Tajawal, "Noto Naskh Arabic", "Geeza Pro", Arial, sans-serif`; const aw = x.measureText(SG_CONTACT_AR).width;
+  x.direction = "ltr"; x.font = `400 36px ${SG_SANS}`; const nw = x.measureText(SG_CONTACT_NUM).width;
+  const total = aw + gap + nw, left = SG_W / 2 - total / 2;
+  x.fillStyle = "#d9467c"; x.fillRect(SG_W / 2 - 28, y - 64, 56, 2);
+  x.fillStyle = "#4a3a40"; x.textAlign = "left"; x.direction = "ltr"; x.fillText(SG_CONTACT_NUM, left, y);
+  x.direction = "rtl"; x.textAlign = "right"; x.font = `500 36px Tajawal, "Noto Naskh Arabic", "Geeza Pro", Arial, sans-serif`; x.fillText(SG_CONTACT_AR, left + total, y);
+  x.restore();
 }
 const SG_SERIF = '"Cormorant Garamond", Georgia, serif', SG_SANS = 'Jost, "Helvetica Neue", Arial, sans-serif';
 function sgRound(x, X, Y, w, h, r){ x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
@@ -2607,11 +2620,12 @@ async function sgDraw(items, opts){
   const photos = await Promise.all(items.map(it => sgPhoto(it.image)));
   if (photos.some(p => !p)) throw new Error("photo");
   const solo = items.length === 1;
-  const top = opts.title ? 350 : 300, bottom = 1650;
+  const top = opts.title ? 330 : 280, bottom = 1520;
+  sgContact(x);
   if (solo){
     const it = items[0], fr = sgFrame(photos[0]), ch = bottom - top, cw = 960, X = 60, Y = top + 10;
     x.fillStyle = cardBg; sgRound(x, X, Y, cw, ch - 20, 26); x.fill(); x.strokeStyle = border; x.lineWidth = 2; x.stroke();
-    const ih = 860, iw = ih * 0.75, ix = SG_W / 2 - iw / 2, iy = Y + 40;
+    const ih = 660, iw = ih * 0.75, ix = SG_W / 2 - iw / 2, iy = Y + 40;
     x.save(); sgRound(x, ix, iy, iw, ih, 18); x.clip(); x.fillStyle = fr.bg; x.fillRect(ix, iy, iw, ih); sgCover(x, fr, ix, iy, iw, ih); x.restore();
     x.textAlign = "center"; x.fillStyle = "#2a2124"; x.font = `600 46px ${SG_SERIF}`;
     const ls = sgWrap(x, it.title, 860, 2); ls.forEach((l, i) => x.fillText(l, SG_W / 2, iy + ih + 70 + i * 50));
@@ -2620,7 +2634,7 @@ async function sgDraw(items, opts){
     sgPriceBlock(x, it, SG_W / 2, Y + ch - 70, "center");
     return c;
   }
-  const gap = 34, ch = Math.min(640, (bottom - top - gap) / 2), iw = Math.round(ch * 0.75);
+  const gap = 30, ch = Math.min(600, (bottom - top - 10 - gap) / 2), iw = Math.round(ch * 0.75);
   items.forEach((it, k) => {
     const X = 60, Y = top + 10 + k * (ch + gap), cw = 960, fr = sgFrame(photos[k]);
     x.fillStyle = cardBg; sgRound(x, X, Y, cw, ch, 26); x.fill(); x.strokeStyle = border; x.lineWidth = 2; x.stroke();

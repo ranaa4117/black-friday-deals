@@ -66,7 +66,8 @@ def items():
 
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500"
-         "&family=Jost:wght@300;400;500&display=swap")
+         "&family=Jost:wght@300;400;500&family=Tajawal:wght@400;500&display=swap")
+CONTACT_AR, CONTACT_NUM = "للطلبات والتواصل", "+966 59 404 8036"   # mandatory on every image
 
 
 def big(img):
@@ -110,7 +111,7 @@ def framed(url):
 
 
 def section(it, solo):
-    ih = 640 if not solo else 880
+    ih = 590 if not solo else 680
     iw = round(ih * 0.75)
     return f"""<section class="card{' solo' if solo else ''}" style="{'' if solo else f'height:{ih}px'}">
   <div class="ph" style="width:{iw}px;height:{ih}px;background:{it.get('_bg', '#f6f1f2')}"><img src="{it.get('_data') or html.escape(big(it['image']))}" data-small="{html.escape(it['image'])}"
@@ -137,11 +138,14 @@ def page(pair):
 html,body{{width:{W}px;height:{H}px;overflow:hidden}}
 body{{background:#fbf2f4;font-family:Jost,'Helvetica Neue',Arial,sans-serif;color:#2a2124;
   display:flex;flex-direction:column;align-items:center}}
-header{{margin-top:176px;text-align:center}}
+header{{margin-top:150px;text-align:center}}
 header .brand{{font-family:Jost;font-weight:400;font-size:30px;letter-spacing:.46em;padding-left:.46em;color:#2a2124}}
 header .rule{{width:56px;height:2px;background:#d9467c;margin:22px auto 18px}}
 header .sub{{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:46px;color:#5b4950}}
-main{{flex:1;width:960px;display:flex;flex-direction:column;justify-content:center;gap:34px;margin:30px 0 {H - 1650}px}}
+main{{width:960px;display:flex;flex-direction:column;gap:30px;margin-top:24px;height:{1524 - 314}px;justify-content:center}}
+.contact{{position:absolute;left:0;right:0;top:1538px;text-align:center;font-family:Tajawal,'Noto Naskh Arabic',Arial,sans-serif;font-weight:500;font-size:36px;color:#4a3a40}}
+.contact::before{{content:"";display:block;width:56px;height:2px;background:#d9467c;margin:0 auto 26px}}
+.contact bdi{{font-family:Jost,Arial,sans-serif;font-weight:400;margin-right:14px}}
 .card{{display:flex;background:#fff;border-radius:26px;overflow:hidden;border:1px solid #f1dde4}}
 .ph{{flex:none;background:#f6f1f2}}
 .ph img{{width:100%;height:100%;object-fit:cover;display:block}}
@@ -157,7 +161,7 @@ h2 span{{display:block;font-weight:500;font-style:italic;font-size:34px;color:#6
 .now small{{font-size:32px;font-weight:400;margin-left:10px;letter-spacing:.06em}}
 .was{{margin-top:14px;font-size:36px;font-weight:300;color:#9b8b91}}
 .was s{{text-decoration-thickness:2px}}
-.solo{{flex-direction:column;align-items:center;text-align:center;padding-top:44px}}
+.solo{{flex-direction:column;align-items:center;text-align:center;padding-top:36px}}
 .solo .ph{{border-radius:18px;overflow:hidden}}
 .solo .info{{padding:34px 40px 44px;align-items:center}}
 .solo h2 span{{display:inline;margin:0 0 0 10px}}
@@ -168,6 +172,7 @@ h2 span{{display:block;font-weight:500;font-style:italic;font-size:34px;color:#6
 </style></head><body>
 <header><p class="brand">RAGHAD OUTLET</p><div class="rule"></div><p class="sub">Victoria's Secret Pajamas</p></header>
 <main>{body}</main>
+<p class="contact" dir="rtl">{CONTACT_AR} <bdi dir="ltr">{CONTACT_NUM}</bdi></p>
 </body></html>"""
 
 
@@ -198,7 +203,7 @@ async def render(pages):
 def main():
     os.makedirs(OUT, exist_ok=True)
     its, rate = items()
-    sig = hashlib.sha1(json.dumps([its, 4], sort_keys=True).encode()).hexdigest()[:16]
+    sig = hashlib.sha1(json.dumps([its, 5], sort_keys=True).encode()).hexdigest()[:16]
     try:
         prev = json.load(open(INDEX, encoding="utf-8"))
     except Exception:  # noqa: BLE001
