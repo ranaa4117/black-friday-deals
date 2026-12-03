@@ -424,6 +424,7 @@ nav.tabs .soonlink small{font:300 10px var(--sans);letter-spacing:.08em;text-tra
 .mk-contents ul{padding-left:18px;margin:6px 0}
 .mk-camp{font:400 28px var(--serif);margin:18px 0 10px}.mk-camp small{font-size:16px;font-style:italic;color:var(--stone);margin-inline-start:8px}
 .mk-dates{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:4px 0 18px;font-size:14px}.chip.ok{background:#eaf6ee;border-color:#9fd0ae}
+.adm-note{margin-top:10px;padding:10px 12px;border:1px dashed #8a6d3b;background:#fbf6ea;font-size:13px;line-height:1.7}
 .orig-btn{display:block;margin-top:10px;border:1px dashed #8a6d3b;color:#5c4519;background:#fbf6ea}.orig-list .orig-btn{margin-top:6px}
 .mk-bfb{background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:44px 20px;margin:6px 0 14px;text-align:center}
 .mk-bfb.cy{background:#3b1667}.mkb-pct{font:400 clamp(40px,7vw,76px)/1 var(--serif);letter-spacing:.02em}.mkb-ar{font-size:20px}
@@ -605,7 +606,7 @@ const PASS_HASH = "d6f7961e955b42afb04e910ef174ce7b82af4efe180a05605bc68aee28cad
 const REPO = "ranaa4117/black-friday-deals";
 const WORKFLOW = "self-portrait-update.yml";
 const LS = "sp-edit-v1";
-const APP_VERSION = "48";
+const APP_VERSION = "49";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
@@ -769,7 +770,7 @@ const finalSAR = p => Math.round(netPrice(p) * rateFor(p) + extraFor(p));
 const saleSAR = p => Math.round(p.price * rateFor(p) + extraFor(p));
 const wasSAR = p => Math.round(p.compare * rateFor(p) + extraFor(p));
 const pct = p => p.compare > p.price ? Math.round((1 - p.price / p.compare) * 100) : 0;
-const offShown = p => isVS(p) ? (p.compare > p.price ? (p.discPct || pct(p)) : 0) : isEF(p) ? (p.compare > p.price ? (p.discPct || pct(p)) : 0) : isMacys(p) || (COSTS() && !isMD(p) && !spExtra(p)) ? pct(p) : (wasSAR(p) > finalSAR(p) ? Math.round((1 - finalSAR(p) / wasSAR(p)) * 100) : 0);
+const offShown = p => isVS(p) ? pct(p) : isEF(p) ? (p.compare > p.price ? (p.discPct || pct(p)) : 0) : isMacys(p) || (COSTS() && !isMD(p) && !spExtra(p)) ? pct(p) : (wasSAR(p) > finalSAR(p) ? Math.round((1 - finalSAR(p) / wasSAR(p)) * 100) : 0);
 const money = (p, n) => isUS(p) ? "$" + (Math.round(n * 100) / 100).toLocaleString("en-US") : eur(n);
 const sizeLabel = (p, raw) => isUS(p) || isEF(p) ? raw : "UK " + ukLabel(raw);
 const isAvail = p => (p.sizes || []).some(s => s.a);
@@ -782,6 +783,13 @@ const url = p => p.url || ("https://eu.self-portrait.com/es-es/products/" + p.ha
 /* Admin only: the exact product page in the original store. Customers never get this button. */
 const ORIG_LABEL = 'View Original Product — <span lang="ar">عرض القطعة في المتجر الأصلي</span>';
 const adminOrigUrl = (u, label) => !OWNER ? "" : /^https:\/\/[^/]+\/./.test(u || "") ? `<a class="guide-btn orig-btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${label || ORIG_LABEL}</a>` : '<p class="warnline" lang="ar">لا يوجد رابط محفوظ لهذه القطعة</p>';
+/* Admin only: how a Victoria's Secret pajama discount was worked out (never shown to customers) */
+const vsPromoNote = p => { const m = OWNER && p && p.promo; if (!m) return "";
+  const r = m.reward;
+  return `<div class="adm-note" lang="ar" dir="rtl"><b>للإدارة فقط — تفاصيل خصم البجامات</b><br>
+  عرض Victoria's Secret الرسمي على صفحة القطعة: <bdi dir="ltr">${esc(m.text)}</bdi> — ليوم <bdi dir="ltr">${esc(m.date)}</bdi> (توقيت أمريكا الشرقي) فقط.<br>
+  طريقة الحساب: قطعتان بنفس السعر، الثانية مجانية${r ? ` + بطاقة المكافأة <bdi dir="ltr">$${r.off} off $${r.min}</bdi> (من سلة رغد، صالحة حتى <bdi dir="ltr">${esc(r.until)}</bdi>، بطاقة واحدة لكل طلب)` : ""}، ثم يُقسم المبلغ على القطعتين.<br>
+  الألوان التي خفّضها المتجر مسبقاً تبقى على سعرها المخفّض ولا يُضاف لها العرض. ينتهي الخصم تلقائياً عند انتهاء يوم العرض ويرجع السعر الأصلي.</div>`; };
 const adminOrig = (p, v) => !OWNER || !p ? "" : isMacys(p) && !v && (p.variants || []).filter(x => x.url).length > 1
   ? `<div class="orig-list">${p.variants.filter(x => x.url).map(x => adminOrigUrl(x.url, ORIG_LABEL + " · " + esc(x.color || x.name || ""))).join("")}</div>`
   : adminOrigUrl((v && v.url) || url(p));
@@ -1528,7 +1536,7 @@ function viewItem(all, handle){
       ${fav && isDress(p) && favOf(p.handle).size && !favSizeOk(p) ? `<p class="warnline">${esc(favOf(p.handle).size)} is no longer available</p>` : ""}
       ${waLink(p)}
       ${p.details ? (isVS(p) ? `<div class="details" dir="rtl" lang="ar"><h2>الوصف</h2><p>${esc(p.details)}</p></div>` : `<div class="details"><h2>Details</h2><p>${esc(p.details)}</p></div>`) : ""}
-      ${OWNER ? `<div class="acts"><button data-edit="${esc(p.handle)}">Edit</button></div>${adminOrig(p, isVS(p) ? vsv : null)}` : ""}
+      ${OWNER ? `<div class="acts"><button data-edit="${esc(p.handle)}">Edit</button></div>${adminOrig(p, isVS(p) ? vsv : null)}${vsPromoNote(p)}` : ""}
       <div class="pn">${prev ? `<a href="${plink(prev)}">‹ Previous</a>` : "<span></span>"}${next ? `<a href="${plink(next)}">Next ›</a>` : ""}</div>
     </div>
   </section>

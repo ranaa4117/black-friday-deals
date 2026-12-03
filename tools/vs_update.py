@@ -46,7 +46,11 @@ def now():
     return U.now_iso()
 
 
+LAST_DEAL = {}
+
+
 def page_data(html):
+    LAST_DEAL.clear()
     m = re.search(r'<script id="clientProps" type="application/json">(.*?)</script>', html, re.S)
     if not m:
         return None
@@ -56,6 +60,9 @@ def page_data(html):
         o = stack.pop()
         if isinstance(o, dict):
             if "productData" in o and isinstance(o["productData"], dict):
+                # the product's own deal line (e.g. "Today Only! Buy One, Get One Free PJs") and the day it is for
+                if o.get("dealPrice"):
+                    LAST_DEAL.update(text=re.sub(r"\s+", " ", str(o["dealPrice"])).strip(), date=o.get("date") or {})
                 return o["productData"]
             stack.extend(o.values())
         elif isinstance(o, list):
@@ -196,6 +203,55 @@ def gallery_for(images, section):
     return names
 
 
+PROMOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vs_promos.json")
+DEALS = {}   # product id -> the product's own deal line read this run
+
+
+def us_today():
+    from zoneinfo import ZoneInfo
+    import datetime as _dt
+    return _dt.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+
+
+def deal_day(d):
+    try:
+        return "%04d-%02d-%02d" % (int(d["year"]), int(d["month"]), int(d["day"]))
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def pajama_promo(pid):
+    """Pajamas only. The official "Buy One, Get One Free" pajama offer counts only when the product's OWN official
+    data shows it for TODAY (US Eastern). The free set is the second of two sets of the same price, so each set costs
+    half. The $N off $M reward card (tools/vs_promos.json, confirmed by the owner from her own Victoria's Secret bag)
+    is added only while the official pajama offer is on, only until its end date, and only when the two sets after
+    the free one still reach $M. Returns None when nothing applies."""
+    d = DEALS.get(pid) or {}
+    if not re.search(r"(?i)buy\s*(one|1)\s*,?\s*get\s*(one|1)\s*free", d.get("text", "")):
+        return None
+    day = deal_day(d.get("date") or {})
+    if day != us_today():
+        return None
+    try:
+        cfg = json.load(open(PROMOS, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        cfg = {}
+    rw = cfg.get("reward") or {}
+    rw_on = bool(rw.get("on")) and us_today() <= str(rw.get("until") or "")
+    return {"type": "bogo", "text": d["text"], "date": day,
+            "reward": {"off": float(rw["off"]), "min": float(rw["min"]), "until": rw["until"]} if rw_on else None}
+
+
+def promo_price(c, promo):
+    """Per-set price of two same-price sets bought together under the official offer (+ the reward card)."""
+    from decimal import Decimal, ROUND_HALF_UP
+    pay = Decimal(str(c))                       # two sets, one free
+    r = promo.get("reward")
+    if r and pay >= Decimal(str(r["min"])):
+        pay -= Decimal(str(r["off"]))
+    return float((pay / 2).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
 def build(pid, catalog, section, name, pd):
     """One site product = one official style; every official colour is its own variant with its own pictures,
     price (per size and length when they differ), sizes, lengths and availability — nothing copied between colours."""
@@ -206,6 +262,8 @@ def build(pid, catalog, section, name, pd):
     if not groups:
         return None, "the page does not show a product called «%s»" % name
     url = f"{SITE}/us/vs/{catalog}/{pid}"
+    promo = pajama_promo(pid) if section == "pajamas" else None
+    promo_rows = 0
     variants, seen = [], set()
     for g in groups:
         for code, c in (g.get("choices") or {}).items():
@@ -220,7 +278,13 @@ def build(pid, catalog, section, name, pd):
                     continue
                 s1 = (sz.get("size1") or k).strip()
                 s2 = (sz.get("size2") or "").strip()
-                rows.append({"s": s1, "l": s2 if s2 in LEN_ORDER else "", "a": bool(sz.get("isAvailable")), "p": round(p, 2), "c": round(o, 2)})
+                row = {"s": s1, "l": s2 if s2 in LEN_ORDER else "", "a": bool(sz.get("isAvailable")), "p": round(p, 2), "c": round(o, 2)}
+                # the official pajama offer applies to full-price sets; a colour the store already marked down keeps its own price
+                if promo and abs(row["p"] - row["c"]) < 0.005:
+                    row["p"] = promo_price(row["c"], promo)
+                    row["pr"] = 1
+                    promo_rows += 1
+                rows.append(row)
             if not rows:
                 continue
             gal = gallery_for(c.get("images") or [], section)
@@ -257,7 +321,10 @@ def build(pid, catalog, section, name, pd):
             lab = r["s"] + (" / " + r["l"] if r["l"] else "")
             size_set[lab] = size_set.get(lab, False) or r["a"]
     shoe = {m[0]: f"US {m[1]}–{m[2]}" for m in re.findall(r"\b(XS|S|M|L|XL|XXL)\s*=\s*(?:&nbsp;)?\s*(\d+(?:\.5)?)\s*,\s*(\d+(?:\.5)?)", desc.replace("\u00a0", " "))}
+    if promo and promo_rows:
+        promo["rows"] = promo_rows
     return {
+        "promo": promo if promo and promo_rows else None,
         "handle": "vs-" + pid, "brand": "vs", "src": "vs", "cat": section, "cur": "USD", "title": name, "url": url,
         "shoeSizes": shoe if section == "slippers" else {},
         "image": first["image"], "images": first["images"], "variants": variants, "colors": [v["color"] for v in variants],
@@ -365,6 +432,12 @@ def find_slippers():
 def decide(n, o, ts):
     """Same discount rule as the other brands: ends only on the 3rd read in a row without it; comes back at once."""
     had = o.get("discPct") or 0
+    op = o.get("promo") or {}
+    if had and op.get("date") and op["date"] < us_today() and not n.get("promo"):
+        # the store's own offer was for a day that is over: back to the official price now
+        n.update(promoStatus="expired", promoEndedAt=ts)
+        n.pop("discMiss", None)
+        return n
     if n.get("discPct"):
         n.pop("discMiss", None)
         return n
@@ -414,6 +487,7 @@ def main():
                 pd, catalog = read_any_catalog(pid, catalog)
             else:
                 pd = read_page(f"{SITE}/us/vs/{catalog}/{pid}")
+            DEALS[pid] = dict(LAST_DEAL)
             n, why = build(pid, catalog, section, name, pd)
             if os.environ.get("VS_DEBUG") == "1":
                 GAL[h] = [{"g": g.get("label"), "choice": code, "color": c.get("label"), "images": c.get("images")}
