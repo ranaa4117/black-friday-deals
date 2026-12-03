@@ -101,6 +101,9 @@ jobs:
       - name: Analytics database check
         if: ${{ github.event.inputs.ef_probe == '7' }}
         run: python3 tools/stats_probe.py
+      - name: Product photo servers (CORS) check
+        if: ${{ github.event.inputs.ef_probe == '10' }}
+        run: python3 tools/cors_probe.py
       - name: Victoria's Secret diagnostics
         if: ${{ github.event.inputs.ef_probe == '9' }}
         run: python3 tools/vs_probe.py
