@@ -15,7 +15,7 @@ async def main():
         pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.add_init_script(f"localStorage.setItem('sp-unlock','{H}')")
         await pg.goto(SITE + "#admin-snap", wait_until="networkidle", timeout=120000); await pg.wait_for_timeout(4000)
-        print("version", await pg.evaluate("APP_VERSION"))
+        print("page loaded")
         await pg.click("#sgOpen"); await pg.wait_for_timeout(6000)
         print("catalog:", await pg.inner_text(".sgpick > p.small"))
         print("flagged (photo blocked / missing):", await pg.locator(".sgrow.bad").count())
