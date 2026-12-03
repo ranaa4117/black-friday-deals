@@ -73,11 +73,47 @@ def big(img):
     return img.replace("/p/760x1013/", "/p/1520x2026/") if img else img
 
 
+def framed(url):
+    """The site's own product photo, unchanged except that its empty studio margin is trimmed so the pajama fills
+    a 3:4 frame (colours, pattern and design untouched). Returns (data URI, background colour) or (None, None)."""
+    import base64, io, urllib.request
+    from PIL import Image, ImageChops
+    raw = None
+    for u in (big(url), url):
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                raw = r.read()
+            if len(raw) > 5000:
+                break
+        except Exception:  # noqa: BLE001
+            raw = None
+    if not raw:
+        return None, None
+    im = Image.open(io.BytesIO(raw)).convert("RGB")
+    bg = im.getpixel((2, 2))
+    diff = ImageChops.difference(im, Image.new("RGB", im.size, bg)).convert("L").point(lambda v: 255 if v > 14 else 0)
+    box = diff.getbbox()
+    if box:
+        x0, y0, x1, y1 = box
+        bw, bh = x1 - x0, y1 - y0
+        # 3:4 frame around the garment with a little air (7%)
+        fh = max(bh, bw * 4 / 3) * 1.07
+        fw = fh * 3 / 4
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        canvas = Image.new("RGB", (round(fw), round(fh)), bg)
+        canvas.paste(im, (round(fw / 2 - cx), round(fh / 2 - cy)))
+        im = canvas
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=94)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode(), "#%02x%02x%02x" % bg
+
+
 def section(it, solo):
     ih = 640 if not solo else 880
     iw = round(ih * 0.75)
     return f"""<section class="card{' solo' if solo else ''}" style="{'' if solo else f'height:{ih}px'}">
-  <div class="ph{' zoom' if '_OF_' in (it['image'] or '') else ''}" style="width:{iw}px;height:{ih}px"><img src="{html.escape(big(it['image']))}" data-small="{html.escape(it['image'])}"
+  <div class="ph" style="width:{iw}px;height:{ih}px;background:{it.get('_bg', '#f6f1f2')}"><img src="{it.get('_data') or html.escape(big(it['image']))}" data-small="{html.escape(it['image'])}"
        onerror="if(this.dataset.small&&this.src!==this.dataset.small){{this.src=this.dataset.small}}" alt=""></div>
   <div class="info">
     <h2>{html.escape(it['title'].replace(' Pajama Set', ''))}<span>Pajama Set</span></h2>
@@ -109,7 +145,7 @@ main{{flex:1;width:960px;display:flex;flex-direction:column;justify-content:cent
 .card{{display:flex;background:#fff;border-radius:26px;overflow:hidden;border:1px solid #f1dde4}}
 .ph{{flex:none;background:#f6f1f2}}
 .ph img{{width:100%;height:100%;object-fit:cover;display:block}}
-.ph.zoom img{{transform:scale(1.24);transform-origin:50% 50%}}
+
 .info{{flex:1;padding:52px 40px 46px 44px;display:flex;flex-direction:column}}
 h2{{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:46px;line-height:1.05;color:#2a2124}}
 h2 span{{display:block;font-weight:500;font-style:italic;font-size:34px;color:#6d5a61;margin-top:8px}}
@@ -162,7 +198,7 @@ async def render(pages):
 def main():
     os.makedirs(OUT, exist_ok=True)
     its, rate = items()
-    sig = hashlib.sha1(json.dumps([its, 3], sort_keys=True).encode()).hexdigest()[:16]
+    sig = hashlib.sha1(json.dumps([its, 4], sort_keys=True).encode()).hexdigest()[:16]
     try:
         prev = json.load(open(INDEX, encoding="utf-8"))
     except Exception:  # noqa: BLE001
@@ -173,7 +209,15 @@ def main():
         return
     pairs = [its[i:i + 2] for i in range(0, len(its), 2)]
     stamp = time.strftime("%m%d%H%M", time.gmtime())
+    for it in its:
+        try:
+            it["_data"], it["_bg"] = framed(it["image"])
+        except Exception as e:  # noqa: BLE001
+            print("   photo framing failed (original photo used):", it["color"], e)
     pages = [(f"vs-pajamas-{stamp}-{i + 1:02d}.jpg", page(pr)) for i, pr in enumerate(pairs)]
+    for it in its:
+        it.pop("_data", None)
+        it.pop("_bg", None)
     done = asyncio.run(render(pages)) if pages else []
     images = []
     for (name, ok), pr in zip(done, pairs):

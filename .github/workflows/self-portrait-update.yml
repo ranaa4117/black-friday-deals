@@ -197,7 +197,7 @@ jobs:
         env:
           SNAP_FORCE: ${{ github.event.inputs.snap || '0' }}
         run: |
-          pip install -q playwright==1.48.0 || true
+          pip install -q playwright==1.48.0 pillow || true
           python3 tools/vs_snap.py
       - name: Makeup brands from their official stores (every 3 hours)
         continue-on-error: true
