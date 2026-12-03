@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-03T15:20:00Z",
- "sig": "87ec5afd20aa08b7",
+ "generatedAt": "2026-12-03T15:23:35Z",
+ "sig": "6eba85bec7712482",
  "rate": 3.75,
  "add": 248,
  "products": 70,
  "images": [
   {
-   "file": "vs-pajamas-12031519-01.jpg",
+   "file": "vs-pajamas-12031523-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-02.jpg",
+   "file": "vs-pajamas-12031523-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -64,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-03.jpg",
+   "file": "vs-pajamas-12031523-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-04.jpg",
+   "file": "vs-pajamas-12031523-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-05.jpg",
+   "file": "vs-pajamas-12031523-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -151,7 +151,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-06.jpg",
+   "file": "vs-pajamas-12031523-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-07.jpg",
+   "file": "vs-pajamas-12031523-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -209,7 +209,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-08.jpg",
+   "file": "vs-pajamas-12031523-08.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -238,7 +238,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-09.jpg",
+   "file": "vs-pajamas-12031523-09.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -267,7 +267,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-10.jpg",
+   "file": "vs-pajamas-12031523-10.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -296,7 +296,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-11.jpg",
+   "file": "vs-pajamas-12031523-11.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -325,7 +325,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-12.jpg",
+   "file": "vs-pajamas-12031523-12.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -354,7 +354,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-13.jpg",
+   "file": "vs-pajamas-12031523-13.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -383,7 +383,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-14.jpg",
+   "file": "vs-pajamas-12031523-14.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -412,7 +412,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-15.jpg",
+   "file": "vs-pajamas-12031523-15.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -441,7 +441,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-16.jpg",
+   "file": "vs-pajamas-12031523-16.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -470,7 +470,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-17.jpg",
+   "file": "vs-pajamas-12031523-17.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -499,7 +499,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-18.jpg",
+   "file": "vs-pajamas-12031523-18.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -528,7 +528,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-19.jpg",
+   "file": "vs-pajamas-12031523-19.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -557,7 +557,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-20.jpg",
+   "file": "vs-pajamas-12031523-20.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -586,7 +586,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-21.jpg",
+   "file": "vs-pajamas-12031523-21.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -615,7 +615,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-22.jpg",
+   "file": "vs-pajamas-12031523-22.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -644,7 +644,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-23.jpg",
+   "file": "vs-pajamas-12031523-23.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -673,7 +673,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-24.jpg",
+   "file": "vs-pajamas-12031523-24.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -702,7 +702,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-25.jpg",
+   "file": "vs-pajamas-12031523-25.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -731,7 +731,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-26.jpg",
+   "file": "vs-pajamas-12031523-26.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -760,7 +760,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-27.jpg",
+   "file": "vs-pajamas-12031523-27.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -789,7 +789,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-28.jpg",
+   "file": "vs-pajamas-12031523-28.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -818,7 +818,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-29.jpg",
+   "file": "vs-pajamas-12031523-29.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -847,7 +847,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-30.jpg",
+   "file": "vs-pajamas-12031523-30.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -876,7 +876,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-31.jpg",
+   "file": "vs-pajamas-12031523-31.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -905,7 +905,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-32.jpg",
+   "file": "vs-pajamas-12031523-32.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -934,7 +934,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-33.jpg",
+   "file": "vs-pajamas-12031523-33.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -963,7 +963,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-34.jpg",
+   "file": "vs-pajamas-12031523-34.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -992,7 +992,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12031519-35.jpg",
+   "file": "vs-pajamas-12031523-35.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
