@@ -553,13 +553,19 @@ def main():
         prev = json.load(open(OUT, encoding="utf-8"))
     except Exception:  # noqa: BLE001
         prev = {"products": [], "meta": {}}
-    if U.age_s((prev.get("meta") or {}).get("updatedAt", "")) < 25 * 60 and os.environ.get("VS_FORCE") != "1":
+    if U.age_s((prev.get("meta") or {}).get("updatedAt", "")) < 25 * 60 and os.environ.get("VS_FORCE") != "1" and not os.path.exists("/tmp/vs_force"):
         print("vs: checked less than 25 minutes ago — skipped")
         return
     old = {p["handle"]: p for p in prev.get("products", [])}
     ar = (prev.get("meta") or {}).get("ar", {})
     meta = {"updatedAt": ts, "ar": ar, "errors": [], "slipperIds": (prev.get("meta") or {}).get("slipperIds", [])}
     targets = list(FIXED)
+    try:   # products the owner added by their official link (Admin → Settings → Add Products by URL)
+        for pid, catalog, section, name in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vs_added.json"), encoding="utf-8")):
+            if not any(t[0] == pid for t in targets):
+                targets.append((pid, catalog, section, name))
+    except FileNotFoundError:
+        pass
     try:
         sl = find_slippers()
         meta["slippersReadAt"] = ts

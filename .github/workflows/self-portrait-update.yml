@@ -37,6 +37,10 @@ on:
         description: "Victoria's Secret: 1 = read now, 2 = read now and save the chosen photos for checking"
         required: false
         default: "0"
+      intake:
+        description: "Admin → Add Products by URL (a JSON command sent by the Admin page)"
+        required: false
+        default: ""
       snap:
         description: "Snapchat pajama images: 1 = rebuild now"
         required: false
@@ -183,6 +187,14 @@ jobs:
           RECHECK_ALL: ${{ github.event.inputs.recheck || '0' }}
           REFRESH_LIMIT: ${{ github.event.inputs.recheck == '1' && '400' || '60' }}
         run: python3 tools/sp_update.py
+      - name: Add Products by URL (Admin → Settings), only when the Admin page sends links
+        if: ${{ github.event.inputs.intake != '' && github.event.inputs.intake != null }}
+        continue-on-error: true
+        env:
+          INTAKE: ${{ github.event.inputs.intake }}
+        run: |
+          pip install -q playwright==1.48.0 || true
+          python3 tools/intake.py
       - name: Victoria's Secret (official US site, every 30 minutes)
         continue-on-error: true
         env:
@@ -242,7 +254,7 @@ jobs:
         run: |
           git config user.name "self-portrait-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          touch self-portrait/changes.json self-portrait/selftest.json self-portrait/ef_verify.json self-portrait/vs.json self-portrait/mk_brands.json self-portrait/mk_more.json self-portrait/makeup.json; mkdir -p self-portrait/snap self-portrait/snapimg; git add -A self-portrait/snap self-portrait/snapimg; git add self-portrait/data.json self-portrait/more.json self-portrait/full.json self-portrait/sitemap.xml self-portrait/audit.json self-portrait/changes.json self-portrait/fixes.json self-portrait/selftest.json self-portrait/ef_verify.json self-portrait/vs.json self-portrait/mk_brands.json self-portrait/mk_more.json self-portrait/makeup.json
+          touch self-portrait/changes.json self-portrait/selftest.json self-portrait/ef_verify.json self-portrait/vs.json self-portrait/mk_brands.json self-portrait/mk_more.json self-portrait/makeup.json; mkdir -p self-portrait/snap self-portrait/snapimg; git add -A self-portrait/snap self-portrait/snapimg; git add self-portrait/intake.json tools/vs_added.json self-portrait/macys_queue.json; git add self-portrait/data.json self-portrait/more.json self-portrait/full.json self-portrait/sitemap.xml self-portrait/audit.json self-portrait/changes.json self-portrait/fixes.json self-portrait/selftest.json self-portrait/ef_verify.json self-portrait/vs.json self-portrait/mk_brands.json self-portrait/mk_more.json self-portrait/makeup.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Self-Portrait sale check $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git pull --rebase --autostash -X theirs origin main && git push && exit 0; sleep 5; done

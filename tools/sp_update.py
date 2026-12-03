@@ -780,7 +780,7 @@ def refresh_product(p, bf_handles):
         raise
     if not n:
         raise Gone()
-    keep_keys = ("firstSeen", "guide", "guideImg", "guideAt", "dims")
+    keep_keys = ("firstSeen", "guide", "guideImg", "guideAt", "dims", "ov", "addedBy", "addedAt")
     for k in keep_keys:
         if k in p and k not in n:
             n[k] = p[k]
@@ -918,6 +918,8 @@ def write(data):
     light, more = [], {}
     for p in data.get("products", []):
         q = {k: v for k, v in p.items() if k not in HEAVY}
+        if (p.get("ov") or {}).get("title"):
+            q["title"] = p["ov"]["title"]   # the owner's own name for a product she added
         imgs = p.get("images") or []
         if len(imgs) > 1:
             q["img2"] = imgs[1]
@@ -1225,6 +1227,10 @@ def main():
     gone = [p["handle"] for p in deleted]   # only products confirmed permanently removed by their official store
     removed = [r for r in prev.get("removed", []) if r["handle"] not in fresh][:120]   # older removals not restored yet
 
+    for h, n in fresh.items():   # the owner's edits / origin of products she added by link survive every refresh
+        for k in ("ov", "addedBy", "addedAt"):
+            if k in old.get(h, {}) and k not in n:
+                n[k] = old[h][k]
     products = sorted(fresh.values(), key=lambda p: p.get("firstSeen", ""), reverse=True)
     guides = read_guides(products, old)
 
