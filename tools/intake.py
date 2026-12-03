@@ -392,8 +392,11 @@ def main():
         op_fetch(cmd, db)
     elif cmd.get("op") == "apply":
         op_apply(cmd, db)
-    if cmd.get("dry"):
-        print("DRY RUN — nothing saved:", json.dumps(db["jobs"][0] if db["jobs"] else {}, ensure_ascii=False)[:3000])
+    if cmd.get("dry"):  # test mode: report, then undo every file this run touched
+        j = next((x for x in db["jobs"] if x["id"] == cmd["id"]), {})
+        for x in j.get("items", []):
+            print("DRY", x["status"], x["url"][:80], "|", (x.get("reason") or "")[:100], "|", x.get("decision"))
+        print("DRY added_products:", [r["handle"] for r in load(ADDED, {"products": []})["products"]], "| vs_added:", load(VS_ADDED, []), "| macys:", load(MACYS_Q, []))
         for f in (ADDED, VS_ADDED, MACYS_Q):
             os.system(f"git checkout -- {f} 2>/dev/null")
         return
