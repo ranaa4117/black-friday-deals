@@ -424,6 +424,19 @@ nav.tabs .soonlink small{font:300 10px var(--sans);letter-spacing:.08em;text-tra
 .mk-contents ul{padding-left:18px;margin:6px 0}
 .mk-camp{font:400 28px var(--serif);margin:18px 0 10px}.mk-camp small{font-size:16px;font-style:italic;color:var(--stone);margin-inline-start:8px}
 .mk-dates{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:4px 0 18px;font-size:14px}.chip.ok{background:#eaf6ee;border-color:#9fd0ae}
+.sgwrap{border:1px solid #ead9df;border-radius:14px;padding:16px;margin:8px 0 22px;background:#fffafb}
+.sghead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.sghead h4,.sghead h5{margin:0}
+.sgcols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;margin-top:12px}@media(max-width:860px){.sgcols{grid-template-columns:1fr}}
+.sgfilters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sgfilters input[type=search]{flex:1;min-width:180px}
+.sglist{max-height:560px;overflow:auto;border:1px solid #eee;border-radius:10px;background:#fff}
+.sgrow,.sgchip{display:flex;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid #f3eef0;cursor:pointer}
+.sgrow img,.sgchip img,.sgrow>span:first-of-type{width:46px;height:60px;object-fit:cover;border-radius:6px;background:#f6f1f2;flex:none}
+.sgrow.bad{opacity:.6;cursor:not-allowed}.sgtx{display:flex;flex-direction:column;min-width:0;font-size:13px}.sgtx b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sgtx small{color:#7d6c72}.sgtx s{color:#9b8b91}.sgpct{color:#c2275f;font-weight:500}
+.sgsel{max-height:300px;overflow:auto;border:1px solid #eee;border-radius:10px;background:#fff;margin:6px 0}.sgchip{cursor:default}.sgord{margin-inline-start:auto;display:flex;gap:4px}
+.sgord button{width:28px;height:28px;border:1px solid #ddd;background:#fff;border-radius:6px;cursor:pointer}
+.sgopts{display:flex;flex-direction:column;gap:8px;margin-top:10px;font-size:13px}.sgopts label{display:flex;flex-direction:column;gap:4px}
+.sgres{margin-top:16px}.sgacts{display:flex;flex-wrap:wrap;gap:6px}.sgacts .btn{padding:6px 10px;font-size:12px}.sgauto{margin:18px 0 6px}
 .snapgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:12px}.snapfig{margin:0;display:flex;flex-direction:column;gap:8px}.snapfig img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border:1px solid #eee;border-radius:10px;background:#faf5f6}.snapfig figcaption{font-size:12px;line-height:1.6}
 .adm-note{margin-top:10px;padding:10px 12px;border:1px dashed #8a6d3b;background:#fbf6ea;font-size:13px;line-height:1.7}
 .orig-btn{display:block;margin-top:10px;border:1px dashed #8a6d3b;color:#5c4519;background:#fbf6ea}.orig-list .orig-btn{margin-top:6px}
@@ -607,7 +620,7 @@ const PASS_HASH = "d6f7961e955b42afb04e910ef174ce7b82af4efe180a05605bc68aee28cad
 const REPO = "ranaa4117/black-friday-deals";
 const WORKFLOW = "self-portrait-update.yml";
 const LS = "sp-edit-v1";
-const APP_VERSION = "51";
+const APP_VERSION = "52";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
@@ -1914,6 +1927,8 @@ function viewAdmin(all, page){
     <div class="fields" id="fixBox"><p class="small">جارٍ التحميل…</p></div></section>
 
   <section class="panel" data-pg="admin-snap"><div><h3>Snapchat Promotions — تصاميم السناب</h3><p class="why">كل صورة فيها بجامتان مختلفتان بصورتهما من الموقع، والسعر الأصلي مشطوب، والسعر بعد الخصم، ونسبة الخصم — نفس ما تراه العميلات. لا يُذكر فيها أي تفاصيل عن العرض. تُصنع الصور تلقائياً من آخر أسعار مؤكدة، وتُعاد عند تغيّر أي سعر أو خصم أو لون متوفر، وتُحذف القطع التي انتهى خصمها.</p></div>
+    <div class="fields" id="snapGen" style="max-width:none"></div>
+    <h4 class="sgauto">تلقائي: بجامات Victoria's Secret المخفّضة</h4>
     <div class="fields" id="snapBox" style="max-width:none"><p class="small">جارٍ التحميل…</p></div></section>
 
   <section class="panel" data-pg="admin-updates"><div><h3>سجل التحديثات</h3><p class="why">ماذا تغيّر في كل تحديث للموقع أو بياناته: السعر السابق والجديد، الخصومات المنتهية، المنتجات الجديدة، والتحديثات التي فشلت. اضغطي على أي تحديث لرؤية التفاصيل.</p></div>
@@ -2477,6 +2492,263 @@ function chgInfo(it, p){
   return { head, reason, lines, sizes, kinds };
 }
 const CHG = { runs: null, f: "all" };
+/* ---------- Create Snapchat Design — إنشاء تصميم سناب (inside Snapchat Promotions) ----------
+   Products come from the site's own data (same prices, discounts and photos the customers see).
+   Each design is drawn in the browser at exactly 1080 × 1920 and kept on this device (IndexedDB) until deleted. */
+const SG = { open:false, q:"", brand:"", cat:"", disc:false, limit:60, sel:[], per:2, bg:"white", side:"left", title:"", designs:[], busy:false, imgIx:null, msg:"" };
+const SG_W = 1080, SG_H = 1920;
+const sgDB = () => new Promise((ok, no) => { const r = indexedDB.open("ro-snap", 1); r.onupgradeneeded = () => r.result.createObjectStore("designs", { keyPath:"id" }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+const sgTx = async (mode, fn) => { const db = await sgDB(); return new Promise((ok, no) => { const t = db.transaction("designs", mode), s = t.objectStore("designs"); const r = fn(s); t.oncomplete = () => ok(r && r.result); t.onerror = () => no(t.error); }); };
+const sgSave = d => sgTx("readwrite", s => s.put(d));
+const sgDel = id => sgTx("readwrite", s => s.delete(id));
+const sgAll = () => sgTx("readonly", s => s.getAll());
+/* every product the site lists, with the exact price the customer sees */
+function sgCatalog(){
+  const out = [];
+  const fashion = products().filter(p => p.status !== "verify");
+  const vsList = vsColourCards(fashion.filter(isVS)), rest = fashion.filter(p => !isVS(p));
+  for (const p of rest.concat(vsList)){
+    const off = offShown(p) || 0, now = finalSAR(p), was = off > 0 ? wasSAR(p) : null;
+    const cat = catOf(p) === "shoes" ? (STYLE1[p.style] || "Shoes") : (CAT1[catOf(p)] || catOf(p));
+    out.push({ key:"p:" + (p._link || p.handle), brand: BRANDS[brandOf(p)] || brandOf(p), cat, name: p.title + (p._color ? " — " + p._color : ""), title: p.title, color: p._color || "",
+      image: p.image || "", now, was, pct: off > 0 ? off : 0, out: p.status === "unavailable" || p.status === "discontinued" });
+  }
+  if (MK && MK !== MK_EMPTY) for (const p0 of mkIndex().values()){
+    const p = mkPriced(p0), now = mkSAR(p.price, p), was = p.compare && p.compare > p.price ? mkSAR(p.compare, p) : null;
+    out.push({ key:"m:" + p.id, brand: mkBrand(p), cat: mkCatAr(p.cat) || "Makeup", name: p.title, title: p.title, color: "", image: p.image ? (p.image.startsWith("//") ? "https:" + p.image : p.image) : "",
+      now, was, pct: was ? (p.discPct || Math.round(100 * (1 - p.price / p.compare))) : 0, out: p.available === false || p.oos });
+  }
+  for (const x of out){
+    x.problem = !x.image ? "لا توجد صورة للقطعة" : !(x.now > 0) ? "لا يوجد سعر مؤكد" : /sephora\.com|toofaced\.com/.test(x.image) ? "المتجر يمنع استخدام صورته في التصميم"
+      : /victoriassecret\.com/.test(x.image) && !(SG.imgIx && SG.imgIx[x.image]) ? "صورتها تُجهَّز للتصميم في التحديث القادم (خلال ٣٠ دقيقة)" : "";
+  }
+  return out;
+}
+const sgByKey = () => new Map(sgCatalog().map(x => [x.key, x]));
+/* the product's own photo, drawable into a downloadable image: the site's own copy, the photo server itself, or a public image relay */
+function sgImgSrcs(u){
+  const big = /victoriassecret\.com/.test(u) ? u : img(u, 1400) || u, c = SG.imgIx && SG.imgIx[u];
+  const out = []; if (c) out.push(BASE + "snapimg/" + c);
+  if (!/victoriassecret\.com|sephora\.com|toofaced\.com/.test(u)) out.push(big);
+  if (!/victoriassecret\.com|sephora\.com|toofaced\.com/.test(u)) out.push("https://wsrv.nl/?url=" + encodeURIComponent(u) + "&w=1400&output=jpg&q=95");
+  return out;
+}
+const sgLoad = src => new Promise((ok, no) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = () => no(new Error("load")); i.src = src; });
+async function sgPhoto(u){
+  for (const s of sgImgSrcs(u)){
+    try { const i = await sgLoad(s); const c = document.createElement("canvas"); c.width = 4; c.height = 4; c.getContext("2d").drawImage(i, 0, 0, 4, 4); c.getContext("2d").getImageData(0, 0, 1, 1); return i; } catch {}
+  }
+  return null;
+}
+/* the photo's own empty studio margin trimmed (nothing else changed) → { canvas, bg } in a 3:4 frame */
+function sgFrame(im){
+  const w = im.naturalWidth, h = im.naturalHeight, c = document.createElement("canvas"); c.width = w; c.height = h;
+  const x = c.getContext("2d"); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, w, h).data;
+  const bg = [d[0 + 4 * (2 * w + 2)], d[1 + 4 * (2 * w + 2)], d[2 + 4 * (2 * w + 2)]];
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let yy = 0; yy < h; yy += 2) for (let xx = 0; xx < w; xx += 2){ const k = 4 * (yy * w + xx);
+    if (Math.abs(d[k] - bg[0]) + Math.abs(d[k + 1] - bg[1]) + Math.abs(d[k + 2] - bg[2]) > 36){ if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; } }
+  if (x1 < 0){ x0 = 0; y0 = 0; x1 = w; y1 = h; }
+  const bw = x1 - x0, bh = y1 - y0, fh = Math.max(bh, bw * 4 / 3) * 1.08, fw = fh * 3 / 4;
+  const f = document.createElement("canvas"); f.width = Math.round(fw); f.height = Math.round(fh);
+  const g = f.getContext("2d"); g.fillStyle = `rgb(${bg})`; g.fillRect(0, 0, f.width, f.height);
+  g.drawImage(c, Math.round(fw / 2 - (x0 + x1) / 2), Math.round(fh / 2 - (y0 + y1) / 2));
+  return { canvas: f, bg: `rgb(${bg})` };
+}
+async function sgFonts(){
+  if (!document.getElementById("sgFonts")){ const l = document.createElement("link"); l.id = "sgFonts"; l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap"; document.head.appendChild(l); }
+  try { await Promise.all(['600 46px "Cormorant Garamond"', 'italic 500 34px "Cormorant Garamond"', '300 25px Jost', '400 30px Jost', '500 104px Jost'].map(f => document.fonts.load(f))); } catch {}
+}
+const SG_SERIF = '"Cormorant Garamond", Georgia, serif', SG_SANS = 'Jost, "Helvetica Neue", Arial, sans-serif';
+function sgRound(x, X, Y, w, h, r){ x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
+function sgWrap(x, text, maxW, maxLines){
+  const words = String(text).split(/\s+/), lines = []; let cur = "";
+  for (const w of words){ const t = cur ? cur + " " + w : w; if (x.measureText(t).width <= maxW || !cur) cur = t; else { lines.push(cur); cur = w; } }
+  if (cur) lines.push(cur);
+  if (lines.length > maxLines){ const keep = lines.slice(0, maxLines); let l = keep[maxLines - 1]; while (l && x.measureText(l + "…").width > maxW) l = l.slice(0, -1); keep[maxLines - 1] = l.trim() + "…"; return keep; }
+  return lines;
+}
+function sgPriceBlock(x, it, X, Ybottom, align){
+  const pink = "#d0306b";
+  x.textAlign = align; let y = Ybottom;
+  if (it.was){
+    x.font = `300 36px ${SG_SANS}`; x.fillStyle = "#9b8b91"; const t = fmt(it.was) + " SAR"; x.fillText(t, X, y);
+    const tw = x.measureText(t).width, sx = align === "center" ? X - tw / 2 : X; x.fillRect(sx, y - 12, tw, 2); y -= 66;
+  }
+  x.font = `500 104px ${SG_SANS}`; x.fillStyle = it.was ? pink : "#2a2124"; const n = fmt(it.now); const nw = x.measureText(n).width;
+  x.font = `400 32px ${SG_SANS}`; const sw = x.measureText("SAR").width;
+  const startX = align === "center" ? X - (nw + 12 + sw) / 2 : X;
+  x.textAlign = "left"; x.font = `500 104px ${SG_SANS}`; x.fillText(n, startX, y); x.font = `400 32px ${SG_SANS}`; x.fillText("SAR", startX + nw + 12, y);
+  if (it.pct > 0){
+    y -= 128; x.font = `500 30px ${SG_SANS}`; const t = it.pct + "% OFF", tw = x.measureText(t).width + 36;
+    const px = align === "center" ? X - tw / 2 : X; x.fillStyle = "#fde3ec"; sgRound(x, px, y - 38, tw, 52, 26); x.fill();
+    x.fillStyle = "#c2275f"; x.textAlign = "left"; x.fillText(t, px + 18, y - 1);
+  }
+  x.textAlign = "left";
+}
+async function sgDraw(items, opts){
+  await sgFonts();
+  const c = document.createElement("canvas"); c.width = SG_W; c.height = SG_H; const x = c.getContext("2d");
+  x.fillStyle = opts.bg === "pink" ? "#fbf2f4" : "#ffffff"; x.fillRect(0, 0, SG_W, SG_H);
+  x.textAlign = "center"; x.fillStyle = "#2a2124"; x.font = `400 30px ${SG_SANS}`;
+  if ("letterSpacing" in x) x.letterSpacing = "14px"; x.fillText("RAGHAD OUTLET", SG_W / 2 + 7, 206); if ("letterSpacing" in x) x.letterSpacing = "0px";
+  x.fillStyle = "#d9467c"; x.fillRect(SG_W / 2 - 28, 236, 56, 2);
+  if (opts.title){ x.fillStyle = "#5b4950"; x.font = `italic 500 46px ${SG_SERIF}`; x.fillText(opts.title, SG_W / 2, 300); }
+  const cardBg = "#ffffff", border = opts.bg === "pink" ? "#f1dde4" : "#efe3e7";
+  const photos = await Promise.all(items.map(it => sgPhoto(it.image)));
+  if (photos.some(p => !p)) throw new Error("photo");
+  const solo = items.length === 1;
+  const top = opts.title ? 350 : 300, bottom = 1650;
+  if (solo){
+    const it = items[0], fr = sgFrame(photos[0]), ch = bottom - top, cw = 960, X = 60, Y = top + 10;
+    x.fillStyle = cardBg; sgRound(x, X, Y, cw, ch - 20, 26); x.fill(); x.strokeStyle = border; x.lineWidth = 2; x.stroke();
+    const ih = 860, iw = ih * 0.75, ix = SG_W / 2 - iw / 2, iy = Y + 40;
+    x.save(); sgRound(x, ix, iy, iw, ih, 18); x.clip(); x.fillStyle = fr.bg; x.fillRect(ix, iy, iw, ih); x.drawImage(fr.canvas, ix, iy, iw, ih); x.restore();
+    x.textAlign = "center"; x.fillStyle = "#2a2124"; x.font = `600 46px ${SG_SERIF}`;
+    const ls = sgWrap(x, it.title, 860, 2); ls.forEach((l, i) => x.fillText(l, SG_W / 2, iy + ih + 70 + i * 50));
+    let ty = iy + ih + 70 + ls.length * 50;
+    x.font = `300 25px ${SG_SANS}`; x.fillStyle = "#7d6c72"; x.fillText([it.brand, it.color].filter(Boolean).join(" · "), SG_W / 2, ty + 4);
+    sgPriceBlock(x, it, SG_W / 2, Y + ch - 70, "center");
+    return c;
+  }
+  const gap = 34, ch = Math.min(640, (bottom - top - gap) / 2), iw = Math.round(ch * 0.75);
+  items.forEach((it, k) => {
+    const X = 60, Y = top + 10 + k * (ch + gap), cw = 960, fr = sgFrame(photos[k]);
+    x.fillStyle = cardBg; sgRound(x, X, Y, cw, ch, 26); x.fill(); x.strokeStyle = border; x.lineWidth = 2; x.stroke();
+    const left = opts.side !== "right", ix = left ? X : X + cw - iw;
+    x.save(); sgRound(x, X, Y, cw, ch, 26); x.clip(); x.fillStyle = fr.bg; x.fillRect(ix, Y, iw, ch); x.drawImage(fr.canvas, ix, Y, iw, ch); x.restore();
+    const tx = left ? X + iw + 44 : X + 44, tw = cw - iw - 84;
+    x.textAlign = "left"; x.fillStyle = "#2a2124"; x.font = `600 44px ${SG_SERIF}`;
+    const ls = sgWrap(x, it.title, tw, 3); ls.forEach((l, i) => x.fillText(l, tx, Y + 96 + i * 48));
+    let ty = Y + 96 + ls.length * 48 + 4;
+    x.font = `300 25px ${SG_SANS}`; x.fillStyle = "#7d6c72";
+    sgWrap(x, [it.color, it.brand].filter(Boolean).join(" · "), tw, 2).forEach((l, i) => x.fillText(l, tx, ty + i * 32));
+    sgPriceBlock(x, it, tx, Y + ch - 56, "left");
+  });
+  return c;
+}
+const sgBlob = c => new Promise(ok => c.toBlob(ok, "image/png"));
+/* a design is drawn from the products' LATEST data each time (never from old saved prices) */
+async function sgMake(keys, opts, id){
+  const by = sgByKey(), items = keys.map(k => by.get(k)).filter(Boolean);
+  const gone = keys.filter(k => !by.has(k));
+  if (gone.length) throw new Error("بعض القطع لم تعد في الموقع");
+  const bad = items.filter(i => i.problem); if (bad.length) throw new Error(bad.map(i => i.name + ": " + i.problem).join("، "));
+  let c; try { c = await sgDraw(items, opts); } catch (e) { throw new Error(e.message === "photo" ? "تعذّر تحميل صورة إحدى القطع من المتجر" : e.message); }
+  const blob = await sgBlob(c);
+  const d = { id: id || ("d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), keys, opts, at: Date.now(), blob,
+    items: items.map(i => ({ name:i.name, brand:i.brand, now:i.now, was:i.was, pct:i.pct })) };
+  await sgSave(d); return d;
+}
+async function sgGenerate(){
+  if (SG.busy || !SG.sel.length) return;
+  SG.busy = true; SG.msg = "جارٍ إنشاء التصاميم…"; drawSnapGen();
+  const opts = { bg: SG.bg, side: SG.side, title: SG.title.trim() }, per = SG.per, made = [], errs = [];
+  for (let i = 0; i < SG.sel.length; i += per){
+    const keys = SG.sel.slice(i, i + per);
+    try { made.push(await sgMake(keys, opts)); } catch (e) { errs.push(e.message); }
+    SG.msg = `تم ${arN(made.length)} من ${arN(Math.ceil(SG.sel.length / per))}…`; drawSnapGen();
+  }
+  SG.busy = false; SG.msg = (made.length ? `تم إنشاء ${arN(made.length)} تصميم.` : "") + (errs.length ? " لم يُنشأ: " + errs.join(" | ") : "");
+  await sgRefresh();
+}
+async function sgRefresh(){ try { SG.designs = (await sgAll()).sort((a, b) => b.at - a.at); } catch { SG.designs = []; } drawSnapGen(); }
+function sgDownload(blob, name){ const u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); }
+/* "download all": one ZIP file (no compression — the PNG files are already compressed) */
+async function sgZip(files){
+  const crcT = new Uint32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+  const crc = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = crcT[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const parts = [], central = []; let off = 0;
+  for (const f of files){
+    const data = new Uint8Array(await f.blob.arrayBuffer()), name = new TextEncoder().encode(f.name), cr = crc(data);
+    const h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint32(14, cr, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true);
+    parts.push(h, name, data);
+    const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint32(16, cr, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    central.push(c, name); off += 30 + name.length + data.length;
+  }
+  const csize = central.reduce((s, p) => s + p.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, e], { type:"application/zip" });
+}
+const sgName = (d, i) => "raghad-snap-" + new Date(d.at).toISOString().slice(0, 10) + "-" + String(i + 1).padStart(2, "0") + ".png";
+let sgURLs = [];
+function drawSnapGen(){
+  const box = $("#snapGen"); if (!box) return;
+  sgURLs.forEach(u => URL.revokeObjectURL(u)); sgURLs = [];
+  if (!SG.open){ box.innerHTML = `<button class="btn solid" id="sgOpen">Create Snapchat Design — <span lang="ar">إنشاء تصميم سناب</span></button>${SG.designs.length ? ` <span class="small">${arN(SG.designs.length)} تصميم محفوظ على هذا الجهاز</span>` : ""}`; $("#sgOpen").onclick = () => { SG.open = true; ensureMK().then(drawSnapGen); drawSnapGen(); }; return; }
+  const all = sgCatalog(), by = new Map(all.map(x => [x.key, x]));
+  const q = SG.q.trim().toLowerCase();
+  const brands = [...new Set(all.map(x => x.brand))].sort(), cats = [...new Set(all.filter(x => !SG.brand || x.brand === SG.brand).map(x => x.cat))].sort();
+  const list = all.filter(x => (!SG.brand || x.brand === SG.brand) && (!SG.cat || x.cat === SG.cat) && (!SG.disc || x.pct > 0) && (!q || (x.name + " " + x.brand).toLowerCase().includes(q)));
+  const priceTxt = x => x.now > 0 ? `${fmt(x.now)} SAR${x.was ? ` <s>${fmt(x.was)}</s> <b class="sgpct">−${x.pct}%</b>` : ""}` : "—";
+  const thumb = x => x.image ? `<img loading="lazy" src="${esc(/sephora\.com/.test(x.image) ? mkImg(x.image, 160) : img(x.image, 160))}" alt="">` : "<span></span>";
+  const row = x => `<label class="sgrow${x.problem ? " bad" : ""}"><input type="checkbox" data-sgk="${esc(x.key)}" ${SG.sel.includes(x.key) ? "checked" : ""} ${x.problem ? "disabled" : ""}>${thumb(x)}
+    <span class="sgtx"><b dir="ltr">${esc(x.name)}</b><small dir="ltr">${esc(x.brand)} · ${esc(x.cat)}${x.out ? " · Sold out" : ""}</small><small dir="ltr">${priceTxt(x)}</small>${x.problem ? `<small class="warnline" lang="ar">${esc(x.problem)} — لا يمكن استخدامها في تصميم</small>` : ""}</span></label>`;
+  const sel = SG.sel.map(k => by.get(k)).filter(Boolean);
+  box.innerHTML = `<div class="sgwrap">
+  <div class="sghead"><h4>Create Snapchat Design — <span lang="ar">إنشاء تصميم سناب</span></h4><button class="btn quiet" id="sgClose">إغلاق الأداة</button></div>
+  <div class="sgcols">
+   <div class="sgpick">
+    <div class="sgfilters"><input id="sgQ" type="search" placeholder="ابحثي باسم القطعة…" value="${esc(SG.q)}">
+      <select id="sgBrand"><option value="">كل الماركات</option>${brands.map(b => `<option ${b === SG.brand ? "selected" : ""}>${esc(b)}</option>`).join("")}</select>
+      <select id="sgCat"><option value="">كل الأقسام</option>${cats.map(c => `<option ${c === SG.cat ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+      <label class="small"><input type="checkbox" id="sgDisc" ${SG.disc ? "checked" : ""}> المخفّض فقط</label></div>
+    <p class="small">${arN(list.length)} قطعة${MK && MK !== MK_EMPTY ? "" : " (جارٍ تحميل المكياج…)"}</p>
+    <div class="sglist">${list.slice(0, SG.limit).map(row).join("") || '<p class="small">لا توجد قطع بهذا البحث.</p>'}</div>
+    ${list.length > SG.limit ? `<button class="btn quiet" id="sgMore">عرض المزيد (${arN(list.length - SG.limit)})</button>` : ""}
+   </div>
+   <div class="sgside">
+    <h5>القطع المختارة (${arN(sel.length)})</h5>
+    <div class="sgsel">${sel.map((x, i) => `<div class="sgchip">${thumb(x)}<span class="sgtx"><b dir="ltr">${esc(x.name)}</b><small dir="ltr">${esc(x.brand)} · ${priceTxt(x)}</small></span>
+      <span class="sgord"><button data-sgup="${i}" title="تقديم" ${i ? "" : "disabled"}>↑</button><button data-sgrm="${esc(x.key)}" title="إزالة">×</button></span></div>`).join("") || '<p class="small">اختاري القطع من القائمة.</p>'}</div>
+    ${sel.length ? '<button class="btn quiet" id="sgClear">إزالة الكل</button>' : ""}
+    <div class="sgopts">
+      <p><b>المقاس:</b> <span dir="ltr">Snapchat Story · 1080 × 1920 (9:16)</span></p>
+      <label>عدد القطع في كل صورة <select id="sgPer"><option value="2" ${SG.per === 2 ? "selected" : ""}>٢ (الافتراضي)</option><option value="1" ${SG.per === 1 ? "selected" : ""}>١</option></select></label>
+      <label>الخلفية <select id="sgBg"><option value="white" ${SG.bg === "white" ? "selected" : ""}>أبيض</option><option value="pink" ${SG.bg === "pink" ? "selected" : ""}>وردي فاتح</option></select></label>
+      <label>مكان صورة القطعة <select id="sgSide"><option value="left" ${SG.side === "left" ? "selected" : ""}>يسار (السعر يمين)</option><option value="right" ${SG.side === "right" ? "selected" : ""}>يمين (السعر يسار)</option></select></label>
+      <label>عنوان صغير تحت الاسم (اختياري) <input id="sgTitle" dir="ltr" maxlength="40" value="${esc(SG.title)}" placeholder="مثال: Victoria's Secret Pajamas"></label>
+      <p class="small">التصميم: أنيق وبسيط — صورة القطعة الحقيقية من الموقع بجانب سعرها. السعر الأصلي مشطوب والسعر بعد الخصم والنسبة فقط للقطع المخفّضة، وللقطع غير المخفّضة سعرها العادي فقط.</p>
+      <button class="btn solid" id="sgGo" ${!sel.length || SG.busy ? "disabled" : ""}>Generate Designs — إنشاء التصاميم (${arN(Math.ceil(sel.length / SG.per) || 0)})</button>
+      ${SG.msg ? `<p class="small" lang="ar">${esc(SG.msg)}</p>` : ""}
+    </div>
+   </div>
+  </div>
+  <div class="sgres"><div class="sghead"><h5>التصاميم المحفوظة (${arN(SG.designs.length)}) <span class="small">— محفوظة على هذا الجهاز، لا يُنشر شيء تلقائياً</span></h5>
+    ${SG.designs.length ? '<button class="btn quiet" id="sgAll">تنزيل الكل (ZIP)</button>' : ""}</div>
+   <div class="snapgrid">${SG.designs.map((d, i) => { const u = URL.createObjectURL(d.blob); sgURLs.push(u);
+     return `<figure class="snapfig"><a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="" width="216" height="384"></a>
+      <figcaption>${d.items.map(t => `<span dir="ltr">${esc(t.name)} · ${fmt(t.now)} SAR${t.pct ? " (−" + t.pct + "%)" : ""}</span>`).join("<br>")}<br><span class="muted">${esc(when(new Date(d.at).toISOString()))}</span></figcaption>
+      <div class="sgacts"><button class="btn quiet" data-sgdl="${esc(d.id)}">تنزيل PNG</button><button class="btn quiet" data-sgre="${esc(d.id)}">إعادة إنشاء</button><button class="btn quiet" data-sged="${esc(d.id)}">تعديل القطع</button><button class="btn quiet" data-sgdel="${esc(d.id)}">حذف</button></div></figure>`; }).join("")}</div>
+  </div></div>`;
+  const keep = (id, fn) => { const el = $(id); if (el) fn(el); };
+  keep("#sgClose", el => el.onclick = () => { SG.open = false; drawSnapGen(); });
+  keep("#sgQ", el => { el.oninput = () => { SG.q = el.value; SG.limit = 60; clearTimeout(SG.t); SG.t = setTimeout(() => { drawSnapGen(); const n = $("#sgQ"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); }; });
+  keep("#sgBrand", el => el.onchange = () => { SG.brand = el.value; SG.cat = ""; SG.limit = 60; drawSnapGen(); });
+  keep("#sgCat", el => el.onchange = () => { SG.cat = el.value; SG.limit = 60; drawSnapGen(); });
+  keep("#sgDisc", el => el.onchange = () => { SG.disc = el.checked; drawSnapGen(); });
+  keep("#sgMore", el => el.onclick = () => { SG.limit += 60; drawSnapGen(); });
+  keep("#sgClear", el => el.onclick = () => { SG.sel = []; drawSnapGen(); });
+  keep("#sgPer", el => el.onchange = () => { SG.per = Number(el.value); drawSnapGen(); });
+  keep("#sgBg", el => el.onchange = () => { SG.bg = el.value; });
+  keep("#sgSide", el => el.onchange = () => { SG.side = el.value; });
+  keep("#sgTitle", el => el.oninput = () => { SG.title = el.value; });
+  keep("#sgGo", el => el.onclick = sgGenerate);
+  keep("#sgAll", el => el.onclick = async () => sgDownload(await sgZip(SG.designs.slice().reverse().map((d, i) => ({ name: sgName(d, i), blob: d.blob }))), "raghad-snapchat-designs.zip"));
+  box.querySelectorAll("[data-sgk]").forEach(c => c.onchange = () => { const k = c.dataset.sgk; SG.sel = c.checked ? [...new Set(SG.sel.concat(k))] : SG.sel.filter(x => x !== k); drawSnapGen(); });
+  box.querySelectorAll("[data-sgrm]").forEach(b => b.onclick = () => { SG.sel = SG.sel.filter(x => x !== b.dataset.sgrm); drawSnapGen(); });
+  box.querySelectorAll("[data-sgup]").forEach(b => b.onclick = () => { const i = Number(b.dataset.sgup); [SG.sel[i - 1], SG.sel[i]] = [SG.sel[i], SG.sel[i - 1]]; drawSnapGen(); });
+  const find = id => SG.designs.find(d => d.id === id);
+  box.querySelectorAll("[data-sgdl]").forEach(b => b.onclick = () => { const d = find(b.dataset.sgdl); sgDownload(d.blob, sgName(d, SG.designs.length - 1 - SG.designs.indexOf(d))); });
+  box.querySelectorAll("[data-sgdel]").forEach(b => b.onclick = async () => { if (!confirmNow("حذف هذا التصميم؟")) return; await sgDel(b.dataset.sgdel); await sgRefresh(); });
+  box.querySelectorAll("[data-sgre]").forEach(b => b.onclick = async () => { const d = find(b.dataset.sgre); b.disabled = true; b.textContent = "جارٍ…";
+    try { await sgMake(d.keys, d.opts, d.id); SG.msg = "أُعيد إنشاء التصميم بآخر الأسعار."; } catch (e) { SG.msg = "تعذّرت إعادة الإنشاء: " + e.message; } await sgRefresh(); });
+  box.querySelectorAll("[data-sged]").forEach(b => b.onclick = () => { const d = find(b.dataset.sged); SG.sel = d.keys.slice(); SG.per = d.keys.length === 1 ? 1 : 2; Object.assign(SG, { bg: d.opts.bg, side: d.opts.side, title: d.opts.title || "" });
+    drawSnapGen(); box.scrollIntoView({ behavior:"smooth" }); });
+}
+const confirmNow = m => window.confirm(m);
+
 /* Snapchat Promotions — تصاميم السناب: preview and full-resolution download of each 1080 × 1920 story image */
 function drawSnap(ix){
   const box = $("#snapBox"); if (!box) return;
@@ -2549,6 +2821,7 @@ function wireAdmin(list){
   J("fixes.json", { fixes: [] }).then(a => { FIX.list = a.fixes || []; FIXL.list = a.fixes || []; drawFixes(); drawProblems(); drawDash(products()); redrawSide(); });
   J("changes.json", { runs: [] }).then(a => { CHG.runs = a.runs || []; drawChanges(); drawMonitor(products()); });
   J("snap/index.json", null).then(drawSnap);
+  J("snapimg/index.json", {}).then(ix => { SG.imgIx = ix || {}; }); sgRefresh();
   J("vs.json", {}).then(a => { MON.vs = a; drawMonitor(products()); });
   J("audit.json", {}).then(a => { MON.audit = a; drawMonitor(products()); });
   drawBrands(list); drawMonitor(list); drawDash(list); loadDash();
