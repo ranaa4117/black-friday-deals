@@ -426,7 +426,7 @@ nav.tabs .soonlink small{font:300 10px var(--sans);letter-spacing:.08em;text-tra
 .mk-dates{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:4px 0 18px;font-size:14px}.chip.ok{background:#eaf6ee;border-color:#9fd0ae}
 .itin textarea{width:100%;font:13px/1.5 monospace}.itlist{font-size:12px;max-height:200px;overflow:auto;padding-inline-start:22px}.itlist li{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #f1eaec;padding:3px 0}.itlist li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .btn.sm{padding:4px 8px;font-size:12px}.ittab{overflow:auto;border:1px solid #eee;border-radius:10px;margin:8px 0}.ittab table,.ithist table{width:100%;border-collapse:collapse;font-size:12.5px}.ittab th,.ittab td,.ithist th,.ithist td{padding:8px;border-bottom:1px solid #f1eaec;vertical-align:top;text-align:start}
-.ittab img{width:56px;height:74px;object-fit:cover;border-radius:6px;background:#f6f1f2}.ittab .orig-btn{margin-top:6px;font-size:11px;padding:4px 8px}.ittitle{width:100%;margin-top:4px;font-size:12px}.ittab tr.rej{opacity:.45}
+.ittab img{width:56px;height:74px;object-fit:cover;border-radius:6px;background:#f6f1f2}.ittab .orig-btn{margin-top:6px;font-size:11px;padding:4px 8px;letter-spacing:0;text-transform:none;display:inline-block}.ittitle{width:100%;margin-top:4px;font-size:12px}.ittab tr.rej{opacity:.45}
 .itst{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;background:#eee}.itst.ok{background:#e3f4e8;color:#1d6b3a}.itst.warn{background:#fff3d6;color:#7a5600}.itst.bad{background:#fde3e3;color:#9b1c1c}.itst.info{background:#e6eefb;color:#1f4c8f}.itst.muted{background:#f1f1f1;color:#777}
 .ithist{margin-top:14px}.itjob h4{margin:14px 0 4px}
 .sgwrap{border:1px solid #ead9df;border-radius:14px;padding:16px;margin:8px 0 22px;background:#fffafb}
@@ -625,7 +625,7 @@ const PASS_HASH = "d6f7961e955b42afb04e910ef174ce7b82af4efe180a05605bc68aee28cad
 const REPO = "ranaa4117/black-friday-deals";
 const WORKFLOW = "self-portrait-update.yml";
 const LS = "sp-edit-v1";
-const APP_VERSION = "57";
+const APP_VERSION = "58";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
@@ -2542,13 +2542,13 @@ function drawIntake(){
   const sizesOf = r => r ? [...new Set((r.sizes || []).filter(s => s.a).map(s => s.s))].slice(0, 14).join(" · ") + ((r.sizes || []).some(s => !s.a) ? ` <span class="muted">(${(r.sizes || []).filter(s => !s.a).length} غير متوفر)</span>` : "") : "";
   const colorsOf = r => r ? ((r.variants || []).length ? r.variants.filter(v => v.a).map(v => v.color) : (r.colors || [])).slice(0, 10).join(" · ") : "";
   const row = (it, i) => {
-    const c = IT.choice[job.id + ":" + i] || (IT.choice[job.id + ":" + i] = { ok: it.status === "ready" || (it.status === "exists" && (it.changes || []).length > 0), cat: (it.record && it.record.cat) || "", title: "", formulaOk: false });
+    const c = IT.choice[job.id + ":" + i];
     const r = it.record, pr = itPrice(it, c.cat), can = ["ready", "exists", "review"].includes(it.status) && (r || it.queue);
     const curP = (v, cur) => v == null ? "—" : (cur === "€" ? eur(v) : "$" + v);
     return `<tr class="${it.status}">
       <td>${r && r.image ? `<img loading="lazy" src="${esc(img(r.image, 160))}" alt="">` : ""}</td>
       <td><b dir="ltr">${esc(r ? r.title : "")}</b>${r && ["sp","md","ef"].includes(it.brand) && can ? `<input class="ittitle" data-itt="${i}" dir="ltr" placeholder="اسم مختلف (اختياري)" value="${esc(c.title)}">` : ""}
-        <div class="small" dir="ltr">${esc(IT_BRAND[it.brand] || it.brand || "—")}</div>${adminOrigUrl(it.url)}</td>
+        <div class="small" dir="ltr">${esc(IT_BRAND[it.brand] || it.brand || "—")}</div>${adminOrigUrl(it.url, "View Original Product")}</td>
       <td>${(it.cats || []).length && can ? `<select data-itc="${i}">${!c.cat ? '<option value="">— اختاري —</option>' : ""}${it.cats.map(k => `<option value="${k}" ${k === c.cat ? "selected" : ""}>${esc(IT_CAT[k] || k)}</option>`).join("")}</select>` : esc(IT_CAT[c.cat] || c.cat || "—")}</td>
       <td dir="ltr">${r ? curP(r.compare > r.price ? r.compare : r.price, pr && pr.cur) : "—"}</td>
       <td dir="ltr">${r && r.compare > r.price ? curP(r.price, pr && pr.cur) : "—"}</td>
@@ -2561,6 +2561,7 @@ function drawIntake(){
   };
   const counts = j => { const by = s => j.items.filter(x => x.status === s).length;
     return { got: j.items.filter(x => x.record).length, added: by("added"), updated: by("updated"), rejected: by("rejected"), failed: j.items.filter(x => ["failed","unavailable"].includes(x.status)) }; };
+  if (job) job.items.forEach((it, i) => { const k = job.id + ":" + i; if (!IT.choice[k]) IT.choice[k] = { ok: it.status === "ready" || (it.status === "exists" && (it.changes || []).length > 0), cat: (it.record && it.record.cat) || "", title: "", formulaOk: false }; });
   const failedHere = job ? job.items.filter(x => ["failed", "unavailable"].includes(x.status)) : [];
   const sel = job ? job.items.map((it, i) => [it, i, IT.choice[job.id + ":" + i]]).filter(([it, i, c]) => c && c.ok && ["ready", "exists", "review"].includes(it.status)) : [];
   box.innerHTML = `
