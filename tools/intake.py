@@ -239,8 +239,8 @@ def read_one(u):
         if b == "vs":
             return read_vs(u)
         if b == "macys":
-            return item(u, "review", "Macy's يمنع خوادم الموقع من قراءة صفحاته، لذلك لا تظهر بياناتها هنا. عند اعتمادها تُرسل لفحص Macy's الذي يعمل كل ساعة: يقرأ الصفحة الرسمية ويضيفها فقط إذا تأكدت كل بياناتها (السعر، المقاسات، الصور).",
-                        brand="macys", cats=["jackets", "coats", "scarves", "shoes"], catConfirmed=False, queue=True)
+            return item(u, "unavailable", "Macy's يمنع خوادم الموقع من قراءة صفحاته، فلا يمكن قراءة بياناتها هنا. منتجات Macy's تُحدَّث في فحص Macy's كل ساعة؛ إضافة روابط جديدة منه تحتاج تعديل ذلك الفحص (لم يُسمح لي بتعديله بعد).",
+                        brand="macys")
         if b == "sephora":
             mk = read_makeup(u, "sephora")
             if mk["status"] == "exists":
@@ -323,9 +323,7 @@ def op_apply(cmd, db):
             it["status"], it["reason"] = "review", it.get("reason", "") + " (لم تُعتمد معادلة السعر)"
             continue
         fresh = with_dup(read_one(it["url"]), idx)   # never add stale data: the official page is read again now
-        if fresh.get("brand") == "macys":
-            fresh["record"] = {}
-        elif not fresh.get("record") or fresh["status"] in ("failed", "unavailable"):
+        if not fresh.get("record") or fresh["status"] in ("failed", "unavailable"):
             it.update(status=fresh["status"], reason="عند الاعتماد: " + fresh.get("reason", ""))
             continue
         r = fresh["record"]
