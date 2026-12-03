@@ -424,6 +424,7 @@ nav.tabs .soonlink small{font:300 10px var(--sans);letter-spacing:.08em;text-tra
 .mk-contents ul{padding-left:18px;margin:6px 0}
 .mk-camp{font:400 28px var(--serif);margin:18px 0 10px}.mk-camp small{font-size:16px;font-style:italic;color:var(--stone);margin-inline-start:8px}
 .mk-dates{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:4px 0 18px;font-size:14px}.chip.ok{background:#eaf6ee;border-color:#9fd0ae}
+.snapgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:12px}.snapfig{margin:0;display:flex;flex-direction:column;gap:8px}.snapfig img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border:1px solid #eee;border-radius:10px;background:#faf5f6}.snapfig figcaption{font-size:12px;line-height:1.6}
 .adm-note{margin-top:10px;padding:10px 12px;border:1px dashed #8a6d3b;background:#fbf6ea;font-size:13px;line-height:1.7}
 .orig-btn{display:block;margin-top:10px;border:1px dashed #8a6d3b;color:#5c4519;background:#fbf6ea}.orig-list .orig-btn{margin-top:6px}
 .mk-bfb{background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:44px 20px;margin:6px 0 14px;text-align:center}
@@ -606,7 +607,7 @@ const PASS_HASH = "d6f7961e955b42afb04e910ef174ce7b82af4efe180a05605bc68aee28cad
 const REPO = "ranaa4117/black-friday-deals";
 const WORKFLOW = "self-portrait-update.yml";
 const LS = "sp-edit-v1";
-const APP_VERSION = "50";
+const APP_VERSION = "51";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
@@ -1757,8 +1758,8 @@ function wireStats(){
 }
 
 /* ---------- admin: one page per job, with a sidebar ---------- */
-const ADMIN_PAGES = [["admin","الرئيسية","Dashboard"],["stats","الإحصائيات","Analytics"],["admin-products","المنتجات","Products"],["admin-brands","البراندات","Brands"],["admin-problems","المشاكل والحلول","Problems & Fixes"],["admin-updates","سجل التحديثات","Website Updates"],["admin-monitor","المراقبة والتحقق","Monitoring & Verification"],["admin-makeup","المكياج","Makeup"],["admin-settings","الإعدادات","Settings"]];
-const ADMIN_DESC = { admin:"ملخص سريع لما يحتاج انتباهك. اضغطي على أي بطاقة لفتح التفاصيل.", stats:"", "admin-products":"كل المنتجات: السعر، حالة الخصم، ورابط القطعة في المتجر الأصلي.", "admin-brands":"كل ماركة: حالتها، عدد منتجاتها، أقسامها، مصدرها، ومبلغ الإضافة في سعرها.", "admin-problems":"كل مشكلة في الموقع أو الماركات: ماذا حدث، سببها، كيف حُلّت، وكيف تم التحقق.", "admin-updates":"ما تغيّر فعلاً في الموقع وبياناته في كل تحديث.", "admin-monitor":"حالة المراقبة التلقائية للأسعار والخصومات، وما يحتاج تحققاً.", "admin-makeup":"عروض سيفورا وتخفيضات المكياج ومجموعات الهدايا: ما قُرئ ومتى، الحملات النشطة والمنتهية، الشروط، وما ينقصه سعر.", "admin-settings":"سعر الصرف، المزامنة والنشر، النسخ الاحتياطي، وطريقة العرض." };
+const ADMIN_PAGES = [["admin","الرئيسية","Dashboard"],["stats","الإحصائيات","Analytics"],["admin-products","المنتجات","Products"],["admin-brands","البراندات","Brands"],["admin-problems","المشاكل والحلول","Problems & Fixes"],["admin-updates","سجل التحديثات","Website Updates"],["admin-monitor","المراقبة والتحقق","Monitoring & Verification"],["admin-makeup","المكياج","Makeup"],["admin-snap","تصاميم السناب","Snapchat Promotions"],["admin-settings","الإعدادات","Settings"]];
+const ADMIN_DESC = { admin:"ملخص سريع لما يحتاج انتباهك. اضغطي على أي بطاقة لفتح التفاصيل.", stats:"", "admin-products":"كل المنتجات: السعر، حالة الخصم، ورابط القطعة في المتجر الأصلي.", "admin-brands":"كل ماركة: حالتها، عدد منتجاتها، أقسامها، مصدرها، ومبلغ الإضافة في سعرها.", "admin-problems":"كل مشكلة في الموقع أو الماركات: ماذا حدث، سببها، كيف حُلّت، وكيف تم التحقق.", "admin-updates":"ما تغيّر فعلاً في الموقع وبياناته في كل تحديث.", "admin-snap":"صور ستوري سناب (1080 × 1920) لبجامات Victoria's Secret المخفّضة، بنفس أسعار الموقع. تتحدّث تلقائياً عند تغيّر أي سعر أو خصم.", "admin-monitor":"حالة المراقبة التلقائية للأسعار والخصومات، وما يحتاج تحققاً.", "admin-makeup":"عروض سيفورا وتخفيضات المكياج ومجموعات الهدايا: ما قُرئ ومتى، الحملات النشطة والمنتهية، الشروط، وما ينقصه سعر.", "admin-settings":"سعر الصرف، المزامنة والنشر، النسخ الاحتياطي، وطريقة العرض." };
 const isAdminRoute = r => r === "admin" || r === "stats" || r.startsWith("admin-");
 function adminShell(page, body){
   const cur = ADMIN_PAGES.find(x => x[0] === page) || ADMIN_PAGES[0], open = FIXL.list ? FIXL.list.filter(x => fixSt(x) !== "resolved").length : 0;
@@ -1911,6 +1912,9 @@ function viewAdmin(all, page){
   <section class="panel" data-pg="admin-problems"><div class="fields" style="max-width:none" id="pbBox"><p class="small">جارٍ التحميل…</p></div></section>
   <section class="panel" data-pg="old-fixes" hidden><div><h3>المشاكل والحلول</h3><p class="why">كل مشكلة في الموقع أو الماركات في مكان واحد، الأحدث أولاً: المشكلة، حالتها، وكيف حُلّت. لا تُعلَّم «تم الحل» إلا بعد التحقق.</p></div>
     <div class="fields" id="fixBox"><p class="small">جارٍ التحميل…</p></div></section>
+
+  <section class="panel" data-pg="admin-snap"><div><h3>Snapchat Promotions — تصاميم السناب</h3><p class="why">كل صورة فيها بجامتان مختلفتان بصورتهما من الموقع، والسعر الأصلي مشطوب، والسعر بعد الخصم، ونسبة الخصم — نفس ما تراه العميلات. لا يُذكر فيها أي تفاصيل عن العرض. تُصنع الصور تلقائياً من آخر أسعار مؤكدة، وتُعاد عند تغيّر أي سعر أو خصم أو لون متوفر، وتُحذف القطع التي انتهى خصمها.</p></div>
+    <div class="fields" id="snapBox" style="max-width:none"><p class="small">جارٍ التحميل…</p></div></section>
 
   <section class="panel" data-pg="admin-updates"><div><h3>سجل التحديثات</h3><p class="why">ماذا تغيّر في كل تحديث للموقع أو بياناته: السعر السابق والجديد، الخصومات المنتهية، المنتجات الجديدة، والتحديثات التي فشلت. اضغطي على أي تحديث لرؤية التفاصيل.</p></div>
     <div class="fields" id="chgBox"><p class="small">جارٍ التحميل…</p></div></section>
@@ -2473,6 +2477,23 @@ function chgInfo(it, p){
   return { head, reason, lines, sizes, kinds };
 }
 const CHG = { runs: null, f: "all" };
+/* Snapchat Promotions — تصاميم السناب: preview and full-resolution download of each 1080 × 1920 story image */
+function drawSnap(ix){
+  const box = $("#snapBox"); if (!box) return;
+  if (!ix || !(ix.images || []).length){ box.innerHTML = `<p class="small" lang="ar">لا توجد بجامات مخفّضة الآن، لذلك لا توجد صور. تُصنع الصور تلقائياً عند وجود خصم مؤكد.</p>`; return; }
+  const src = f => BASE + "snap/" + encodeURIComponent(f);
+  box.innerHTML = `<p class="small" lang="ar">آخر تحديث: <bdi dir="ltr">${esc(when(ix.generatedAt))}</bdi> · ${arN(ix.products)} قطعة مخفّضة في ${arN(ix.images.length)} صورة · سعر الصرف <bdi dir="ltr">${ix.rate}</bdi> + ${ix.add} ريال (نفس معادلة الموقع)</p>
+  ${(ix.notMade || []).length ? `<p class="warnline" lang="ar">لم تُصنع صورة لهذه القطع لأن صورتها لم تُحمَّل من المتجر (ستُعاد المحاولة في التحديث القادم): ${ix.notMade.map(esc).join("، ")}</p>` : ""}
+  <div class="snapgrid">${ix.images.map((im, i) => `<figure class="snapfig">
+    <a href="${esc(src(im.file))}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(src(im.file))}" alt="Snapchat ${i + 1}" width="216" height="384"></a>
+    <figcaption><b>${arN(i + 1)}</b> — ${im.items.map(x => `<span dir="ltr">${esc(x.title.replace(" Pajama Set", ""))} · ${esc(x.color)} · ${fmt(x.now)} SAR (−${x.pct}%)</span>`).join("<br>")}</figcaption>
+    <button class="btn quiet" data-snapdl="${esc(im.file)}">تنزيل 1080 × 1920</button></figure>`).join("")}</div>`;
+  box.querySelectorAll("[data-snapdl]").forEach(b => b.onclick = async () => {
+    const f = b.dataset.snapdl;
+    try { const r = await fetch(src(f), { cache:"no-store" }); const bl = await r.blob(); const u = URL.createObjectURL(bl);
+      const a = document.createElement("a"); a.href = u; a.download = f; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+    } catch { window.open(src(f), "_blank"); } });
+}
 function drawChanges(){
   const box = $("#chgBox"); if (!box) return;
   if (!CHG.runs) { box.innerHTML = '<p class="small">جارٍ التحميل…</p>'; return; }
@@ -2527,6 +2548,7 @@ function wireAdmin(list){
   const redrawSide = () => { const n = FIXL.list ? FIXL.list.filter(x => fixSt(x) !== "resolved").length : 0, a = document.querySelector('.admside a[href="#admin-problems"]'); if (a){ const i = a.querySelector(".badge"); if (i) i.remove(); if (n) a.insertAdjacentHTML("beforeend", `<i class="badge">${arN(n)}</i>`); } };
   J("fixes.json", { fixes: [] }).then(a => { FIX.list = a.fixes || []; FIXL.list = a.fixes || []; drawFixes(); drawProblems(); drawDash(products()); redrawSide(); });
   J("changes.json", { runs: [] }).then(a => { CHG.runs = a.runs || []; drawChanges(); drawMonitor(products()); });
+  J("snap/index.json", null).then(drawSnap);
   J("vs.json", {}).then(a => { MON.vs = a; drawMonitor(products()); });
   J("audit.json", {}).then(a => { MON.audit = a; drawMonitor(products()); });
   drawBrands(list); drawMonitor(list); drawDash(list); loadDash();
