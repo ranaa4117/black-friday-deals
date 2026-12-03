@@ -232,14 +232,111 @@ def pajama_promo(pid):
     day = deal_day(d.get("date") or {})
     if day != us_today():
         return None
-    try:
-        cfg = json.load(open(PROMOS, encoding="utf-8"))
-    except Exception:  # noqa: BLE001
-        cfg = {}
+    cfg = promo_cfg()
+    end = promo_end(day, cfg)
+    if utc_now_iso() >= end:
+        return None
     rw = cfg.get("reward") or {}
     rw_on = bool(rw.get("on")) and us_today() <= str(rw.get("until") or "")
-    return {"type": "bogo", "text": d["text"], "date": day,
+    return {"type": "bogo", "text": d["text"], "date": day, "end": end,
             "reward": {"off": float(rw["off"]), "min": float(rw["min"]), "until": rw["until"]} if rw_on else None}
+
+
+def promo_cfg():
+    try:
+        return json.load(open(PROMOS, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def utc_now_iso():
+    import datetime as _dt
+    return _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def promo_end(day, cfg):
+    """When the promotion stops: the end of the store's own offer day (US Eastern) or the owner's hard deadline,
+    whichever comes first (UTC ISO)."""
+    import datetime as _dt
+    from zoneinfo import ZoneInfo
+    y, m, d = map(int, day.split("-"))
+    store_end = (_dt.datetime(y, m, d, tzinfo=ZoneInfo("America/New_York")) + _dt.timedelta(days=1)).astimezone(_dt.timezone.utc)
+    end = store_end.strftime("%Y-%m-%dT%H:%M:%SZ")
+    hard = str(cfg.get("hardEnd") or "")
+    return min(end, hard) if hard else end
+
+
+def promo_over(p):
+    m = (p or {}).get("promo") or {}
+    return bool(m) and (utc_now_iso() >= str(m.get("end") or m.get("date", "") + "T99") or (m.get("date") or "9999") < us_today())
+
+
+def drop_promo(p):
+    """The temporary pajama promotion is over: every size that had it goes back to its own verified regular
+    price (the original price read from the store); sizes, colours, photos and availability stay exactly as they were.
+    Prices the store itself had marked down are untouched."""
+    p = json.loads(json.dumps(p))
+    for v in p.get("variants", []):
+        for r in v.get("sizes", []):
+            if r.pop("pr", None):
+                r["p"] = r["c"]
+        rows = [r for r in v.get("sizes", []) if r["a"]] or v.get("sizes", [])
+        if rows:
+            (vo, vp) = collections.Counter((r["c"], r["p"]) for r in rows).most_common(1)[0][0]
+            v.update(price=vp, compare=vo, discPct=round((1 - vp / vo) * 100) if vo and vp < vo else 0)
+    vv = p.get("variants", [])
+    t = collections.Counter((v["compare"], v["price"]) for v in vv if v.get("a")) or collections.Counter((v["compare"], v["price"]) for v in vv)
+    if t:
+        (o, s_) = t.most_common(1)[0][0]
+        p.update(price=s_, compare=o, discPct=round((1 - s_ / o) * 100) if o and s_ < o else 0)
+    p["promoStatus"] = "active" if p.get("discPct") else "none"
+    p["promo"] = None
+    p["promoEndedAt"] = utc_now_iso()
+    p.pop("discMiss", None)
+    return p
+
+
+def stock_msgs(o, n):
+    """Plain notes for colours / sizes / lengths that appeared, disappeared, sold out or came back."""
+    def inv(p):
+        return {(v["color"], r["s"], r.get("l", "")): r["a"] for v in p.get("variants", []) for r in v.get("sizes", [])}
+    a, b = inv(o), inv(n)
+    oc, nc = {v["color"] for v in o.get("variants", [])}, {v["color"] for v in n.get("variants", [])}
+    out = [f"New colour: {c}" for c in sorted(nc - oc)] + [f"Colour no longer offered: {c}" for c in sorted(oc - nc)]
+    for k in sorted(set(a) & set(b)):
+        if a[k] != b[k] and k[0] in oc & nc:
+            out.append(f"{k[0]} {k[1]}{' ' + k[2] if k[2] else ''} {'back in stock' if b[k] else 'sold out'}")
+    return out[:40]
+
+
+def log_pajama_check(ts, out, errors, items):
+    """Admin history: while the temporary pajama promotion window is open (until the owner's hard deadline + 1 h),
+    every check of the pajamas is recorded, even when nothing changed."""
+    import datetime as _dt
+    hard = str(promo_cfg().get("hardEnd") or "")
+    if not hard:
+        return
+    stop = (_dt.datetime.strptime(hard, "%Y-%m-%dT%H:%M:%SZ") + _dt.timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if utc_now_iso() > stop:
+        return
+    pj = [p for p in out if p.get("cat") == "pajamas"]
+    lines = []
+    for p in pj:
+        av = sum(1 for v in p.get("variants", []) for r in v.get("sizes", []) if r["a"])
+        tot = sum(len(v.get("sizes", [])) for v in p.get("variants", []))
+        cols = sum(1 for v in p.get("variants", []) if v.get("a"))
+        state = "لم تُقرأ هذه المرة — بقيت آخر بيانات مؤكدة" if p.get("verifyFail") == ts else "تمت القراءة"
+        pr = "العرض فعّال" if p.get("promo") else "بدون عرض مؤقت"
+        lines.append(f"{p['title']}: ${p['compare']} → ${p['price']} (−{p.get('discPct') or 0}%) · {pr} · ألوان متوفرة {cols} · مقاسات متوفرة {av} من {tot} · {state}")
+    changed = sum(1 for i in items if (i.get("h") or "").startswith("vs-") and any(x.get("cat") == "pajamas" and x["handle"] == i.get("h") for x in pj))
+    try:
+        runs = json.load(open(U.CHANGES, encoding="utf-8")).get("runs", [])
+    except Exception:  # noqa: BLE001
+        runs = []
+    runs.insert(0, {"at": ts, "src": "vs", "ok": not errors, "items": [],
+                    "title": "فحص بجامات Victoria's Secret (مراقبة العرض المؤقت حتى الجمعة ٤ ديسمبر ١١:٠٠ ص بتوقيت السعودية) — "
+                             + (f"{changed} قطعة تغيّرت" if changed else "لا تغييرات") + "\n" + "\n".join(lines)})
+    U._dump(U.CHANGES, {"runs": runs})
 
 
 def promo_price(c, promo):
@@ -433,7 +530,7 @@ def decide(n, o, ts):
     """Same discount rule as the other brands: ends only on the 3rd read in a row without it; comes back at once."""
     had = o.get("discPct") or 0
     op = o.get("promo") or {}
-    if had and op.get("date") and op["date"] < us_today() and not n.get("promo"):
+    if had and op and not n.get("promo"):
         # the store's own offer was for a day that is over: back to the official price now
         n.update(promoStatus="expired", promoEndedAt=ts)
         n.pop("discMiss", None)
@@ -511,7 +608,7 @@ def main():
             # mark every colour and size as not available (status "unavailable" = how a fully sold-out product shows).
             print("  sold out:", pid, name, e)
             if o:
-                n = json.loads(json.dumps(o))
+                n = drop_promo(o) if promo_over(o) else json.loads(json.dumps(o))
                 for v in n.get("variants", []):
                     v["a"] = False
                     for r in v.get("sizes", []):
@@ -531,6 +628,9 @@ def main():
             meta["errors"].append(f"{name}: {e}")
             print("  could not read:", pid, name, e)
             if o:
+                if promo_over(o):
+                    o = drop_promo(o)
+                    items.append(U.change_item(o, ["Temporary pajama promotion ended — back to the regular price (page not readable this time; sizes kept as last verified)"], old.get(h)))
                 out.append(dict(o, promoStatus="unverified" if o.get("discPct") else o.get("promoStatus", "none"), verifyFail=ts))
             continue
         time.sleep(2)
@@ -548,6 +648,8 @@ def main():
                 msgs.append(f"Discount {o.get('discPct') or 0}% → {n.get('discPct') or 0}%")
             if o.get("status") != n.get("status"):
                 msgs.append("No longer sold by the store" if n["status"] == "unavailable" else "Available again")
+            if section == "pajamas":
+                msgs += stock_msgs(o, n)
             if msgs:
                 n["lastChanged"], n["changes"] = ts, msgs
                 items.append(U.change_item(n, msgs, o))
@@ -563,8 +665,9 @@ def main():
     seen = {p["handle"] for p in out} | {p["handle"] for p in deleted}
     for h, o in old.items():
         if h not in seen:
-            out.append(o)
+            out.append(drop_promo(o) if promo_over(o) else o)
     meta["counts"] = dict(collections.Counter(p["cat"] for p in out))
+    log_pajama_check(ts, out, meta["errors"], items)
     json.dump({"meta": meta, "products": out}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     if items or meta["errors"]:
         U.save_changes(ts, [dict(i, b="vs") for i in items], meta["errors"][:3] or None)

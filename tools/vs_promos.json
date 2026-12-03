@@ -1,4 +1,12 @@
 {
  "_note": "Victoria's Secret pajama promotion settings (admin only). The official Buy One, Get One Free pajama offer is read automatically from each product's own official data. The reward card below is NOT a public offer: it is Rana's Holiday Reward Card ($25 off a $75 purchase), confirmed from her own Victoria's Secret bag on 3 Dec 2026. It is added only while the official pajama offer is on, and only until 'until' (US date). One card covers one order.",
- "reward": {"on": true, "off": 25, "min": 75, "until": "2026-12-11", "source": "Rana's Victoria's Secret bag, 3 Dec 2026 (screenshot)"}
+ "reward": {
+  "on": true,
+  "off": 25,
+  "min": 75,
+  "until": "2026-12-11",
+  "source": "Rana's Victoria's Secret bag, 3 Dec 2026 (screenshot)"
+ },
+ "hardEnd": "2026-12-04T08:00:00Z",
+ "_hardEnd": "Owner's strict deadline for the temporary pajama promotion: Friday 4 Dec 2026, 11:00 AM Saudi time (08:00 UTC). After it, no pajama promotion is applied, even if the store still shows one. Pajama checks are logged in the admin history until then."
 }
