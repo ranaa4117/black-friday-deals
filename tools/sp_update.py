@@ -956,6 +956,42 @@ def probe_illustration(handle):
             print("probe url:", u)
 
 
+ADDED = os.path.join(HERE, "added_products.json")
+
+
+def merge_owner_added(prev, meta, ts):
+    """Products the owner approved in Admin → Settings → Add Products by URL (tools/added_products.json, read fresh from
+    their official pages when she approved them). Each approval is applied once: a new product is added to the site's
+    records (from then on it is re-checked on its own official page like every other product, never deleted unless the
+    store removes it); an approved update replaces the product's data with that fresh official read, keeping its history."""
+    try:
+        adds = json.load(open(ADDED, encoding="utf-8")).get("products", [])
+    except (OSError, ValueError):
+        return []
+    done = set(meta.get("ownerAdds", []))
+    prods, items = prev.setdefault("products", []), []
+    for rec in adds:
+        aid = rec.get("addId") or (rec["handle"] + rec.get("addedAt", ""))
+        if aid in done:
+            continue
+        rec = {k: v for k, v in rec.items() if k not in ("update", "addId")}
+        k = next((n for n, p in enumerate(prods) if p["handle"] == rec["handle"]), None)
+        if k is not None:
+            old = prods[k]
+            keep = {x: old[x] for x in ("firstSeen", "guide", "guideImg", "guideAt", "dims", "listed", "lastChanged", "changes") if x in old}
+            prods[k] = dict(rec, **keep, pageCheckedAt=ts, status="ok")
+            items.append(change_item(prods[k], ["Updated by the owner from its official product link"], old))
+        else:
+            prods.append(dict(rec, firstSeen=ts, listed=False, status="ok", pageCheckedAt=ts))
+            items.append(change_item(rec, ["Added by the owner from its official product link"]))
+        done.add(aid)
+        print("owner-approved product applied:", rec["handle"])
+    meta["ownerAdds"] = sorted(done)[-500:]
+    if items:
+        save_changes(ts, items)
+    return items
+
+
 def main():
     if DEBUG and os.environ.get("SG_PROBE"):
         try:
@@ -992,6 +1028,7 @@ def main():
         except Exception as e:  # noqa: BLE001
             print("md size chart failed:", e)
 
+    owner_items = merge_owner_added(prev, meta, ts)
     old = {p["handle"]: dict(p, cat=p.get("cat", "midi")) for p in prev.get("products", [])}
     grp = lambda p: p.get("brand", "sp") + ":" + p["cat"]
     fresh, ok_cats, errors, raw_counts = {}, set(), [], {}

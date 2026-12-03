@@ -1,0 +1,47 @@
+name: Add products by URL
+
+# Started only by the Admin page (Settings → Add Products by URL) with the owner's GitHub key.
+# Its own queue, so the regular 15-minute updates can never cancel a request.
+on:
+  workflow_dispatch:
+    inputs:
+      intake:
+        description: "JSON command from the Admin page"
+        required: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: intake
+  cancel-in-progress: false
+
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read the links from their official product pages / record the approved products
+        env:
+          INTAKE: ${{ github.event.inputs.intake }}
+        run: |
+          pip install -q playwright==1.48.0 || true
+          python3 tools/intake.py
+      - name: Save the results (only the tool's own files)
+        run: |
+          git config user.name "self-portrait-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add self-portrait/intake.json tools/added_products.json tools/vs_added.json self-portrait/macys_queue.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Add products by URL $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push && break; sleep 6; done
+      - name: Put approved products on the website now (runs the regular update)
+        if: contains(github.event.inputs.intake, 'op":"apply')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run self-portrait-update.yml --ref main -f vs=1

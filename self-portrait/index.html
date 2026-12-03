@@ -424,6 +424,11 @@ nav.tabs .soonlink small{font:300 10px var(--sans);letter-spacing:.08em;text-tra
 .mk-contents ul{padding-left:18px;margin:6px 0}
 .mk-camp{font:400 28px var(--serif);margin:18px 0 10px}.mk-camp small{font-size:16px;font-style:italic;color:var(--stone);margin-inline-start:8px}
 .mk-dates{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:4px 0 18px;font-size:14px}.chip.ok{background:#eaf6ee;border-color:#9fd0ae}
+.itin textarea{width:100%;font:13px/1.5 monospace}.itlist{font-size:12px;max-height:200px;overflow:auto;padding-inline-start:22px}.itlist li{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #f1eaec;padding:3px 0}.itlist li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn.sm{padding:4px 8px;font-size:12px}.ittab{overflow:auto;border:1px solid #eee;border-radius:10px;margin:8px 0}.ittab table,.ithist table{width:100%;border-collapse:collapse;font-size:12.5px}.ittab th,.ittab td,.ithist th,.ithist td{padding:8px;border-bottom:1px solid #f1eaec;vertical-align:top;text-align:start}
+.ittab img{width:56px;height:74px;object-fit:cover;border-radius:6px;background:#f6f1f2}.ittab .orig-btn{margin-top:6px;font-size:11px;padding:4px 8px}.ittitle{width:100%;margin-top:4px;font-size:12px}.ittab tr.rej{opacity:.45}
+.itst{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;background:#eee}.itst.ok{background:#e3f4e8;color:#1d6b3a}.itst.warn{background:#fff3d6;color:#7a5600}.itst.bad{background:#fde3e3;color:#9b1c1c}.itst.info{background:#e6eefb;color:#1f4c8f}.itst.muted{background:#f1f1f1;color:#777}
+.ithist{margin-top:14px}.itjob h4{margin:14px 0 4px}
 .sgwrap{border:1px solid #ead9df;border-radius:14px;padding:16px;margin:8px 0 22px;background:#fffafb}
 .sghead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.sghead h4,.sghead h5{margin:0}
 .sgcols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;margin-top:12px}@media(max-width:860px){.sgcols{grid-template-columns:1fr}}
@@ -620,7 +625,7 @@ const PASS_HASH = "d6f7961e955b42afb04e910ef174ce7b82af4efe180a05605bc68aee28cad
 const REPO = "ranaa4117/black-friday-deals";
 const WORKFLOW = "self-portrait-update.yml";
 const LS = "sp-edit-v1";
-const APP_VERSION = "56";
+const APP_VERSION = "57";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
@@ -1978,6 +1983,8 @@ function viewAdmin(all, page){
 
   <section class="panel" data-pg="admin-settings"><div><h3>طريقة العرض</h3><p class="why">${GH.token && GH.sync ? "تعديلاتك تُحفظ وتُنشر للعملاء." : "تعديلاتك تُحفظ على هذا الجهاز فقط حتى تفعّلي المزامنة أدناه."}</p></div>
     <div class="fields"><div class="row"><button class="btn quiet" id="aCosts">${SHOWCOSTS ? "إخفاء تكاليفي" : "إظهار تكاليفي"}</button><button class="btn quiet" id="aLeave">عرض الموقع كعميلة</button></div></div></section>
+  <section class="panel" data-pg="admin-settings"><div><h3>Add Products by URL — إضافة منتجات من الروابط</h3><p class="why">الصقي روابط صفحات المنتجات من المتاجر الرسمية. يقرأ الموقع كل رابط من صفحته الرسمية (الاسم، الصور، السعر الأصلي والمخفّض، المقاسات، الألوان، التوفر)، ويحدد الماركة والقسم، ويحسب السعر بمعادلة الماركة الحالية، ثم يعرض النتيجة لمراجعتك. لا يُضاف شيء قبل اعتمادك، ولا تُكرَّر قطعة موجودة.</p></div>
+    <div class="fields" id="intakeBox" style="max-width:none"><p class="small">جارٍ التحميل…</p></div></section>
   <details class="panel adv" open data-pg="admin-settings"><summary><h3>الإعدادات</h3><span class="why">سعر الصرف، المزامنة، النسخ الاحتياطي، والمقاسات</span></summary>
     <div class="fields">
       <h4>سعر الصرف</h4>
@@ -2492,6 +2499,124 @@ function chgInfo(it, p){
   return { head, reason, lines, sizes, kinds };
 }
 const CHG = { runs: null, f: "all" };
+/* ---------- Add Products by URL — إضافة منتجات من الروابط (Settings) ----------
+   Links go to the site's updater (with the GitHub key saved in Settings → المزامنة والنشر), which reads each one from its
+   official page with that brand's own reader. Nothing is added until the owner approves it here; approved products go
+   into the brand's own records, so the existing updates, pricing formula, design, filters and favourites apply. */
+const IT = { urls:[], text:"", db:null, job:null, pending:null, choice:{}, timer:null, msg:"" };
+const IT_ST = { ready:["Ready for approval","جاهزة للاعتماد","ok"], exists:["Already exists","موجودة في الموقع","info"], added:["Added to the website","أُضيفت للموقع","ok"],
+  updated:["Updated existing product","تم تحديث القطعة الموجودة","ok"], review:["Requires manual review","تحتاج مراجعتك","warn"], unavailable:["Source unavailable","المصدر غير متاح","bad"],
+  failed:["Failed to retrieve","تعذّرت القراءة","bad"], rejected:["Excluded","مستبعدة","muted"], queued:["Sent to the Macy's check","أُرسلت لفحص Macy's","info"] };
+const IT_CAT = { midi:"Midi dress — ميدي", maxi:"Maxi dress — ماكسي", bags:"Bag — شنطة", pajamas:"Pajamas — بجامات", robes:"Robes — أرواب", vsbags:"Makeup bags — شنط مكياج",
+  slippers:"Slippers — سليبرز", jackets:"Jackets — جاكيتات", coats:"Coats — بالطوات", scarves:"Scarves — سكارفات", shoes:"Shoes — أحذية" };
+const IT_BRAND = { sp:"Self-Portrait", md:"Mac Duggal", ef:"ELISABETTA FRANCHI", vs:"Victoria's Secret", macys:"Macy's", sephora:"Sephora", mk:"Makeup" };
+const itLoad = () => fetch(BASE + "intake.json?t=" + Date.now(), { cache:"no-store" }).then(r => r.ok ? r.json() : { jobs:[] }).catch(() => IT.db || { jobs:[] });
+const itUrls = t => [...new Set(String(t).split(/[\s,]+/).map(s => s.trim()).filter(s => /^(https?:\/\/)?[\w.-]+\.[a-z]{2,}\/\S+/i.test(s)).map(s => /^https?:/i.test(s) ? s : "https://" + s))];
+/* the price exactly as the site will show it: the record in its brand's own format + that brand's existing formula */
+function itPrice(it, cat){
+  const r = it.record; if (!r || !(r.price > 0)) return null;
+  const p = Object.assign({}, r, { brand: r.brand || (it.brand === "sp" ? "sp" : it.brand), cat: cat || r.cat });
+  if (it.brand === "vs" && !VS_ADD[p.cat]) return null;   // no formula for that section
+  const off = offShown(p) || 0;
+  return { now: finalSAR(p), was: off > 0 ? wasSAR(p) : null, pct: off, cur: p.cur === "USD" || it.brand === "vs" || it.brand === "md" ? "$" : "€" };
+}
+async function itSend(cmd){
+  if (!GH.token) throw new Error("احفظي رمز GitHub أولاً في «المزامنة والنشر» أدناه (صلاحية Actions: قراءة وكتابة)");
+  const r = await gh("/actions/workflows/intake.yml/dispatches", { method:"POST", body: JSON.stringify({ ref:"main", inputs:{ intake: JSON.stringify(cmd) } }) });
+  if (r.status === 404) throw new Error("لم يُعثر على التحديث التلقائي");
+}
+function itPoll(id, since){
+  clearInterval(IT.timer); IT.pending = { id, since, t: Date.now() };
+  IT.timer = setInterval(async () => {
+    IT.db = await itLoad(); const j = (IT.db.jobs || []).find(x => x.id === id);
+    const last = j && (j.log || []).slice(-1)[0];
+    if (last && last.at >= since){ clearInterval(IT.timer); IT.pending = null; IT.job = id; IT.msg = ""; loadData(false); }
+    else if (Date.now() - IT.pending.t > 25 * 60e3){ clearInterval(IT.timer); IT.pending = null; IT.msg = "لم تصل النتيجة بعد ٢٥ دقيقة. حدّثي الصفحة لاحقاً أو أعيدي الإرسال."; }
+    drawIntake();
+  }, 20000);
+}
+function drawIntake(){
+  const box = $("#intakeBox"); if (!box) return;
+  const db = IT.db || { jobs:[] }, jobs = db.jobs || [], job = jobs.find(j => j.id === IT.job) || null;
+  const stTag = s => { const x = IT_ST[s] || [s, s, "muted"]; return `<span class="itst ${x[2]}">${x[0]} — <span lang="ar">${x[1]}</span></span>`; };
+  const sizesOf = r => r ? [...new Set((r.sizes || []).filter(s => s.a).map(s => s.s))].slice(0, 14).join(" · ") + ((r.sizes || []).some(s => !s.a) ? ` <span class="muted">(${(r.sizes || []).filter(s => !s.a).length} غير متوفر)</span>` : "") : "";
+  const colorsOf = r => r ? ((r.variants || []).length ? r.variants.filter(v => v.a).map(v => v.color) : (r.colors || [])).slice(0, 10).join(" · ") : "";
+  const row = (it, i) => {
+    const c = IT.choice[job.id + ":" + i] || (IT.choice[job.id + ":" + i] = { ok: it.status === "ready" || (it.status === "exists" && (it.changes || []).length > 0), cat: (it.record && it.record.cat) || "", title: "", formulaOk: false });
+    const r = it.record, pr = itPrice(it, c.cat), can = ["ready", "exists", "review"].includes(it.status) && (r || it.queue);
+    const curP = (v, cur) => v == null ? "—" : (cur === "€" ? eur(v) : "$" + v);
+    return `<tr class="${it.status}">
+      <td>${r && r.image ? `<img loading="lazy" src="${esc(img(r.image, 160))}" alt="">` : ""}</td>
+      <td><b dir="ltr">${esc(r ? r.title : "")}</b>${r && ["sp","md","ef"].includes(it.brand) && can ? `<input class="ittitle" data-itt="${i}" dir="ltr" placeholder="اسم مختلف (اختياري)" value="${esc(c.title)}">` : ""}
+        <div class="small" dir="ltr">${esc(IT_BRAND[it.brand] || it.brand || "—")}</div>${adminOrigUrl(it.url)}</td>
+      <td>${(it.cats || []).length && can ? `<select data-itc="${i}">${!c.cat ? '<option value="">— اختاري —</option>' : ""}${it.cats.map(k => `<option value="${k}" ${k === c.cat ? "selected" : ""}>${esc(IT_CAT[k] || k)}</option>`).join("")}</select>` : esc(IT_CAT[c.cat] || c.cat || "—")}</td>
+      <td dir="ltr">${r ? curP(r.compare > r.price ? r.compare : r.price, pr && pr.cur) : "—"}</td>
+      <td dir="ltr">${r && r.compare > r.price ? curP(r.price, pr && pr.cur) : "—"}</td>
+      <td dir="ltr"><b>${pr ? fmt(pr.now) + " SAR" : "—"}</b>${pr && pr.was ? `<br><s class="muted">${fmt(pr.was)} SAR</s>` : ""}</td>
+      <td dir="ltr">${pr && pr.pct ? "−" + pr.pct + "%" : "—"}</td>
+      <td class="small" dir="ltr">${sizesOf(r)}${colorsOf(r) ? `<br><span class="muted">${esc(colorsOf(r))}</span>` : ""}</td>
+      <td>${stTag(it.status)}${it.reason ? `<div class="small" lang="ar">${esc(it.reason)}</div>` : ""}${r ? '<div class="small muted">تمت القراءة من الصفحة الرسمية · Successfully retrieved</div>' : ""}
+        ${it.needsFormulaOk && can ? `<label class="small"><input type="checkbox" data-itf="${i}" ${c.formulaOk ? "checked" : ""}> أوافق على تطبيق معادلة هذه الماركة رغم الملاحظة</label>` : ""}</td>
+      <td>${can ? `<label class="small"><input type="checkbox" data-ito="${i}" ${c.ok ? "checked" : ""}> ${it.status === "exists" ? "تحديث" : "اعتماد"}</label><br><button class="btn quiet sm" data-itx="${i}">استبعاد</button>` : ""}</td></tr>`;
+  };
+  const counts = j => { const by = s => j.items.filter(x => x.status === s).length;
+    return { got: j.items.filter(x => x.record).length, added: by("added"), updated: by("updated"), rejected: by("rejected"), failed: j.items.filter(x => ["failed","unavailable"].includes(x.status)) }; };
+  const failedHere = job ? job.items.filter(x => ["failed", "unavailable"].includes(x.status)) : [];
+  const sel = job ? job.items.map((it, i) => [it, i, IT.choice[job.id + ":" + i]]).filter(([it, i, c]) => c && c.ok && ["ready", "exists", "review"].includes(it.status)) : [];
+  box.innerHTML = `
+  <div class="itin">
+    <label class="f">الصقي روابط صفحات المنتجات من المتاجر الرسمية — رابط في كل سطر
+      <textarea id="itText" rows="4" dir="ltr" placeholder="https://eu.self-portrait.com/es-es/products/…&#10;https://www.victoriassecret.com/us/vs/…">${esc(IT.text)}</textarea></label>
+    <div class="row"><button class="btn quiet" id="itAdd">إضافة للقائمة</button><span class="small">${arN(IT.urls.length)} رابط في القائمة</span></div>
+    ${IT.urls.length ? `<ol class="itlist" dir="ltr">${IT.urls.map((u, i) => `<li><span>${esc(u)}</span><button class="btn quiet sm" data-itr="${i}" aria-label="إزالة">×</button></li>`).join("")}</ol>` : ""}
+    <button class="btn solid" id="itGo" ${IT.urls.length && !IT.pending ? "" : "disabled"}>Fetch &amp; Add Products — فحص وإضافة المنتجات (${arN(IT.urls.length)})</button>
+    ${!GH.token ? '<p class="warnline" lang="ar">يلزم حفظ رمز GitHub في «المزامنة والنشر» أدناه (صلاحية Actions: قراءة وكتابة) لكي تعمل الأداة.</p>' : ""}
+    ${IT.pending ? `<p class="small" lang="ar">⏳ جارٍ فحص الروابط في المتاجر الرسمية… تظهر النتيجة هنا تلقائياً (عادة خلال ٣–١٠ دقائق).</p>` : ""}
+    ${IT.msg ? `<p class="small" lang="ar">${esc(IT.msg)}</p>` : ""}
+    <p class="small muted" lang="ar">لا يُنشر شيء قبل اعتمادك. كل ماركة تُسعَّر بمعادلتها الحالية فقط. الروابط الأصلية تظهر في لوحة الإدارة فقط.</p>
+  </div>
+  ${job ? `<div class="itjob"><h4>نتيجة الفحص — <bdi dir="ltr">${esc(when(job.at))}</bdi> · ${arN(job.items.length)} رابط</h4>
+    <div class="ittab"><table><thead><tr><th></th><th>القطعة</th><th>القسم</th><th>السعر الأصلي</th><th>بعد الخصم</th><th>السعر النهائي</th><th>الخصم</th><th>المقاسات والألوان</th><th>الحالة</th><th>القرار</th></tr></thead>
+    <tbody>${job.items.map(row).join("")}</tbody></table></div>
+    <div class="row">
+      <button class="btn quiet" id="itAll">اعتماد كل الجاهزة</button>
+      <button class="btn solid" id="itApply" ${sel.length && !IT.pending ? "" : "disabled"}>Approve &amp; Add to Website — اعتماد وإضافة للموقع (${arN(sel.length)})</button>
+      ${failedHere.length ? `<button class="btn quiet" id="itRetry" ${IT.pending ? "disabled" : ""}>إعادة محاولة الروابط التي فشلت (${arN(failedHere.length)})</button>` : ""}
+    </div></div>` : ""}
+  <details class="ithist" ${jobs.length && !job ? "open" : ""}><summary>سجل الطلبات السابقة (${arN(jobs.length)})</summary>
+    ${jobs.length ? `<table><thead><tr><th>التاريخ</th><th>الروابط</th><th>تمت قراءتها</th><th>أُضيفت</th><th>حُدّثت</th><th>مستبعدة</th><th>فشلت</th><th></th></tr></thead><tbody>
+    ${jobs.map(j => { const c = counts(j); return `<tr><td dir="ltr">${esc(when(j.at))}</td><td>${arN(j.items.length)}</td><td>${arN(c.got)}</td><td>${arN(c.added)}</td><td>${arN(c.updated)}</td><td>${arN(c.rejected)}</td>
+      <td>${arN(c.failed.length)}${c.failed.length ? `<div class="small" dir="ltr">${c.failed.map(x => esc(x.url.replace(/^https?:\/\//, "").slice(0, 60)) + ` <span lang="ar">(${esc(x.reason || "")})</span>`).join("<br>")}</div>` : ""}</td>
+      <td><button class="btn quiet sm" data-itj="${esc(j.id)}">عرض</button></td></tr>`; }).join("")}</tbody></table>` : '<p class="small">لا توجد طلبات بعد.</p>'}
+  </details>`;
+  const on = (id, f) => { const e = $(id); if (e) f(e); };
+  on("#itText", e => e.oninput = () => { IT.text = e.value; });
+  on("#itAdd", e => e.onclick = () => { const add = itUrls(IT.text); if (!add.length) return toast("لم أجد روابط صحيحة."); IT.urls = [...new Set(IT.urls.concat(add))].slice(0, 60); IT.text = ""; drawIntake(); });
+  on("#itGo", e => e.onclick = async () => { const add = itUrls(IT.text); if (add.length){ IT.urls = [...new Set(IT.urls.concat(add))].slice(0, 60); IT.text = ""; }
+    const id = "j" + Date.now().toString(36), since = new Date(Date.now() - 5000).toISOString();
+    try { await itSend({ op:"fetch", id, urls: IT.urls }); IT.urls = []; IT.job = id; IT.msg = ""; itPoll(id, since); toast("بدأ فحص الروابط."); } catch (err) { IT.msg = "تعذّر الإرسال: " + err.message; }
+    drawIntake(); });
+  on("#itAll", e => e.onclick = () => { job.items.forEach((it, i) => { if (it.status === "ready") IT.choice[job.id + ":" + i].ok = true; }); drawIntake(); });
+  on("#itRetry", e => e.onclick = async () => { const since = new Date(Date.now() - 5000).toISOString();
+    try { await itSend({ op:"fetch", id: job.id, urls: failedHere.map(x => x.url) }); itPoll(job.id, since); } catch (err) { IT.msg = "تعذّر الإرسال: " + err.message; } drawIntake(); });
+  on("#itApply", e => e.onclick = async () => {
+    const miss = sel.filter(([it, i, c]) => (it.cats || []).length && !c.cat); if (miss.length) return toast("اختاري القسم لكل قطعة معتمدة أولاً.");
+    const items = job.items.map((it, i) => [it, i, IT.choice[job.id + ":" + i]]).filter(([it, i, c]) => c && (c.ok || c.rej)).map(([it, i, c]) => c.rej ? { i, ok:false } : { i, ok:true, cat: c.cat, title: c.title.trim(), formulaOk: !!c.formulaOk });
+    if (!confirm(`اعتماد ${items.filter(x => x.ok).length} قطعة وإضافتها للموقع؟ تُقرأ كل قطعة مرة أخرى من صفحتها الرسمية قبل الإضافة.`)) return;
+    const since = new Date(Date.now() - 5000).toISOString();
+    try { await itSend({ op:"apply", id: job.id, items }); itPoll(job.id, since); toast("جارٍ الإضافة…"); } catch (err) { IT.msg = "تعذّر الإرسال: " + err.message; } drawIntake(); });
+  box.querySelectorAll("[data-itr]").forEach(b => b.onclick = () => { IT.urls.splice(Number(b.dataset.itr), 1); drawIntake(); });
+  box.querySelectorAll("[data-itj]").forEach(b => b.onclick = () => { IT.job = b.dataset.itj; drawIntake(); box.scrollIntoView({ behavior:"smooth" }); });
+  if (job){
+    const ch = i => IT.choice[job.id + ":" + i];
+    box.querySelectorAll("[data-ito]").forEach(c => c.onchange = () => { Object.assign(ch(c.dataset.ito), { ok: c.checked, rej: false }); drawIntake(); });
+    box.querySelectorAll("[data-itx]").forEach(b => b.onclick = () => { Object.assign(ch(b.dataset.itx), { ok:false, rej:true }); b.closest("tr").classList.add("rej"); b.textContent = "سيُستبعد"; });
+    box.querySelectorAll("[data-itc]").forEach(s => s.onchange = () => { ch(s.dataset.itc).cat = s.value; drawIntake(); });
+    box.querySelectorAll("[data-itt]").forEach(t => t.oninput = () => { ch(t.dataset.itt).title = t.value; });
+    box.querySelectorAll("[data-itf]").forEach(c => c.onchange = () => { ch(c.dataset.itf).formulaOk = c.checked; });
+  }
+}
+
 /* ---------- Create Snapchat Design — إنشاء تصميم سناب (inside Snapchat Promotions) ----------
    Products come from the site's own data (same prices, discounts and photos the customers see).
    Each design is drawn in the browser at exactly 1080 × 1920 and kept on this device (IndexedDB) until deleted. */
@@ -2846,6 +2971,7 @@ function wireAdmin(list){
   J("snapimg/index.json", {}).then(ix => { SG.imgIx = ix || {}; }); sgRefresh();
   J("vs.json", {}).then(a => { MON.vs = a; drawMonitor(products()); });
   J("audit.json", {}).then(a => { MON.audit = a; drawMonitor(products()); });
+  J("intake.json", { jobs:[] }).then(a => { IT.db = a; if (!IT.job && IT.pending) IT.job = IT.pending.id; drawIntake(); });
   drawBrands(list); drawMonitor(list); drawDash(list); loadDash();
   if (routeOf() === "admin-makeup") ensureMK().then(drawMakeupAdmin);
   editList(list); $("#aQ").oninput = () => editList(products());

@@ -25,6 +25,7 @@ import sp_update as U  # noqa: E402
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "self-portrait")
 INTAKE = os.path.join(ROOT, "intake.json")
 MACYS_Q = os.path.join(ROOT, "macys_queue.json")
+ADDED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "added_products.json")
 VS_ADDED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vs_added.json")
 MAX_URLS = 60
 
@@ -336,25 +337,18 @@ def op_apply(cmd, db):
         b = fresh.get("brand")
         existing = fresh.get("existing")
         if b in ("sp", "md", "ef"):
+            # the main updater (sp_update.py) puts it on the website at its next run and keeps it up to date from then on
             r["cat"] = cat
-            ov = {"title": title} if title and title != r["title"] else {}
-            prods = full.setdefault("products", [])
-            k = next((n for n, p in enumerate(prods) if p["handle"] == r["handle"]), None)
-            if k is not None:   # update the existing product with the fresh official data (keeps its history)
-                old = prods[k]
-                keep = {x: old[x] for x in ("firstSeen", "guide", "guideImg", "guideAt", "dims", "listed", "ov", "addedBy", "addedAt") if x in old}
-                prods[k] = dict(r, **keep, pageCheckedAt=ts, status="ok")
-                if ov:
-                    prods[k]["ov"] = dict(prods[k].get("ov") or {}, **ov)
-                changes.append(U.change_item(prods[k], ["Updated from its official page by the owner"] + (fresh.get("changes") or []), old))
-                it.update(status="updated", decision={"at": ts, "cat": cat})
-            else:
-                rec = dict(r, firstSeen=ts, listed=False, status="ok", pageCheckedAt=ts, addedBy="owner-url", addedAt=ts)
-                if ov:
-                    rec["ov"] = ov
-                prods.append(rec)
-                changes.append(U.change_item(rec, ["Added by the owner from its official product link"]))
-                it.update(status="added", decision={"at": ts, "cat": cat})
+            rec = dict(r, addedBy="owner-url", addedAt=ts, addId=f"{job['id']}:{i}")
+            if title and title != r["title"]:
+                rec["ov"] = {"title": title}
+            if existing:
+                rec["update"] = True
+            adds = load(ADDED, {"products": []})
+            adds["products"] = [x for x in adds["products"] if x["handle"] != rec["handle"]] + [rec]
+            json.dump(adds, open(ADDED, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            it.update(status="updated" if existing else "added", decision={"at": ts, "cat": cat},
+                      reason="تظهر في الموقع خلال دقائق (مع التحديث التالي)")
         elif b == "macys":
             q = load(MACYS_Q, [])
             if not any(x["url"] == it["url"] for x in q):
@@ -376,11 +370,8 @@ def op_apply(cmd, db):
             it.update(status="review", reason="هذا النوع لا يُضاف من هنا")
             continue
         it["record"] = r
-    U.write(full)
     if vs_touch:
         json.dump(vs_added, open(VS_ADDED, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        open("/tmp/vs_force", "w").write("1")   # the Victoria's Secret step right after this one reads them now
-    add_change(ts, changes)
     job["log"].append({"at": ts, "op": "apply", "n": len(cmd.get("items", []))})
 
 
