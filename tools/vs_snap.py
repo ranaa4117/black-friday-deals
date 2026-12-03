@@ -77,7 +77,7 @@ def section(it, solo):
     ih = 640 if not solo else 880
     iw = round(ih * 0.75)
     return f"""<section class="card{' solo' if solo else ''}" style="{'' if solo else f'height:{ih}px'}">
-  <div class="ph" style="width:{iw}px;height:{ih}px"><img src="{html.escape(big(it['image']))}" data-small="{html.escape(it['image'])}"
+  <div class="ph{' zoom' if '_OF_' in (it['image'] or '') else ''}" style="width:{iw}px;height:{ih}px"><img src="{html.escape(big(it['image']))}" data-small="{html.escape(it['image'])}"
        onerror="if(this.dataset.small&&this.src!==this.dataset.small){{this.src=this.dataset.small}}" alt=""></div>
   <div class="info">
     <h2>{html.escape(it['title'].replace(' Pajama Set', ''))}<span>Pajama Set</span></h2>
@@ -109,6 +109,7 @@ main{{flex:1;width:960px;display:flex;flex-direction:column;justify-content:cent
 .card{{display:flex;background:#fff;border-radius:26px;overflow:hidden;border:1px solid #f1dde4}}
 .ph{{flex:none;background:#f6f1f2}}
 .ph img{{width:100%;height:100%;object-fit:cover;display:block}}
+.ph.zoom img{{transform:scale(1.24);transform-origin:50% 50%}}
 .info{{flex:1;padding:52px 40px 46px 44px;display:flex;flex-direction:column}}
 h2{{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:46px;line-height:1.05;color:#2a2124}}
 h2 span{{display:block;font-weight:500;font-style:italic;font-size:34px;color:#6d5a61;margin-top:8px}}
@@ -161,7 +162,7 @@ async def render(pages):
 def main():
     os.makedirs(OUT, exist_ok=True)
     its, rate = items()
-    sig = hashlib.sha1(json.dumps([its, 2], sort_keys=True).encode()).hexdigest()[:16]
+    sig = hashlib.sha1(json.dumps([its, 3], sort_keys=True).encode()).hexdigest()[:16]
     try:
         prev = json.load(open(INDEX, encoding="utf-8"))
     except Exception:  # noqa: BLE001
