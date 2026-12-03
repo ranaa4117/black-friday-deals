@@ -430,7 +430,7 @@ nav.tabs .soonlink small{font:300 10px var(--sans);letter-spacing:.08em;text-tra
 .sgfilters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sgfilters input[type=search]{flex:1;min-width:180px}
 .sglist{max-height:560px;overflow:auto;border:1px solid #eee;border-radius:10px;background:#fff}
 .sgrow,.sgchip{display:flex;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid #f3eef0;cursor:pointer}
-.sgrow img,.sgchip img,.sgrow>span:first-of-type{width:46px;height:60px;object-fit:cover;border-radius:6px;background:#f6f1f2;flex:none}
+.sgrow img,.sgchip img,.sgph{width:46px;height:60px;object-fit:cover;border-radius:6px;background:#f6f1f2;flex:none}
 .sgrow.bad{opacity:.6;cursor:not-allowed}.sgtx{display:flex;flex-direction:column;min-width:0;font-size:13px}.sgtx b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sgtx small{color:#7d6c72}.sgtx s{color:#9b8b91}.sgpct{color:#c2275f;font-weight:500}
 .sgsel{max-height:300px;overflow:auto;border:1px solid #eee;border-radius:10px;background:#fff;margin:6px 0}.sgchip{cursor:default}.sgord{margin-inline-start:auto;display:flex;gap:4px}
@@ -620,7 +620,7 @@ const PASS_HASH = "d6f7961e955b42afb04e910ef174ce7b82af4efe180a05605bc68aee28cad
 const REPO = "ranaa4117/black-friday-deals";
 const WORKFLOW = "self-portrait-update.yml";
 const LS = "sp-edit-v1";
-const APP_VERSION = "53";
+const APP_VERSION = "54";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
@@ -2625,7 +2625,7 @@ async function sgDraw(items, opts){
     const X = 60, Y = top + 10 + k * (ch + gap), cw = 960, fr = sgFrame(photos[k]);
     x.fillStyle = cardBg; sgRound(x, X, Y, cw, ch, 26); x.fill(); x.strokeStyle = border; x.lineWidth = 2; x.stroke();
     const left = opts.side !== "right", ix = left ? X : X + cw - iw;
-    x.save(); sgRound(x, X, Y, cw, ch, 26); x.clip(); x.fillStyle = fr.bg; x.fillRect(ix, Y, iw, ch); sgCover(x, fr, ix, Y, iw, ch); x.restore();
+    x.save(); sgRound(x, X, Y, cw, ch, 26); x.clip(); x.beginPath(); x.rect(ix, Y, iw, ch); x.clip(); x.fillStyle = fr.bg; x.fillRect(ix, Y, iw, ch); sgCover(x, fr, ix, Y, iw, ch); x.restore();
     const tx = left ? X + iw + 44 : X + 44, tw = cw - iw - 84;
     x.textAlign = "left"; x.fillStyle = "#2a2124"; x.font = `600 44px ${SG_SERIF}`;
     const ls = sgWrap(x, it.title, tw, 3); ls.forEach((l, i) => x.fillText(l, tx, Y + 96 + i * 48));
@@ -2690,7 +2690,7 @@ function drawSnapGen(){
   const brands = [...new Set(all.map(x => x.brand))].sort(), cats = [...new Set(all.filter(x => !SG.brand || x.brand === SG.brand).map(x => x.cat))].sort();
   const list = all.filter(x => (!SG.brand || x.brand === SG.brand) && (!SG.cat || x.cat === SG.cat) && (!SG.disc || x.pct > 0) && (!q || (x.name + " " + x.brand).toLowerCase().includes(q)));
   const priceTxt = x => x.now > 0 ? `${fmt(x.now)} SAR${x.was ? ` <s>${fmt(x.was)}</s> <b class="sgpct">−${x.pct}%</b>` : ""}` : "—";
-  const thumb = x => x.image ? `<img loading="lazy" src="${esc(/sephora\.com/.test(x.image) ? mkImg(x.image, 160) : img(x.image, 160))}" alt="">` : "<span></span>";
+  const thumb = x => x.image ? `<img loading="lazy" src="${esc(/sephora\.com/.test(x.image) ? mkImg(x.image, 160) : img(x.image, 160))}" alt="">` : '<span class="sgph"></span>';
   const row = x => `<label class="sgrow${x.problem ? " bad" : ""}"><input type="checkbox" data-sgk="${esc(x.key)}" ${SG.sel.includes(x.key) ? "checked" : ""} ${x.problem ? "disabled" : ""}>${thumb(x)}
     <span class="sgtx"><b dir="ltr">${esc(x.name)}</b><small dir="ltr">${esc(x.brand)} · ${esc(x.cat)}${x.out ? " · Sold out" : ""}</small><small dir="ltr">${priceTxt(x)}</small>${x.problem ? `<small class="warnline" lang="ar">${esc(x.problem)} — لا يمكن استخدامها في تصميم</small>` : ""}</span></label>`;
   const sel = SG.sel.map(k => by.get(k)).filter(Boolean);
