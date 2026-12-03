@@ -101,6 +101,13 @@ jobs:
       - name: Analytics database check
         if: ${{ github.event.inputs.ef_probe == '7' }}
         run: python3 tools/stats_probe.py
+      - name: Snapchat design tool — live end-to-end test (real browser)
+        if: ${{ github.event.inputs.ef_probe == '11' }}
+        run: |
+          pip install -q playwright==1.48.0 pillow || true
+          python3 tools/snapgen_test.py
+          cd /tmp/sg && git init -q && git checkout -q -b debug-snap && git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Snap tool test" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" debug-snap
       - name: Product photo servers (CORS) check
         if: ${{ github.event.inputs.ef_probe == '10' }}
         run: python3 tools/cors_probe.py
