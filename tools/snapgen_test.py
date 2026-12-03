@@ -23,13 +23,13 @@ async def main():
         for br in PICK:
             await pg.select_option("#sgBrand", br); await pg.wait_for_timeout(600)
             if br in ("Victoria's Secret",):
-                await pg.check("#sgDisc"); await pg.wait_for_timeout(500)
+                await pg.click("#sgDisc"); await pg.wait_for_timeout(500)
             rows = pg.locator("[data-sgk]:not([disabled]):not(:checked)")
             n = used.get(br, 0)
             if await rows.count() > n:
-                await rows.nth(n).check(); used[br] = n + 1; await pg.wait_for_timeout(300)
+                await rows.nth(n).click(); used[br] = n + 1; await pg.wait_for_timeout(300)
             if await pg.locator("#sgDisc:checked").count():
-                await pg.uncheck("#sgDisc"); await pg.wait_for_timeout(300)
+                await pg.click("#sgDisc"); await pg.wait_for_timeout(300)
         print("selected:", await pg.inner_text(".sgside h5"))
         print(await pg.inner_text(".sgsel"))
         await pg.click("#sgGo")
