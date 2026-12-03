@@ -45,9 +45,14 @@ def main():
     raw, n = live_md(h)
     page = U.fetch(f"{U.MD_STORE}/products/{h[3:]}?_rc={int(time.time())}", accept="text/html")
     shows = any(x["tag"] in U.tag_list(raw) for x in (U._md_labels(page) or []))
-    ok = n["extraPct"] == 25 and n["promoStatus"] in ("active", "checkout") and shows
+    # the system must match what the official page shows: label shown -> its extra % (active/checkout);
+    # no label on the page -> no extra % (the updater then ends it only after 3 fresh reads in a row)
+    if shows:
+        ok = n["extraPct"] > 0 and n["promoStatus"] in ("active", "checkout")
+    else:
+        ok = n["extraPct"] == 0 and n["promoStatus"] == "none"
     rec(1, "Black Embellished Mesh Long Sleeve Gown vs its official page", ok,
-        f"official price ${n['price']:g}, label on its page: {'Extra 25% Off' if shows else 'none'}, system status: {n['promoStatus']}, extra {n['extraPct']}%")
+        f"official price ${n['price']:g}, label on its page: {n.get('promoLabel') or 'yes' if shows else 'none'}, system status: {n['promoStatus']}, extra {n['extraPct']}%")
 
     # 2. every Mac Duggal dress whose extra % was marked as ended
     log = json.load(open(os.path.join(ROOT, "changes.json"), encoding="utf-8")).get("runs", [])
@@ -101,11 +106,25 @@ def main():
     else:
         rec(3, "Genuinely expired discount", None, "no Mac Duggal dress without the label found in the first 200 — nothing to test against")
 
-    # 4. a discount that returns
-    _, n4 = live_md(h)
-    x = U.md_promo_decide(dict(n4), dict(by.get(h, {}), extraPct=0, extra25=False, promoStatus="expired"), ts, fresh_read=True)
-    rec(4, "Discount returns", x["extraPct"] == 25 and x["promoStatus"] in ("active", "checkout"),
-        f"previous status expired → live label found → {x['promoStatus']} {x['extraPct']}% at once")
+    # 4. a discount that returns: needs a product whose official page shows a label right now
+    h4, n4 = (h, n) if shows else (None, None)
+    if not h4 and U.MD_PROMOS:
+        for p in [x for x in items if x.get("brand") == "md"][:30]:
+            time.sleep(1.5)
+            try:
+                _, cand = live_md(p["handle"])
+            except Exception:  # noqa: BLE001
+                continue
+            if cand["extraPct"]:
+                h4, n4 = p["handle"], cand
+                break
+    if not h4:
+        rec(4, "Discount returns", None, "the official store shows no extra-% label right now — nothing to test against"
+            if not U.MD_PROMOS else "no product with a live label found in the first 30 — nothing to test against")
+    else:
+        x = U.md_promo_decide(dict(n4), dict(by.get(h4, {}), extraPct=0, extra25=False, promoStatus="expired"), ts, fresh_read=True)
+        rec(4, "Discount returns", x["extraPct"] == n4["extraPct"] and x["promoStatus"] in ("active", "checkout"),
+            f"previous status expired → live label found → {x['promoStatus']} {x['extraPct']}% at once")
 
     # 5. official page unreachable
     try:
@@ -181,6 +200,19 @@ def main():
         rec(7, "Permanently removed from the official site", None, "no product is currently 'not found' in the store's data to test against")
     rec(8, "Deletion timing rule", (not U.removal_confirmed([ts])) and (not U.removal_confirmed([iso(10), iso(5), ts])) and U.removal_confirmed([iso(25), iso(12), ts]),
         "1 check → kept; 3 checks within 10h → kept; 3 checks over 25h (+ official page gone) → deleted")
+
+    # 9. a product whose official page can't show it any more (redirects away / unreadable) keeps its last
+    # verified discount as "unverified" — never "active" (and never "expired" from a failed read)
+    kept = [p for p in items if p.get("brand") == "md" and p.get("status") == "unavailable"]
+    base = kept[0] if kept else next((p for p in items if p.get("brand") == "md"), None)
+    if base:
+        o9 = dict(base, extraPct=25, extra25=True, promoStatus="active")
+        c9 = U.mark_promo_unread(dict(o9, listed=False, status="unavailable", pageCheckedAt=ts))
+        x = U.md_promo_decide(c9, o9, ts, fresh_read=True)
+        rec(9, "Product page unreadable / redirected (copied record)", x["promoStatus"] == "unverified" and x["extraPct"] == 25,
+            f"«{base['title']}»: last check active/25% → page not readable → {x['promoStatus']}/{x['extraPct']}%")
+    else:
+        rec(9, "Product page unreadable / redirected", None, "no Mac Duggal product to test with")
 
     json.dump({"at": ts, "results": R}, open(os.path.join(ROOT, "selftest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
