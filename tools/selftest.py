@@ -140,6 +140,8 @@ def main():
     for p in [x for x in items if x.get("brand") in ("md", "sp") and not any(s.get("a") for s in x.get("sizes", [])) and x.get("status") != "discontinued"][:30]:
         try:
             n6 = U.refresh_product(p, set())
+            if n6 and any(s.get("a") for s in n6.get("sizes", [])):
+                continue   # back in stock at the store since our last check: not a sold-out case to test with
             oos = (p, n6)
             break
         except U.Gone:
