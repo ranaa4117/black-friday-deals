@@ -1,29 +1,29 @@
 {
- "at": "2026-12-03T05:40:46Z",
+ "at": "2026-12-03T11:45:07Z",
  "results": [
   {
    "n": 1,
    "test": "Black Embellished Mesh Long Sleeve Gown vs its official page",
-   "result": "PASS",
-   "detail": "official price $598, label on its page: Extra 25% Off, system status: active, extra 25%"
+   "result": "FAIL",
+   "detail": "official price $598, label on its page: none, system status: none, extra 0%"
   },
   {
    "n": 2,
-   "test": "Mac Duggal dresses previously marked 'extra ended' (0)",
-   "result": "LIMIT",
-   "detail": "re-read the 0 most recent: label still shown on 0 (+0 checkout-verify) → the updater gives these their 25% back; truly no label on 0; unreadable 0"
+   "test": "Mac Duggal dresses previously marked 'extra ended' (200)",
+   "result": "PASS",
+   "detail": "re-read the 40 most recent: label still shown on 0 (+0 checkout-verify) → the updater gives these their 25% back; truly no label on 40; unreadable 0"
   },
   {
    "n": 3,
    "test": "Genuinely expired discount (label not on the product page)",
    "result": "PASS",
-   "detail": "«Pink Strapless Satin Gown With 3D Flower» read live with no label; checks 1→3: unverified/25% → unverified/25% → expired/0% (removed only after 3 confirmations)"
+   "detail": "«Black Sequined Long Sleeve Gown» read live with no label; checks 1→3: unverified/25% → unverified/25% → expired/0% (removed only after 3 confirmations)"
   },
   {
    "n": 4,
    "test": "Discount returns",
-   "result": "PASS",
-   "detail": "previous status expired → live label found → active 25% at once"
+   "result": "FAIL",
+   "detail": "previous status expired → live label found → expired 0% at once"
   },
   {
    "n": 5,
@@ -41,7 +41,7 @@
    "n": 7,
    "test": "Permanently removed from the official site",
    "result": "PASS",
-   "detail": "«Cream Twill Contrast Collar Midi Dress»: data and official page both 'not found' → kept on 1st check, deleted only after 3 checks over 24h"
+   "detail": "«Burgundy Velvet Midi Dress»: data and official page both 'not found' → kept on 1st check, deleted only after 3 checks over 24h"
   },
   {
    "n": 8,
