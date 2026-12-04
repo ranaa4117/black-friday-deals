@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-04T03:00:09Z",
- "sig": "e39500ee65d4073f",
+ "generatedAt": "2026-12-04T03:29:47Z",
+ "sig": "c6b6d02f597ab8ae",
  "rate": 3.75,
  "add": 248,
- "products": 67,
+ "products": 65,
  "images": [
   {
-   "file": "vs-pajamas-12040259-01.jpg",
+   "file": "vs-pajamas-12040329-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-02.jpg",
+   "file": "vs-pajamas-12040329-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -64,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-03.jpg",
+   "file": "vs-pajamas-12040329-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-04.jpg",
+   "file": "vs-pajamas-12040329-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-05.jpg",
+   "file": "vs-pajamas-12040329-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -151,7 +151,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-06.jpg",
+   "file": "vs-pajamas-12040329-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-07.jpg",
+   "file": "vs-pajamas-12040329-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -209,7 +209,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-08.jpg",
+   "file": "vs-pajamas-12040329-08.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -238,7 +238,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-09.jpg",
+   "file": "vs-pajamas-12040329-09.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -267,7 +267,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-10.jpg",
+   "file": "vs-pajamas-12040329-10.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -296,7 +296,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-11.jpg",
+   "file": "vs-pajamas-12040329-11.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -325,7 +325,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-12.jpg",
+   "file": "vs-pajamas-12040329-12.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -354,7 +354,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-13.jpg",
+   "file": "vs-pajamas-12040329-13.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -383,7 +383,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-14.jpg",
+   "file": "vs-pajamas-12040329-14.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -412,7 +412,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-15.jpg",
+   "file": "vs-pajamas-12040329-15.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -441,7 +441,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-16.jpg",
+   "file": "vs-pajamas-12040329-16.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -470,7 +470,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-17.jpg",
+   "file": "vs-pajamas-12040329-17.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -499,7 +499,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-18.jpg",
+   "file": "vs-pajamas-12040329-18.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -528,36 +528,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-19.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
-    {
-     "h": "vs-5000007337",
-     "title": "SoSoft™ Modal Long Pajama Set",
-     "color": "Heather Violet Haze",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/08/12/00/112911807SZ6_OF_F.jpg",
-     "usd": 54.99,
-     "usdWas": 79.95,
-     "pct": 31,
-     "now": 454,
-     "was": 548
-    },
-    {
-     "h": "vs-5000007337",
-     "title": "SoSoft™ Modal Long Pajama Set",
-     "color": "Navy Shimmer Dots",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/11/04/00/112949247SGX_OF_DET.jpg",
-     "usd": 27.48,
-     "usdWas": 79.95,
-     "pct": 66,
-     "now": 351,
-     "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12040259-20.jpg",
+   "file": "vs-pajamas-12040329-19.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -586,7 +557,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-21.jpg",
+   "file": "vs-pajamas-12040329-20.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -615,7 +586,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-22.jpg",
+   "file": "vs-pajamas-12040329-21.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -644,7 +615,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-23.jpg",
+   "file": "vs-pajamas-12040329-22.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -673,7 +644,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-24.jpg",
+   "file": "vs-pajamas-12040329-23.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -702,7 +673,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-25.jpg",
+   "file": "vs-pajamas-12040329-24.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -731,7 +702,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-26.jpg",
+   "file": "vs-pajamas-12040329-25.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -760,7 +731,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-27.jpg",
+   "file": "vs-pajamas-12040329-26.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -789,7 +760,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-28.jpg",
+   "file": "vs-pajamas-12040329-27.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -818,7 +789,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-29.jpg",
+   "file": "vs-pajamas-12040329-28.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -847,7 +818,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-30.jpg",
+   "file": "vs-pajamas-12040329-29.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -876,7 +847,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-31.jpg",
+   "file": "vs-pajamas-12040329-30.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -905,7 +876,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-32.jpg",
+   "file": "vs-pajamas-12040329-31.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -934,7 +905,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-33.jpg",
+   "file": "vs-pajamas-12040329-32.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -963,7 +934,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12040259-34.jpg",
+   "file": "vs-pajamas-12040329-33.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
