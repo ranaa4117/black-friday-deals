@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T23:38:38Z",
+ "at": "2026-12-05T05:37:59Z",
  "results": [
   {
    "n": 1,
@@ -9,9 +9,9 @@
   },
   {
    "n": 2,
-   "test": "Mac Duggal dresses previously marked 'extra ended' (203)",
+   "test": "Mac Duggal dresses previously marked 'extra ended' (3)",
    "result": "PASS",
-   "detail": "re-read the 38 most recent: label still shown on 0 (+0 checkout-verify) → the updater gives these their 25% back; truly no label on 38; unreadable 2"
+   "detail": "re-read the 1 most recent: label still shown on 0 (+0 checkout-verify) → the updater gives these their 25% back; truly no label on 1; unreadable 2"
   },
   {
    "n": 3,
