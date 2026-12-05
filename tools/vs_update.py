@@ -184,7 +184,7 @@ def gallery(images, section):
         rank = lambda n: 0 if "_OF_F" in n else 1 if "_OF_B" in n else 2
         prod = sorted([n for n in names if product_only(n)], key=rank)   # whole product first, then back, then close-ups
         return prod + [n for n in names if n in FABRIC_CARDS] if prod else []
-    if section == "slippers":
+    if section in ("slippers", "vsscarves"):
         prod = [n for n in names if product_only(n)]
         return prod or names
     return names
@@ -526,6 +526,79 @@ def find_slippers():
     return found
 
 
+# Scarves — سكارفات: every Victoria's Secret-branded scarf on the official US site (found through the store's own
+# search and its Cold Weather page), shown ONLY while its final customer price (USD × the site's USD→SAR rate + 200,
+# the owner's scarf amount) is strictly below 450 SAR. A scarf over the limit is not shown but stays watched, and comes
+# in by itself when its price drops; a scarf is removed only when its official page is gone (404/410, 3 checks / 24 h).
+SCARF_PAGES = [SITE + "/us/search?q=scarf", SITE + "/us/search?q=scarves", SITE + "/us/vs/accessories/cold-weather"]
+SCARF_ADD, SCARF_LIMIT = 200, 450
+
+
+def usd_rate():
+    try:
+        d = json.load(open(os.path.join(os.path.dirname(OUT), "data.json"), encoding="utf-8"))
+        return float(((d.get("meta") or {}).get("usdRate") or {}).get("value") or 3.75)
+    except Exception:  # noqa: BLE001
+        return 3.75
+
+
+def scarf_sar(usd):
+    return round(usd * usd_rate() + SCARF_ADD)
+
+
+def is_scarf(name):
+    n = name or ""
+    return bool(re.search(r"(?i)\bscarf|\bscarves", n)) and not re.search(r"(?i)charm|keychain|key chain|\btop\b|halter|\bbag\b|dress|beanie|\bhat\b|glove", n)
+
+
+def find_scarves():
+    ids = {}
+    for page in SCARF_PAGES:
+        try:
+            for c in asyncio.run(rendered_cards(page)):
+                if c["catalog"] in CATALOGS:
+                    ids.setdefault(c["id"], c["catalog"])
+        except Exception as e:  # noqa: BLE001
+            print("   scarves page unreadable:", page, e)
+    CARD_CATALOG.update(ids)
+    found = {}
+    for pid, catalog in ids.items():
+        try:
+            pd = read_page(f"{SITE}/us/vs/{catalog}/{pid}")
+        except Exception as e:  # noqa: BLE001
+            continue
+        time.sleep(1.5)
+        names = collections.Counter((g.get("shortDescription") or "").strip() for g in pd.values())
+        name = names.most_common(1)[0][0] if names else ""
+        fam = {str(g.get(k) or "") for g in pd.values() for k in ("brand", "brandName", "family", "collectionName", "masterStyleBrand") if g.get(k)}
+        if not is_scarf(name):
+            continue
+        if fam and not any("victoria" in x.lower() for x in fam):   # PINK, UGG and other brands sold there are not added
+            continue
+        found[pid] = (catalog, name)
+    print(f"scarves: {len(ids)} products on the search / cold-weather pages, {len(found)} Victoria's Secret scarves")
+    return found
+
+
+def scarf_limit(n):
+    """Keep only the colours / sizes whose final customer price is strictly below 450 SAR; None when nothing is."""
+    vv = []
+    for v in n.get("variants", []):
+        rows = [r for r in v.get("sizes", []) if scarf_sar(r["p"]) < SCARF_LIMIT]
+        if rows:
+            vr = [r for r in rows if r["a"]] or rows
+            (vo, vp) = collections.Counter((r["c"], r["p"]) for r in vr).most_common(1)[0][0]
+            vv.append(dict(v, sizes=rows, price=vp, compare=vo, discPct=round((1 - vp / vo) * 100) if vp < vo else 0))
+    if not vv:
+        return None
+    t = collections.Counter((v["compare"], v["price"]) for v in vv if v.get("a")) or collections.Counter((v["compare"], v["price"]) for v in vv)
+    (o, pr) = t.most_common(1)[0][0]
+    n = dict(n, variants=vv, price=pr, compare=o, discPct=round((1 - pr / o) * 100) if pr < o else 0,
+             colors=[v["color"] for v in vv], image=vv[0].get("image") or n.get("image"))
+    n["promoStatus"] = "active" if n["discPct"] else "none"
+    return n
+
+
 def decide(n, o, ts):
     """Same discount rule as the other brands: ends only on the 3rd read in a row without it; comes back at once."""
     had = o.get("discPct") or 0
@@ -558,7 +631,8 @@ def main():
         return
     old = {p["handle"]: p for p in prev.get("products", [])}
     ar = (prev.get("meta") or {}).get("ar", {})
-    meta = {"updatedAt": ts, "ar": ar, "errors": [], "slipperIds": (prev.get("meta") or {}).get("slipperIds", [])}
+    meta = {"updatedAt": ts, "ar": ar, "errors": [], "slipperIds": (prev.get("meta") or {}).get("slipperIds", []),
+            "scarfIds": (prev.get("meta") or {}).get("scarfIds", []), "scarvesHidden": []}
     targets = list(FIXED)
     try:   # products the owner added by their official link (Admin → Settings → Add Products by URL)
         for pid, catalog, section, name in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vs_added.json"), encoding="utf-8")):
@@ -581,12 +655,27 @@ def main():
             p = old.get("vs-" + pid)
             if p:
                 targets.append((pid, p.get("catalog", "accessories-catalog"), "slippers", p["title"]))
+    try:
+        sc = find_scarves()
+        meta["scarvesReadAt"] = ts
+        meta["scarfIds"] = sorted(set(meta["scarfIds"]) | set(sc))
+        for pid in meta["scarfIds"]:
+            cat, nm = sc.get(pid) or (old.get("vs-" + pid, {}).get("catalog") or CARD_CATALOG.get(pid) or "accessories-catalog", old.get("vs-" + pid, {}).get("title"))
+            if nm:
+                targets.append((pid, cat, "vsscarves", nm))
+    except Exception as e:  # noqa: BLE001
+        meta["errors"].append(f"scarves pages: {e}")
+        for pid in meta["scarfIds"]:
+            p = old.get("vs-" + pid)
+            if p:
+                targets.append((pid, p.get("catalog", "accessories-catalog"), "vsscarves", p["title"]))
+    hidden = set()
     out, items, deleted = [], [], []
     for pid, catalog, section, name in targets:
         h = "vs-" + pid
         o = old.get(h)
         try:
-            if section == "slippers":
+            if section in ("slippers", "vsscarves"):
                 pd, catalog = read_any_catalog(pid, catalog)
             else:
                 pd = read_page(f"{SITE}/us/vs/{catalog}/{pid}")
@@ -597,6 +686,16 @@ def main():
                           for g in pd.values() if (g.get("shortDescription") or "").strip() == name for code, c in (g.get("choices") or {}).items()]
             if not n:
                 raise RuntimeError(why)
+            if section == "vsscarves":
+                lim = scarf_limit(n)
+                if not lim:   # final price 450 SAR or more: not shown (still watched; comes in when the price drops)
+                    meta["scarvesHidden"].append({"pid": pid, "title": name, "usd": n["price"], "sar": scarf_sar(n["price"])})
+                    hidden.add(h)
+                    if o:
+                        items.append(U.change_item(o, [f"Hidden: final price {scarf_sar(n['price'])} SAR is not below 450 SAR"], o))
+                    print("  scarf over the 450 SAR limit:", name, n["price"], scarf_sar(n["price"]))
+                    continue
+                n = lim
         except U.Gone:
             if o:
                 checks = [t for t in o.get("goneChecks", []) if t] + [ts]
@@ -662,13 +761,14 @@ def main():
             else:
                 n["lastChanged"], n["changes"] = o.get("lastChanged", ts), o.get("changes", [])
         else:
-            n["lastChanged"], n["changes"] = ts, ["Newly discovered on sale"]
-            items.append(U.change_item(n, ["Newly discovered on sale"]))
+            first = "Newly added: Victoria's Secret scarf under 450 SAR" if section == "vsscarves" else "Newly discovered on sale"
+            n["lastChanged"], n["changes"] = ts, [first]
+            items.append(U.change_item(n, [first]))
         n["arDesc"] = ar.get(h, "")
         out.append(n)
         print(f"  {section:8} {name} | ${n['compare']} → ${n['price']} ({n['discPct']}%) | colours {len(n['colors'])} | sizes {len(n['sizes'])} | {n['status']}")
     # keep anything previously listed that this run did not reach (never dropped silently)
-    seen = {p["handle"] for p in out} | {p["handle"] for p in deleted}
+    seen = {p["handle"] for p in out} | {p["handle"] for p in deleted} | hidden
     for h, o in old.items():
         if h not in seen:
             out.append(drop_promo(o) if promo_over(o) else o)
