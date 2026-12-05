@@ -217,19 +217,8 @@ jobs:
           pip install -q playwright==1.48.0 pillow || true
           python3 tools/snap_cache.py || true
           python3 tools/vs_snap.py
-      - name: Makeup brands from their official stores (every 3 hours)
-        continue-on-error: true
-        env:
-          MK_FORCE: ${{ github.event.inputs.mk || '0' }}
-        run: python3 tools/mk_brands.py
-      - name: Makeup brands from their official non-Shopify US stores (every 3 hours)
-        continue-on-error: true
-        env:
-          MK_FORCE: ${{ github.event.inputs.mk || '0' }}
-        run: |
-          pip install -q playwright==1.48.0 || true
-          python3 tools/mk_more.py
-      - name: Build the Makeup section (Sephora snapshots + brand stores)
+      # Makeup brand-site sources removed (owner, Dec 2026): the Makeup section is built from Sephora USA only.
+      - name: Build the Makeup section (Sephora USA snapshots only)
         continue-on-error: true
         run: python3 tools/mk_build.py
       - name: Elisabetta Franchi prices as shoppers see them (hourly, real browser)

@@ -210,6 +210,151 @@ def norm(t):
 SEPHORA_CAMPAIGN = r"cyber|black-friday"      # the only two Sephora sections shown (owner's decision)
 
 
+# ---------- Sephora USA only: 20% OFF · SEPHORA COLLECTION 30% OFF · MAKEUP GIFT SETS (owner's spec, Dec 2026) ----------
+PROMO_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mk_promo.json")   # owner switch: {"all20":{"off":true}} hides a promo
+NOT_MAKEUP = r"\bsample\b|deluxe sample|rewards? bazaar|beauty insider reward|gift card|e-gift|\bpoints?\b"
+
+
+def strings(x):
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, dict):
+        for v in x.values():
+            yield from strings(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from strings(v)
+
+
+def promo_end(txt, now):
+    """End date stated next to the offer (Sephora writes US dates, Pacific Time). None when not stated."""
+    m = re.search(r"(?:through|thru|until|till|ends?|to|–|-)\s*(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?", txt, re.I)
+    if not m:
+        return None
+    y = int(m.group(3)) if m.group(3) else now.year
+    y = y + 2000 if y < 100 else y
+    try:
+        return datetime(y, int(m.group(1)), int(m.group(2)), 23, 59, 59, tzinfo=PT)
+    except ValueError:
+        return None
+
+
+def promo_scan(snaps, now):
+    """Reads Sephora USA's own offer text (content pages, the offers menu and banners). An offer counts as verified only when
+    an official page read in the last 30 hours states it and its stated end date (if any) hasn't passed."""
+    try:
+        ovr = json.load(open(PROMO_PATH))
+    except Exception:
+        ovr = {}
+    found = {"all20": None, "sc30": None}
+    seen = []
+    for s in sorted([x for x in snaps if x["kind"] == "content"], key=lambda x: x["at"], reverse=True):
+        age = (now - parse_t(s["at"])).total_seconds() / 3600
+        for t in strings(s.get("data")):
+            t = re.sub(r"\s+", " ", clean(t))
+            if "%" not in t or len(t) > 3000:
+                continue
+            for m in re.finditer(r"(\d{2})\s*%\s*off", t, re.I):
+                w = t[max(0, m.start() - 220): m.end() + 220]
+                pct = int(m.group(1))
+                key = None
+                if pct == 30 and re.search(r"sephora collection", w, re.I):
+                    key = "sc30"
+                elif pct == 20 and not re.search(r"sephora collection", t[m.end(): m.end() + 40], re.I):
+                    if re.search(r"\b(rouge|vib)\b[^.]{0,60}20\s*%|20\s*%[^.]{0,60}\b(rouge|vib)\b", w, re.I) and not re.search(r"\ball (members|beauty insiders|tiers)\b|everyone", w, re.I):
+                        seen.append({"text": w[:300], "url": s["url"], "at": s["at"], "why": "tier-only (Rouge/VIB) — not for every customer"}); continue
+                    if re.search(r"sale items|extra 20|on sale", w, re.I):
+                        seen.append({"text": w[:300], "url": s["url"], "at": s["at"], "why": "applies to sale items only"}); continue
+                    if re.search(r"purchase|sitewide|everything|beauty for all|all (makeup|beauty|products)|your order|savings event", w, re.I):
+                        key = "all20"
+                if not key:
+                    continue
+                end = promo_end(w, now)
+                code = (re.search(r"code:?\s+([A-Z0-9]{4,})", w) or [None, None])[1]
+                rec = {"pct": pct, "text": w[:300], "url": s["url"], "at": s["at"], "ends": end.isoformat() if end else None, "code": code,
+                       "verified": age <= 30 and (end is None or end > now) and not (ovr.get(key) or {}).get("off"),
+                       "why": "" if age <= 30 else "the page was read more than 30 hours ago"}
+                if end and end <= now:
+                    rec["why"] = "the stated end date has passed"
+                if (ovr.get(key) or {}).get("off"):
+                    rec["why"] = "switched off by the owner"
+                if not found[key] or (rec["verified"] and not found[key]["verified"]):
+                    found[key] = rec
+    for k in found:
+        if not found[k]:
+            found[k] = {"verified": False, "why": "no official Sephora USA page read recently states this offer"}
+    found["notCounted"] = seen[:6]
+    return found
+
+
+def sephora_only(snaps, now, pinfo, ok_ship, ranked, old):
+    promo = promo_scan(snaps, now)
+    lists, meta_lists = {}, {}
+    for s in snaps:
+        if s["kind"] == "list" and s["label"] in ("mk-all", "mk-sc", "gifts-makeup"):
+            d = s["data"]; age = (now - parse_t(s["at"])).total_seconds() / 3600
+            if s["label"] in lists and meta_lists[s["label"]]["at"] >= s["at"]:
+                continue
+            lists[s["label"]] = [r for r in (tile_item(t, "makeup") for t in d.get("items") or []) if r]
+            meta_lists[s["label"]] = {"total": d.get("total"), "read": len(d.get("items") or []), "complete": d.get("complete"), "at": s["at"], "url": s["url"], "stale": age > 30}
+    names, skipped = {}, {"sale": 0, "notMakeup": 0, "ship": 0, "noPrice": 0}
+
+    def eligible(r, want_set):
+        t = f'{r["title"]} {r.get("brand", "")}'
+        if mk.is_fragrance(r["title"]) or mk.not_beauty(r["title"]) or re.search(NOT_MAKEUP, t, re.I) or mk.top_of(r["title"]) != "makeup":
+            skipped["notMakeup"] += 1; return False
+        if bool(r.get("set")) != want_set:
+            return False
+        if want_set:
+            info = pinfo.get(r.get("pid") or "") or {}
+            cont = " ".join(info.get("contents") or [])
+            if mk.is_fragrance(cont) or any(mk.top_of(c) != "makeup" for c in info.get("contents") or []):
+                skipped["notMakeup"] += 1; return False      # mixed set (fragrance / skin / hair inside)
+        if r.get("compare"):
+            skipped["sale"] += 1; return False                # already marked down: promo eligibility not stated
+        if not r.get("price"):
+            skipped["noPrice"] += 1; return False
+        if not ok_ship(r):
+            skipped["ship"] += 1; return False
+        return True
+
+    def priced(r, key, sec):
+        bk = re.sub(r"[^a-z0-9]+", "-", (r.get("brand") or "").lower()).strip("-")
+        names[bk] = r.get("brand") or bk
+        q = price_rule(ranked(dict(r, brandKey=bk, retailer="Sephora", src="sephora", sec=sec, cat=mk.category(r["title"]))), pinfo)
+        p = promo[key]
+        if p.get("verified"):
+            base = q["price"]
+            q.update(compare=base, price=round(base * (1 - p["pct"] / 100), 2), discPct=p["pct"], promo=key)
+        else:
+            q.update(compare=None, discPct=0, promo=key, promoState="unverified")
+        return q
+
+    is_sc = lambda r: (r.get("brand") or "").lower().startswith("sephora collection")
+    out = {"p20": [], "sc30": [], "gifts": []}
+    seen = set()
+    for r in lists.get("mk-sc", []) + [x for x in lists.get("mk-all", []) if is_sc(x)]:
+        if r["id"] not in seen and is_sc(r) and eligible(r, False):
+            seen.add(r["id"]); out["sc30"].append(priced(r, "sc30", "sc30"))
+    for r in lists.get("mk-all", []):
+        if r["id"] not in seen and not is_sc(r) and eligible(r, False):
+            seen.add(r["id"]); out["p20"].append(priced(r, "all20", "p20"))
+    for r in lists.get("gifts-makeup", []):
+        r = dict(r, set=bool(r.get("set")) or mk.is_set(r["title"]))
+        if r["id"] not in seen and eligible(r, True):
+            seen.add(r["id"]); out["gifts"].append(priced(r, "sc30" if is_sc(r) else "all20", "gifts"))
+    src_of = {"p20": ("mk-all", "makeup"), "sc30": ("mk-sc", "sc"), "gifts": ("gifts-makeup", "gifts")}
+    for k in out:
+        lab, ok = src_of[k]
+        if lab not in lists:                            # that list wasn't read: keep what was last confirmed from Sephora (never wipe)
+            out[k] = [p for p in old.get(ok, []) if p.get("sec") == k] or out[k]
+        out[k].sort(key=lambda p: (p.get("rank") or 10**6))
+    for lab in ("mk-all", "mk-sc", "gifts-makeup"):
+        if lab not in lists:
+            meta_lists[lab] = {"missing": True}
+    return out, promo, meta_lists, names, skipped
+
+
 def main():
     now = now_utc(); ts = iso(now)
     try:
@@ -343,28 +488,36 @@ def main():
         if c["status"] == "ended":
             hist[c["label"]] = {"label": c["label"], "title": c["title"], "url": c["url"], "endedAt": c.get("endsAt") or ts, "lastRead": c["readAt"]}
     removed_ship = list({x["title"]: x for x in removed_ship}.values())
-    out = {"meta": {"updatedAt": ts, "sephoraOk": sephora_ok, "pages": sorted(pages, key=lambda p: p["label"]), "sale": sale_meta,
+    so, promo, so_lists, so_names, so_skipped = sephora_only(snaps, now, pinfo, ok_ship, ranked, old)
+    sephora_at = max([p["at"] for p in pages], default=None)
+    so_err = [f"{k}: لم تُقرأ بعد" for k, v in so_lists.items() if v.get("missing")] + \
+             [f"{k}: قراءة غير مكتملة ({v.get('read')}/{v.get('total')})" for k, v in so_lists.items() if not v.get("missing") and not v.get("complete")] + \
+             [f"{k}: آخر قراءة أقدم من 30 ساعة" for k, v in so_lists.items() if v.get("stale")]
+    need = list(dict.fromkeys([p["url"].split("?")[0] for k in ("gifts", "sc30", "p20") for p in so[k] if p.get("pid") and p["pid"] not in pinfo and p.get("url")] + need))
+    out = {"meta": {"updatedAt": ts, "sephoraOk": sephora_ok, "sephoraOnly": True, "promo": promo, "lists": so_lists, "skipped": so_skipped,
+                    "sephoraAt": sephora_at, "sephoraErrors": so_err, "pages": sorted(pages, key=lambda p: p["label"]), "sale": sale_meta,
                     "brands": (brands.get("meta") or {}).get("brands", {}), "brandsAt": (brands.get("meta") or {}).get("updatedAt"),
                     "needProducts": need[:400], "needSets": need[:400], "checks": {"total": len(all_ids), "done": len(all_ids & set(pinfo)), "pending": len(need)}, "needLists": need_lists, "pinfo": pinfo, "problems": problems,
-                    "removedShipping": removed_ship, "add": mk.ADD, "giftAdd": mk.GIFT_ADD, "cats": mk.CATS, "brandNames": mk.BRANDS, "top": TOP},
-           "campaigns": campaigns, "offers": [], "sale": [], "makeup": mk_sale, "gifts": gifts,
+                    "removedShipping": removed_ship, "add": mk.ADD, "giftAdd": mk.GIFT_ADD, "cats": mk.CATS, "brandNames": so_names, "top": TOP},
+           "campaigns": [], "offers": [], "sale": [], "makeup": so["p20"], "sc": so["sc30"], "gifts": so["gifts"],
            "history": sorted(hist.values(), key=lambda h: h.get("endedAt") or "", reverse=True)[:60]}
     if not sephora_ok and old.get("meta"):
         # the snapshot database couldn't be read: keep every Sephora part exactly as last confirmed (never wipe it)
-        out["campaigns"] = old.get("campaigns", [])
-        out["makeup"] += [p for p in old.get("makeup", []) if p.get("src") == "sephora"]
-        out["gifts"] += [p for p in old.get("gifts", []) if p.get("src") == "sephora"]
+        for k in ("makeup", "sc", "gifts"):
+            out[k] = old.get(k, [])
+        out["meta"]["brandNames"] = (old.get("meta") or {}).get("brandNames", so_names)
         for k in ("pages", "sale", "needProducts", "needSets", "needLists", "removedShipping"):
             out["meta"][k] = (old.get("meta") or {}).get(k, out["meta"].get(k))
         out["meta"]["sephoraStaleSince"] = (old.get("meta") or {}).get("sephoraStaleSince") or ts
-    for lst in [out["makeup"], out["gifts"]] + [sec.get("products") or [] for c in out["campaigns"] for sec in c["sections"]]:
+    for lst in [out["makeup"], out["sc"], out["gifts"]] + [sec.get("products") or [] for c in out["campaigns"] for sec in c["sections"]]:
         for p in lst:                                 # product-only photo chosen in the photo check
             if OVR.get("images", {}).get(p.get("id")):
                 p["image"] = OVR["images"][p["id"]]
                 for v in p.get("variants") or []:
                     v["image"] = p["image"]
     json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
-    print(f"makeup.json: campaigns {len(campaigns)}, makeup sale {len(mk_sale)}, gifts {len(gifts)} (priced {sum(1 for g in gifts if g.get('add'))}), "
+    print(f"makeup.json (Sephora USA only): 20% {len(out['makeup'])}, Sephora Collection 30% {len(out['sc'])}, gift sets {len(out['gifts'])}, "
+          f"promo 20% {promo['all20'].get('verified')}, 30% {promo['sc30'].get('verified')}, lists {so_lists}, skipped {so_skipped}, "
           f"product pages to read {len(need)}, removed for shipping {len(removed_ship)}, more-lists {len(need_lists)}")
 
 

@@ -601,6 +601,7 @@ ul.breakdown li.tot{font-size:16px}
     <a href="#shoes" lang="ar">جزم</a>
     <a href="#winter" lang="ar" class="winterlink">التخفيضات الشتوية</a>
     <a href="#vs" class="brandlink" dir="ltr">Victoria's Secret</a>
+    <a href="#ralph" dir="ltr" id="navRalph" class="brandlink hidden">Ralph Lauren</a>
     <a href="#makeup" lang="ar" id="navMakeup" class="hidden">المكياج</a>
     <a href="#all" lang="ar">جميع المنتجات</a>
     <a href="#favorites" lang="ar">المفضلة<span id="c-fav"></span></a>
@@ -626,7 +627,7 @@ const PASS_HASH = "d6f7961e955b42afb04e910ef174ce7b82af4efe180a05605bc68aee28cad
 const REPO = "ranaa4117/black-friday-deals";
 const WORKFLOW = "self-portrait-update.yml";
 const LS = "sp-edit-v1";
-const APP_VERSION = "60";
+const APP_VERSION = "61";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
@@ -636,16 +637,18 @@ const CATS = { midi:"Midi dresses", maxi:"Maxi dresses", bags:"Bags", jackets:"J
 const CAT1 = { midi:"Midi dress", maxi:"Maxi dress", bags:"Bag", jackets:"Jacket", coats:"Coat", scarves:"Scarf", shoes:"Shoes", pajamas:"Pajama set", slippers:"Slippers", robes:"Robe", vsbags:"Makeup bag", vsscarves:"Scarf" };
 const STYLE1 = { pumps:"Pumps", sandals:"Sandals", booties:"Booties", clogs:"Clogs", slippers:"Slippers" };
 const catOf = p => p.cat || "midi";
-const BRANDS = { sp:"Self-Portrait", md:"Mac Duggal", rl:"Lauren Ralph Lauren", jc:"Juicy Couture", bj:"Betsey Johnson", kl:"KARL LAGERFELD PARIS", ck:"Calvin Klein", inc:"I.N.C. International Concepts", sm:"Steve Madden", ef:"ELISABETTA FRANCHI", vs:"Victoria's Secret" };
+const BRANDS = { sp:"Self-Portrait", md:"Mac Duggal", rl:"Lauren Ralph Lauren", jc:"Juicy Couture", bj:"Betsey Johnson", kl:"KARL LAGERFELD PARIS", ck:"Calvin Klein", inc:"I.N.C. International Concepts", sm:"Steve Madden", ef:"ELISABETTA FRANCHI", vs:"Victoria's Secret", lrl:"Lauren Ralph Lauren", polo:"Polo Ralph Lauren", ralph:"Ralph Lauren" };
 const brandOf = p => p.brand || "sp";
 const isMD = p => brandOf(p) === "md";
-const isRL = p => brandOf(p) === "rl";
+const isBL = p => p.src === "bloom";                       // Bloomingdale's Ralph Lauren pajamas & robes
+const isRL = p => brandOf(p) === "rl" && p.src !== "bloom" && catOf(p) !== "shoes";   // Winter Sale (Macy's)
 const isSP = p => brandOf(p) === "sp";
 const isEF = p => brandOf(p) === "ef";
 const isVS = p => brandOf(p) === "vs";
 const isMC = p => p.src === "macys" && !isRL(p);          // Macy's shoes
 const isMacys = p => isRL(p) || isMC(p);
-const isUS = p => isMD(p) || isMacys(p) || isVS(p);
+const isUS = p => isMD(p) || isMacys(p) || isVS(p) || isBL(p);
+const isLRLSlip = p => p.src === "macys" && brandOf(p) === "rl" && catOf(p) === "shoes";   // Macy's Lauren Ralph Lauren slippers
 const WCATS = { jackets:"جاكيتات", coats:"بالطوات", scarves:"سكارفات" };
 const kindOf = p => BRANDS[brandOf(p)] + " · " + (catOf(p) === "shoes" ? STYLE1[p.style] || "Shoes" : CAT1[catOf(p)]);
 const isDress = p => catOf(p) !== "bags" && catOf(p) !== "vsbags" && catOf(p) !== "vsscarves";
@@ -692,7 +695,10 @@ const CONVERSION = [["UK",["4","6","8","10","12","14","16"]],["Letter",["XS",">S
 /* data files always come from GitHub Pages, so the site also works when served from another address (e.g. Cloudflare Pages) */
 const BASE = /github\.io$|^localhost$|^127\./.test(location.hostname) ? "" : "https://ranaa4117.github.io/black-friday-deals/self-portrait/";
 let DATA = { meta:{}, products:[], removed:[] };
-let WINTER = [], SHOES = [], VS = [], VSVAR = {};
+let WINTER = [], SHOES = [], VS = [], BLOOM = [], BLMETA = {}, VSVAR = {};
+const BL_BRAND = { lrl:"lrl", polo:"polo", rl:"ralph", ralph:"ralph" };
+const blPrep = p => { const v = (p.variants || []).map(x => Object.assign({}, x, { a: (x.sizes || []).some(z => z.a) }));
+  return Object.assign({}, p, { brand: BL_BRAND[p.brand] || "lrl", variants: v, sizes: p.sizes && p.sizes.length ? p.sizes : [].concat(...v.map(x => x.sizes || [])) }); };
 /* A temporary pajama promotion stops exactly at its end time even if the last store check could not run:
    every size that had it goes back to its own verified regular price; sizes, colours and photos stay as they are. */
 function vsPromoGuard(p){
@@ -786,10 +792,13 @@ const VS_ADD = { pajamas:248, robes:244, vsbags:263, slippers:150, vsscarves:200
 const extraVS = cat => { const k = "extraVS_" + cat, v = C().settings && C().settings[k]; return v !== undefined && v !== null && v !== "" && Number.isFinite(Number(v)) ? Number(v) : (VS_ADD[cat] ?? 0); };
 const extraEF = () => { const v = C().settings && C().settings.extraEF; return v !== undefined && v !== null && v !== "" && Number.isFinite(Number(v)) ? Number(v) : 660; };
 const extraShoes = () => { const v = C().settings && C().settings.extraShoes; return v !== undefined && v !== null && v !== "" && Number.isFinite(Number(v)) ? Number(v) : 450; };
+const BL_ADD = { pajamas:248, robes:244 };   // owner: "Same as Victoria"
+const extraBL = cat => { const k = "extraBL_" + cat, v = C().settings && C().settings[k]; return v !== undefined && v !== null && v !== "" && Number.isFinite(Number(v)) ? Number(v) : (BL_ADD[cat] ?? 248); };
+const extraSlipRL = () => { const v = C().settings && C().settings.extraSlipRL; return v !== undefined && v !== null && v !== "" && Number.isFinite(Number(v)) ? Number(v) : 150; };
 const extraRL = () => { const v = C().settings && C().settings.extraRL; return v !== undefined && v !== null && v !== "" && Number.isFinite(Number(v)) ? Number(v) : 450; };
 const usdRate = () => Number(C().settings && C().settings.usdRate) || Number(DATA.meta.usdRate && DATA.meta.usdRate.value) || 3.75;
 const rateFor = p => isUS(p) ? usdRate() : rate();
-const extraFor = p => isVS(p) ? extraVS(catOf(p)) : isEF(p) ? extraEF() : isMC(p) ? extraShoes() : isRL(p) ? extraRL() : isMD(p) ? extraMD() : catOf(p) === "bags" ? extraBags() : extra();
+const extraFor = p => isBL(p) ? extraBL(catOf(p)) : isLRLSlip(p) ? extraSlipRL() : isVS(p) ? extraVS(catOf(p)) : isEF(p) ? extraEF() : isMC(p) ? extraShoes() : isRL(p) ? extraRL() : isMD(p) ? extraMD() : catOf(p) === "bags" ? extraBags() : extra();
 /* Mac Duggal's extra 25% is taken in the cart from the current (sale) price, so it applies after any markdown */
 /* Self-Portrait's store-wide extra (e.g. Black Friday "Extra 20% off sale") applies automatically to sale items only (not full price);
    it is read from the store's own banner by the updater and disappears when the store stops showing it */
@@ -802,7 +811,7 @@ const finalSAR = p => Math.round(netPrice(p) * rateFor(p) + extraFor(p));
 const saleSAR = p => Math.round(p.price * rateFor(p) + extraFor(p));
 const wasSAR = p => Math.round(p.compare * rateFor(p) + extraFor(p));
 const pct = p => p.compare > p.price ? Math.round((1 - p.price / p.compare) * 100) : 0;
-const offShown = p => isVS(p) ? pct(p) : isEF(p) ? (p.compare > p.price ? (p.discPct || pct(p)) : 0) : isMacys(p) || (COSTS() && !isMD(p) && !spExtra(p)) ? pct(p) : (wasSAR(p) > finalSAR(p) ? Math.round((1 - finalSAR(p) / wasSAR(p)) * 100) : 0);
+const offShown = p => isVS(p) || isBL(p) ? pct(p) : isEF(p) ? (p.compare > p.price ? (p.discPct || pct(p)) : 0) : isMacys(p) || (COSTS() && !isMD(p) && !spExtra(p)) ? pct(p) : (wasSAR(p) > finalSAR(p) ? Math.round((1 - finalSAR(p) / wasSAR(p)) * 100) : 0);
 const money = (p, n) => isUS(p) ? "$" + (Math.round(n * 100) / 100).toLocaleString("en-US") : eur(n);
 const sizeLabel = (p, raw) => isUS(p) || isEF(p) ? raw : "UK " + ukLabel(raw);
 const isAvail = p => (p.sizes || []).some(s => s.a);
@@ -822,7 +831,7 @@ const vsPromoNote = p => { const m = OWNER && p && p.promo; if (!m) return "";
   عرض Victoria's Secret الرسمي على صفحة القطعة: <bdi dir="ltr">${esc(m.text)}</bdi> — ليوم <bdi dir="ltr">${esc(m.date)}</bdi> (توقيت أمريكا الشرقي) فقط.<br>
   طريقة الحساب: قطعتان بنفس السعر، الثانية مجانية${r ? ` + بطاقة المكافأة <bdi dir="ltr">$${r.off} off $${r.min}</bdi> (من سلة رغد، صالحة حتى <bdi dir="ltr">${esc(r.until)}</bdi>، بطاقة واحدة لكل طلب)` : ""}، ثم يُقسم المبلغ على القطعتين.<br>
   الألوان التي خفّضها المتجر مسبقاً تبقى على سعرها المخفّض ولا يُضاف لها العرض. ينتهي الخصم تلقائياً عند انتهاء يوم العرض ويرجع السعر الأصلي.</div>`; };
-const adminOrig = (p, v) => !OWNER || !p ? "" : isMacys(p) && !v && (p.variants || []).filter(x => x.url).length > 1
+const adminOrig = (p, v) => !OWNER || !p ? "" : (isMacys(p) || isBL(p)) && !v && (p.variants || []).filter(x => x.url).length > 1
   ? `<div class="orig-list">${p.variants.filter(x => x.url).map(x => adminOrigUrl(x.url, ORIG_LABEL + " · " + esc(x.color || x.name || ""))).join("")}</div>`
   : adminOrigUrl((v && v.url) || url(p));
 const img2 = (src, w) => !src ? "" : /cdn\.shopify\.com|self-portrait\.com\/cdn|macduggal\.com\/cdn/.test(src) ? src + (src.includes("?") ? "&" : "?") + "width=" + w : src;
@@ -861,7 +870,7 @@ function save(){
 function products(){
   const c = C(), ov = c.ov || {}, del = c.del || {};
   const merge = p => { const o = ov[p.handle]; return o ? Object.assign({}, p, o, { edited:true }) : p; };
-  return DATA.products.concat(WINTER, SHOES, VS).filter(p => !del[p.handle] && (OWNER || p.status !== "verify")).map(merge)
+  return DATA.products.concat(WINTER, SHOES, VS, BLOOM).filter(p => !del[p.handle] && (OWNER || (p.status !== "verify" && p.status !== "removed"))).map(merge)
     .concat((c.manual || []).filter(p => !del[p.handle]).map(p => merge(Object.assign({ manual:true, cat:"midi" }, p))));
 }
 const recentList = list => DATA.meta.initialImport ? list.filter(p => p.manual || (p.firstSeen || "") > DATA.meta.initialImport) : [];
@@ -872,8 +881,9 @@ async function loadData(manual){
     const r = await fetch(BASE + "data.json?t=" + Date.now(), { cache:"no-store" });
     if (!r.ok) throw new Error("HTTP " + r.status);
     const side = f => fetch(BASE + f + "?t=" + Date.now(), { cache:"no-store" }).then(x => x.ok ? x.json() : {}).catch(() => ({}));
-    const w = side("winter.json"), sh = side("shoes.json"), vs = side("vs.json");
-    DATA = await r.json(); WINTER = (await w).products || WINTER; SHOES = (await sh).products || SHOES; VS = ((await vs).products || VS).map(p => vsPromoGuard(Object.assign({}, p, { details: p.arDesc || "" }))); loaded = true;
+    const w = side("winter.json"), sh = side("shoes.json"), vs = side("vs.json"), bl = side("bloom.json");
+    DATA = await r.json(); WINTER = (await w).products || WINTER; SHOES = (await sh).products || SHOES; VS = ((await vs).products || VS).map(p => vsPromoGuard(Object.assign({}, p, { details: p.arDesc || "" }))); { const b = await bl; BLMETA = b.meta || BLMETA; BLOOM = (b.products || []).filter(p => p && p.handle && p.price > 0).map(blPrep); }
+    loaded = true;
     await Promise.all([pullSync(), loadScores().then(() => SCORES ? null : loadTotals())]);
     if (manual) toast("البيانات محدّثة.");
   } catch (e) {
@@ -1065,6 +1075,7 @@ const SECTIONS = {
   bags:    { en:"Bags", ar:"شنط", has: p => catOf(p) === "bags" },
   shoes:   { en:"Shoes", ar:"جزم", has: p => catOf(p) === "shoes" },
   winter:  { en:"Winter Sale", ar:"التخفيضات الشتوية", has: p => isRL(p) },
+  ralph:   { en:"Ralph Lauren Sleepwear", ar:"رالف لورين — بجامات وأرواب", has: p => isBL(p), brandOnly: true },
   vs:      { en:"Victoria's Secret", ar:"فيكتوريا سيكريت", has: p => isVS(p), brandOnly: true },
 };
 const VS_ROUTES = ["vsbags","robes","pajamas","slippers","vsscarves"];   // the order customers see: Bags, Robes, Pajamas, Slippers, Scarves
@@ -1073,7 +1084,7 @@ const LEGACY = { sp:"dresses-sp", midi:"dresses-sp-midi", maxi:"dresses-sp-maxi"
 function parseSec(route){
   const [sec, a, b] = route.split("-");
   if (!SECTIONS[sec]) return null;
-  return sec === "winter" ? { sec, brand:"", sub:a || "" } : sec === "vs" ? { sec, brand:"", sub:a || "", style:b || "" } : { sec, brand:a || "", sub:b || "" };
+  return sec === "winter" ? { sec, brand:"", sub:a || "" } : sec === "ralph" ? { sec, brand:b || "", sub:a && a !== "all" ? a : "" } : sec === "vs" ? { sec, brand:"", sub:a || "", style:b || "" } : { sec, brand:a || "", sub:b || "" };
 }
 function secList(all, r){
   let l = all.filter(SECTIONS[r.sec].has);
@@ -1090,6 +1101,8 @@ function secNav(all, r){
     if (styles.length > 1) h += `<nav class="subnav sub2" dir="rtl" aria-label="${esc(CATS[r.sub])} styles">${chip("vs-" + r.sub, "الكل", !r.style, true)}${styles.map(p => chip("vs-" + r.sub + "-" + p.handle.slice(3), p.title, r.style === p.handle.slice(3))).join("")}</nav>`;
     return h;
   }
+  if (r.sec === "ralph"){ const subs = ["pajamas","robes"].filter(c => inSec.some(p => catOf(p) === c)), bs = ["lrl","polo","ralph"].filter(b => inSec.some(p => brandOf(p) === b && (!r.sub || catOf(p) === r.sub))), base = "ralph-" + (r.sub || "all");
+    return `<nav class="subnav" dir="rtl" aria-label="Type">${chip("ralph" + (r.brand ? "-all-" + r.brand : ""), "الكل", !r.sub, true)}${subs.map(c => chip("ralph-" + c + (r.brand ? "-" + r.brand : ""), SUB_AR[c], r.sub === c, true)).join("")}</nav><nav class="subnav sub2" dir="rtl" aria-label="Brand">${chip(base, "كل الماركات", !r.brand, true)}${bs.map(b => chip(base + "-" + b, BRANDS[b], r.brand === b)).join("")}</nav>`; }
   if (r.sec === "winter") return `<p class="winter-brand">Lauren Ralph Lauren</p><nav class="subnav" dir="rtl" aria-label="Winter Sale categories">${chip("winter", "الكل", !r.sub, true)}${WINTER_ROUTES.filter(c => inSec.some(p => catOf(p) === c)).map(c => chip("winter-" + c, SUB_AR[c], r.sub === c, true)).join("")}</nav>`;
   const brands = Object.keys(BRANDS).filter(b => inSec.some(p => brandOf(p) === b));
   let html = `<nav class="subnav" dir="rtl" aria-label="${S0.en} brands">${chip(r.sec, "الكل", !r.brand, true)}${brands.map(b => chip(r.sec + "-" + b, BRANDS[b], r.brand === b)).join("")}</nav>`;
@@ -1099,9 +1112,9 @@ function secNav(all, r){
   }
   return html;
 }
-const secTitle = r => [SECTIONS[r.sec].en, r.brand && BRANDS[r.brand], r.style && (products().find(p => p.handle === "vs-" + r.style) || {}).title, !r.style && r.sub && (r.sec === "winter" || r.sec === "vs" ? CATS[r.sub] : r.sub === "midi" ? "Midi" : r.sub === "maxi" ? "Maxi" : "")].filter(Boolean).join(" · ");
-const secOf = p => isVS(p) ? "vs" : catOf(p) === "midi" || catOf(p) === "maxi" ? "dresses" : isRL(p) ? "winter" : catOf(p);
-const crumbHref = p => { const s0 = secOf(p); return s0 === "vs" ? "vs-" + catOf(p) : s0 === "winter" ? "winter-" + catOf(p) : s0 === "dresses" ? "dresses-" + brandOf(p) + "-" + catOf(p) : s0 + "-" + brandOf(p); };
+const secTitle = r => [SECTIONS[r.sec].en, r.brand && BRANDS[r.brand], r.style && (products().find(p => p.handle === "vs-" + r.style) || {}).title, !r.style && r.sub && (r.sec === "winter" || r.sec === "vs" || r.sec === "ralph" ? CATS[r.sub] : r.sub === "midi" ? "Midi" : r.sub === "maxi" ? "Maxi" : "")].filter(Boolean).join(" · ");
+const secOf = p => isBL(p) ? "ralph" : isVS(p) ? "vs" : catOf(p) === "midi" || catOf(p) === "maxi" ? "dresses" : isRL(p) ? "winter" : catOf(p);
+const crumbHref = p => { const s0 = secOf(p); return s0 === "ralph" ? "ralph-" + catOf(p) : s0 === "vs" ? "vs-" + catOf(p) : s0 === "winter" ? "winter-" + catOf(p) : s0 === "dresses" ? "dresses-" + brandOf(p) + "-" + catOf(p) : s0 + "-" + brandOf(p); };
 
 function viewList(route, all){
   const u = ui(route);
@@ -1228,6 +1241,7 @@ function viewHome(all){
       ${brandCard("#dresses-md", "Mac Duggal", mdCover, "Maxi dresses")}
       ${avail.some(isEF) ? brandCard("#dresses-ef", "Elisabetta Franchi", byDisc(avail.filter(isEF)).sort((a,b) => engage(b.handle) - engage(a.handle))[0], "Maxi dresses") : ""}
       ${avail.some(isVS) ? brandCard("#vs", "Victoria's Secret", [...avail.filter(p => isVS(p) && catOf(p) === "pajamas")].sort((a,b) => engage(b.handle) - engage(a.handle))[0] || avail.find(isVS), "Pajamas · Slippers · Robes · Bags") : ""}
+      ${avail.some(isBL) ? brandCard("#ralph", "Ralph Lauren Sleepwear", byDisc(avail.filter(isBL))[0], "Pajamas · Robes") : ""}
     </section>
     <div class="section-head"><h2>Self-Portrait</h2><a href="#dresses-sp">Shop Self-Portrait</a></div>
     <section class="banners" aria-label="Self-Portrait categories">${["midi","maxi","bags"].map(c => tile(c, pop.find(p => isSP(p) && catOf(p) === c && p.image), coverDefault(c))).join("")}${tile("popular", null, pop.find(p => p.image) || byDisc(sp)[1])}</section>
@@ -1520,7 +1534,8 @@ function viewItem(all, handle){
   const p = withMore(all.find(x => x.handle === handle));
   if (!p) return `<div class="empty"><h3>This piece is no longer in the sale</h3><p>It may have sold out or gone back to full price.</p><a class="cta" href="#all">See all sale pieces</a></div>`;
   const vsv = isVS(p) ? vsVariant(p) : null, vst = isVS(p) ? vsSel(p) : null, vpx = isVS(p) && vsv ? vsPriced(p, vsPick(p)) : p;
-  const pics = (vsv ? vsv.images : p.images && p.images.length ? p.images : [p.image]).filter(Boolean);
+  const blv = isBL(p) ? vsVariant(p) : null;
+  const pics = [...new Set((vsv ? vsv.images : blv ? [blv.image].concat(vsSel(p).v ? [] : p.images || []) : p.images && p.images.length ? p.images : [p.image]).filter(Boolean))];
   const fav = !!S.fav[p.handle], off = offShown(p), out = !isAvail(p), dims = dimsOf(p);
   const avail = (p.sizes || []).filter(s => s.a).map(s => s.s);
   const sib = all.filter(x => catOf(x) === catOf(p) && brandOf(x) === brandOf(p)), i = sib.indexOf(p), prev = sib[i - 1], next = sib[i + 1];
@@ -1541,6 +1556,13 @@ function viewItem(all, handle){
       ${(p.colors || []).length ? `<p class="small" style="margin-top:10px">Colours: ${esc(p.colors.join(", "))}</p>` : ""}
       ${p.note && OWNER ? `<p class="warnline">${esc(p.note)}</p>` : ""}
       ${COSTS() ? `<p class="calc">${money(p, p.price)} (was ${money(p, p.compare)}, −${pct(p)}%) × ${usdRate().toFixed(3)} + ${fmt(extraFor(p))} SAR</p>` : ""}`
+      : isBL(p) ? `<p class="sar big${pct(p) ? " hot" : ""}">${fmt(finalSAR(p))}<small>SAR</small></p>
+      ${pct(p) ? `<p class="eur"><s>${fmt(wasSAR(p))} SAR</s><span class="pct">−${pct(p)}%</span></p>` : ""}
+      ${blv ? `<div class="vsvars" role="group" aria-label="Colours"><p class="small" lang="ar" dir="rtl">${p.variants.length > 1 ? `الألوان المتوفرة (${arN(p.variants.length)}) — ` : ""}اللون المختار: <b dir="ltr">${esc(blv.color)}</b> · <span class="${blv.a ? "" : "warnline"}">${blv.a ? "متوفر" : "غير متوفر بهذا اللون"}</span></p><div class="vsv-row">${p.variants.map((v, k) => `<button class="vsv${v === blv ? " on" : ""}${v.a === false ? " out" : ""}" data-vsvar="${k}" data-h="${esc(p.handle)}" title="${esc(v.color)}${v.a ? "" : " — غير متوفر"}" aria-pressed="${v === blv}"><img loading="lazy" src="${esc(img(v.image, 200))}" alt="${esc(v.color)}"><span dir="ltr">${esc(v.color)}</span></button>`).join("")}</div>
+        ${(blv.sizes || []).length ? `<p class="small" lang="ar" dir="rtl">المقاسات المتوفرة بهذا اللون:</p><div class="vsz" dir="ltr">${blv.sizes.map(z => `<button class="${z.a ? "" : "out"}" disabled aria-disabled="true">${esc(z.s)}<small>${z.a ? "متوفر" : "نفد"}</small></button>`).join("")}</div>` : ""}</div>` : (p.colors || []).length ? `<p class="small" style="margin-top:10px">Colours: ${esc(p.colors.join(", "))}</p>` : ""}
+      ${p.status === "unavailable" ? '<p class="warnline" lang="ar" dir="rtl">غير متوفر حالياً في المتجر</p>' : ""}
+      ${priceBreak(p)}
+      ${COSTS() ? `<p class="calc">${money(p, p.price)}${pct(p) ? " (was " + money(p, p.compare) + ")" : ""} × ${usdRate().toFixed(3)} + ${fmt(extraFor(p))} SAR</p>` : ""}`
       : isVS(p) ? `<p class="sar big${offShown(vpx) ? " hot" : ""}">${fmt(finalSAR(vpx))}<small>SAR</small></p>
       ${offShown(vpx) ? `<p class="eur"><s>${fmt(wasSAR(vpx))} SAR</s><span class="pct">−${offShown(vpx)}%</span></p>` : ""}
       ${vsv ? `<div class="vsvars" role="group" aria-label="Colours"><p class="small" lang="ar" dir="rtl">${p.variants.length > 1 ? `الألوان المتوفرة (${arN(p.variants.length)}) — ` : ""}اللون المختار: <b dir="ltr">${esc(vsv.color)}</b> · <span class="${vsv.a ? "" : "warnline"}">${vsv.a ? "متوفر" : "غير متوفر بهذا اللون"}</span></p><div class="vsv-row">${p.variants.map((v, k) => `<button class="vsv${v === vsv ? " on" : ""}${v.a === false ? " out" : ""}" data-vsvar="${k}" data-h="${esc(p.handle)}" title="${esc(v.color)}${v.price !== p.price ? " — " + fmt(finalSAR(vsPriced(p, v))) + " SAR" : ""}${v.a ? "" : " — غير متوفر"}" aria-pressed="${v === vsv}"><img loading="lazy" src="${esc(img(v.image, 200))}" alt="${esc(v.color)}"><span dir="ltr">${esc(v.color)}</span></button>`).join("")}</div></div>` : ""}
@@ -1560,7 +1582,7 @@ function viewItem(all, handle){
       ${off ? `<p class="eur"><s>${fmt(wasSAR(p))} SAR</s><span class="pct">−${off}%</span></p>` : ""}
       ${priceBreak(p)}
       ${COSTS() ? `<p class="calc">${eur(p.price)} (was ${eur(p.compare)}, −${pct(p)}%) × ${rate().toFixed(3)} + ${fmt(extraFor(p))} SAR</p>` : ""}`}
-      <div class="pdp-sizes">${isVS(p) ? "" : isDress(p) ? `<p class="small">${out ? "Sold out in every size" : catOf(p) === "scarves" ? "Size" : isEF(p) ? "Available IT sizes" : isVS(p) && catOf(p) === "slippers" ? "Available sizes (S = US 5–6 · M = 7–8 · L = 9–10 · XL = 11–12)" : isUS(p) ? "Available US sizes" : "Available UK sizes"}</p>${sizesHTML(p)}
+      <div class="pdp-sizes">${isVS(p) || isBL(p) ? "" : isDress(p) ? `<p class="small">${out ? "Sold out in every size" : catOf(p) === "scarves" ? "Size" : isEF(p) ? "Available IT sizes" : isVS(p) && catOf(p) === "slippers" ? "Available sizes (S = US 5–6 · M = 7–8 · L = 9–10 · XL = 11–12)" : isUS(p) ? "Available US sizes" : "Available UK sizes"}</p>${sizesHTML(p)}
         ${!out && isSP(p) && S.settings.sizes.length ? `<p class="small" style="margin-top:8px">${avail.some(s => anyFits(s, S.settings.sizes)) ? "In your size" : "Not available in your saved sizes"}</p>` : ""}`
         : `<p class="small">${out ? "Sold out" : "In stock"}</p>${dims ? `<p class="dims">Dimensions: ${esc(dims)}</p>` : ""}`}
         ${isVS(p) || isMacys(p) || isEF(p) ? "" : `<button class="guide-btn" data-guide="${esc(p.handle)}">${isDress(p) ? "View size guide" : "View dimensions"}</button>`}</div>
@@ -1839,7 +1861,9 @@ function drawBrands(all){
     ["Elisabetta Franchi", isEF, "outlet.elisabettafranchi.com — صفحة الفساتين الطويلة ٢ فقط", "اليورو بعد خصم المتجر × سعر الصرف + " + fmt(extraEF()) + " ر.س", "كل ١٥ دقيقة + تحقق بالمتصفح كل ساعة"],
     ["Victoria's Secret", isVS, "victoriassecret.com/us — منتجات Victoria's Secret فقط", "الدولار × " + usdRate() + " + بجامات " + fmt(extraVS("pajamas")) + " · أرواب " + fmt(extraVS("robes")) + " · شنط " + fmt(extraVS("vsbags")) + " · سليبرز " + fmt(extraVS("slippers")) + " · سكارفات " + fmt(extraVS("vsscarves")) + " ر.س (السكارفات فقط تحت 450 ر.س)", "كل ٣٠ دقيقة"],
     ["Lauren Ralph Lauren (التخفيضات الشتوية)", isRL, "Macy's أمريكا (macys.com)", "الدولار × " + usdRate() + " + " + fmt(extraRL()) + " ر.س", "فحص كل ساعة (يحتاج قراءة الصفحات)"],
-    ["الجزم (Macy's)", isMC, "Macy's أمريكا (macys.com)", "الدولار × " + usdRate() + " + " + fmt(extraShoes()) + " ر.س", "فحص كل ساعة (يحتاج قراءة الصفحات)"],
+    ["الجزم (Macy's)", p => isMC(p) && !isLRLSlip(p), "Macy's أمريكا (macys.com)", "الدولار × " + usdRate() + " + " + fmt(extraShoes()) + " ر.س", "فحص كل ساعة (يحتاج قراءة الصفحات)"],
+    ["سليبرز Lauren Ralph Lauren (Macy's)", isLRLSlip, "Macy's أمريكا (macys.com) — قسم الجزم", "الدولار × " + usdRate() + " + " + fmt(extraSlipRL()) + " ر.س", "فحص كل ساعة (يحتاج قراءة الصفحات)"],
+    ["Ralph Lauren — بجامات وأرواب (Bloomingdale's)", isBL, "Bloomingdale's أمريكا (bloomingdales.com) — Lauren Ralph Lauren · Polo Ralph Lauren · Ralph Lauren", "الدولار × " + usdRate() + " + بجامات " + fmt(extraBL("pajamas")) + " · أرواب " + fmt(extraBL("robes")) + " ر.س", "فحص كل ساعة (يحتاج قراءة الصفحات)"],
   ];
   box.innerHTML = `<h3>الماركات</h3><div class="brtab"><div class="brh"><span>الماركة</span><span>الحالة</span><span>المنتجات</span><span>الأقسام</span><span>المصدر</span><span>التسعير</span><span>المراقبة</span><span>تحتاج تحققاً</span></div>
     ${B.map(([name, f, src, rule, mon]) => { const l = all.filter(f), cats = [...new Set(l.map(p => SUB_AR[catOf(p)] || CATS[catOf(p)] || catOf(p)))];
@@ -1863,11 +1887,37 @@ function drawMonitor(all){
     ${dCard("آخر فحص للماركات", lastAudit ? when(lastAudit.at) : "—", lastAudit ? (lastAudit.ok ? "لا مشاكل" : arN(lastAudit.problems) + " مشكلة — انظري المشاكل والحلول") : "", "#admin-problems")}
     ${dCard("Victoria's Secret", MON.vs && MON.vs.meta ? when(MON.vs.meta.updatedAt) : "—", vsErr.length ? arN(vsErr.length) + " صفحة تعذّرت قراءتها (سيُعاد المحاولة)" : "كل الصفحات قُرئت", "")}
   </div>
+  ${monSources()}
   <h4>تُتحقق عند الدفع</h4>${li(chk, p => "Mac Duggal يعرض الخصم لكن القطعة مستثناة من العروض")}
   <h4>خصومات غير مؤكدة (يُعاد فحصها تلقائياً)</h4>${li(unv)}
   <h4>محاولات فاشلة</h4>${fails.length ? `<ul class="monl">${fails.map(r => `<li><bdi dir="ltr">${when(r.at)}</bdi> — ${esc(r.err || "تحديث لم يكتمل")} <span class="muted">(يُعاد تلقائياً كل ١٥ دقيقة)</span></li>`).join("")}</ul>` : '<p class="small">لا توجد محاولات فاشلة مؤخراً.</p>'}
   ${vsErr.length ? `<h4>صفحات Victoria's Secret لم تُقرأ</h4><ul class="monl">${vsErr.map(e => `<li dir="auto">${esc(e)}</li>`).join("")}</ul>` : ""}
   <p class="small">فشل قراءة متجر لا يُنهي أي خصم ولا يحذف أي منتج: يبقى آخر سعر مؤكد ويُعاد الفحص تلقائياً.</p>`;
+}
+
+/* monitoring records — one row per source: last success, next check, added / updated / removed (last 24 h), pages that failed, and the exact limitation */
+function monSources(){
+  const runs = CHG.runs || [], day = Date.now() - 864e5, nextAt = (mins, off) => { const d = new Date(); d.setUTCSeconds(0, 0); let m = d.getUTCMinutes(); const k = Math.ceil((m - off + 0.01) / mins) * mins + off; d.setUTCMinutes(k); return d.toISOString(); };
+  const cnt = (src, f) => { const it = [].concat(...runs.filter(r => r.src === src && Date.parse(r.at) > day && (!f || (r.items || []).some(f))).map(r => (r.items || []).filter(i => !f || f(i)))), has = (i, re) => (i.m || []).some(x => re.test(x));
+    return { add: it.filter(i => has(i, /newly added/i)).length, upd: it.filter(i => !has(i, /newly added|no longer sold|removed/i)).length, rem: it.filter(i => has(i, /no longer sold|removed/i)).length }; };
+  if (!MK) ensureMK().then(() => drawMonitor(products()));
+  const vm = MON.vs && MON.vs.meta || {}, mk = (MK && MK.meta) || {}, bl = BLMETA || {};
+  const lastMacys = (runs.find(r => r.src === "macys") || {}).at;
+  const scarf = i => /^vs-/.test(i.h || "") && (vm.scarfIds || []).some(id => (i.h || "").includes(id));
+  const vsC = cnt("vs"), scC = cnt("vs", scarf), mcC = cnt("macys"), blC = cnt("bloom");
+  const rows = [
+    ["Victoria's Secret — بجامات · أرواب · شنط · سليبرز", vm.updatedAt, nextAt(15, 0), vsC, vm.errors || [], "يعمل من خادم GitHub مباشرة."],
+    ["Victoria's Secret — سكارفات (أقل من 450 ر.س)", vm.scarvesReadAt, nextAt(15, 0), scC, (vm.errors || []).filter(e => /scar/i.test(e)), arN((vm.scarfIds || []).length) + " سكارف معروض · " + arN((vm.scarvesHidden || []).length) + " مخفي لأن سعره 450 ر.س أو أكثر."],
+    ["Bloomingdale's — بجامات وأرواب Ralph Lauren", bl.lastOk, nextAt(60, 8), bl.checkedAt ? { add: bl.added || 0, upd: bl.updated || 0, rem: bl.removed || 0 } : blC, bl.errors || [],
+      "Bloomingdale's يمنع خادم GitHub (رسالة Access Denied)، لذلك تُقرأ الصفحات عبر مهمة Claude المجدولة كل ساعة." + (bl.checkedAt ? "" : " لم يكتمل أول فحص بعد — ستظهر المنتجات بعد أول قراءة ناجحة.")],
+    ["Macy's — سليبرز Lauren Ralph Lauren + الجزم + التخفيضات الشتوية", lastMacys, nextAt(60, 8), mcC, [],
+      "Macy's يمنع خادم GitHub، لذلك تُقرأ الصفحات عبر مهمة Claude المجدولة كل ساعة. المهمة تكتب سجلاً فقط عندما يتغير شيء، لذلك «آخر نجاح» هنا هو آخر تغيير مسجّل."],
+    ["Sephora USA — المكياج (20% · Sephora Collection 30% · مجموعات الهدايا)", mk.sephoraAt || null, (() => { const n = Date.now(); for (let d = 0; d < 2; d++) for (const h of [23, 8, 12, 19]) { const t = new Date(); t.setUTCHours(h, 23, 0, 0); t.setUTCDate(t.getUTCDate() + d - (h === 23 ? 1 : 0)); if (t.getTime() > n) return t.toISOString(); } return null; })(), cnt("sephora"), mk.sephoraErrors || [],
+      "Sephora يمنع خادم GitHub. القراءة تتم فقط من متصفح Claude على جهاز رنا عبر مهمة مجدولة؛ إذا كان الجهاز مطفأ أو غير متصل لا تتم القراءة ويبقى آخر سعر مؤكد كما هو." + (mk.sephoraNote ? " " + mk.sephoraNote : "")],
+  ];
+  return `<h4>سجل المراقبة لكل مصدر</h4><div class="brtab"><div class="brh"><span>المصدر</span><span>آخر قراءة ناجحة</span><span>الفحص القادم</span><span>أُضيف (٢٤ ساعة)</span><span>تحدّث</span><span>أُزيل</span><span>صفحات تعذّرت</span><span>ملاحظات وحدود</span></div>
+    ${rows.map(([n, ok, nx, c, err, lim]) => `<div class="brr"><b dir="auto">${esc(n)}</b><span dir="ltr">${ok ? when(ok) : "—"}</span><span dir="ltr">${nx ? when(nx) : "—"}${/^Sephora/.test(n) ? '<br><small lang="ar">إذا كان جهاز رنا متصلاً</small>' : ""}</span><span>${arN(c.add)}</span><span>${arN(c.upd)}</span><span>${arN(c.rem)}</span><span class="small">${err.length ? err.slice(0, 6).map(e => `<span dir="auto" class="warnline">${esc(e)}</span>`).join("<br>") : "لا شيء"}</span><span class="small">${esc(lim)}</span></div>`).join("")}</div>
+    <p class="small">«أُزيل» يعني أن المتجر أوقف بيع القطعة نهائياً (تأكد ٣ مرات خلال ٢٤ ساعة). تعذّر القراءة وحده لا يحذف أي منتج ولا يُنهي أي خصم.</p>`;
 }
 
 /* dashboard */
@@ -1973,6 +2023,9 @@ function viewAdmin(all, page){
       ${priceRow("sExtraVS_pajamas", "Victoria's Secret — بجامات", "الدولار × سعر الصرف", extraVS("pajamas"))}
       ${priceRow("sExtraVS_robes", "Victoria's Secret — أرواب", "الدولار × سعر الصرف", extraVS("robes"))}
       ${priceRow("sExtraVS_vsbags", "Victoria's Secret — شنط", "الدولار × سعر الصرف", extraVS("vsbags"))}
+      ${priceRow("sExtraBL_pajamas", "Bloomingdale's — بجامات Ralph Lauren", "الدولار × سعر الصرف", extraBL("pajamas"))}
+      ${priceRow("sExtraBL_robes", "Bloomingdale's — أرواب Ralph Lauren", "الدولار × سعر الصرف", extraBL("robes"))}
+      ${priceRow("sExtraSlipRL", "Macy's — سليبرز Lauren Ralph Lauren", "الدولار × ٣٫٧٥", extraSlipRL())}
       ${priceRow("sExtraVS_vsscarves", "Victoria's Secret — سكارفات", "الدولار × سعر الصرف (تظهر فقط إذا كان السعر النهائي أقل من 450 ر.س)", extraVS("vsscarves"))}
       ${priceRow("sExtraVS_slippers", "Victoria's Secret — سليبرز", "الدولار × سعر الصرف", extraVS("slippers"))}
       ${priceRow("sExtraRL", "التخفيضات الشتوية", "الدولار × ٣٫٧٥", extraRL())}
@@ -2144,7 +2197,7 @@ function wireItem(){
 /* ---------- router ---------- */
 /* ---------- Makeup — المكياج: Sephora Sale · Makeup Sale · Gifts (data: makeup.json, built from official pages only) ---------- */
 let MK = null, mkLoading = null;
-const MK_EMPTY = { meta: {}, campaigns: [], offers: [], sale: [], makeup: [], gifts: [], history: [] };
+const MK_EMPTY = { meta: {}, campaigns: [], offers: [], sale: [], makeup: [], sc: [], gifts: [], history: [] };
 function ensureMK(){
   if (MK) return Promise.resolve(MK);
   if (!mkLoading) mkLoading = fetch(BASE + "makeup.json?t=" + Date.now(), { cache:"no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
@@ -2164,7 +2217,7 @@ const MKUI = {};
 const mkui = r => MKUI[r] || (MKUI[r] = { q:"", brand:"", cat:"", top:"", sort:"best", pmin:"", pmax:"", disc:"", limit:48 });
 function mkIndex(){
   const m = new Map();
-  for (const k of ["makeup","gifts","sale"]) for (const p of MK[k] || []) if (!m.has(p.id)) m.set(p.id, p);
+  for (const k of ["makeup","sc","gifts","sale"]) for (const p of MK[k] || []) if (!m.has(p.id)) m.set(p.id, p);
   for (const c of MK.campaigns || []) for (const s of c.sections || []) for (const p of s.products || []) if (!m.has(p.id)) m.set(p.id, Object.assign({ src:"sephora", retailer:"Sephora" }, p));
   for (const o of MK.offers || []) for (const p of o.products || []) if (!m.has(p.id)) m.set(p.id, Object.assign({ src:"sephora", retailer:"Sephora" }, p));
   return m;
@@ -2283,40 +2336,32 @@ function mkCountdown(){
 setInterval(mkCountdown, 30000);
 function viewMakeup(route){
   if (!MK){ ensureMK(); return '<div class="empty"><h3>Loading</h3></div>'; }
-  const head = (en, ar) => `<div class="list-head"><div><h2>${en}</h2><p class="sec-ar" lang="ar" dir="rtl">${ar}</p></div></div>`;
-  const top = `<nav class="subnav" dir="rtl" aria-label="Makeup">${[["makeup-sephora","عروض سيفورا"],["makeup-sale","تخفيضات المكياج"],["makeup-gifts","مجموعات الهدايا"]].map(([r, a]) => `<a href="#${r}" lang="ar" ${route.startsWith(r) ? 'aria-current="page"' : ""}>${a}</a>`).join("")}</nav>`;
   if (route.startsWith("mk-")) return mkItem(route.slice(3));
-  setTimeout(mkCountdown, 0);
+  const head = (en, ar) => `<div class="list-head"><div><h2>${en}</h2><p class="sec-ar" lang="ar" dir="rtl">${ar}</p></div></div>`;
+  const DEST = [["makeup-p20", "20% OFF", "خصم 20%", "makeup", "all20"], ["makeup-sc", "SEPHORA COLLECTION", "خصم 30%", "sc", "sc30"], ["makeup-gifts", "MAKEUP GIFT SETS", "مجموعات الهدايا", "gifts", ""]];
+  const listOf = k => (MK[k] || []).filter(p => mkSAR(p.price, mkPriced(p)) != null);
+  const pr = (MK.meta && MK.meta.promo) || {};
+  const promoNote = key => { if (!OWNER) return ""; const ks = key ? [key] : ["all20", "sc30"];
+    return `<div class="note warnline" lang="ar" dir="rtl">${ks.map(k => { const p = pr[k] || {}; const nm = k === "sc30" ? "خصم 30% على Sephora Collection" : "خصم 20% على المكياج";
+      return p.verified ? `✅ ${nm}: مؤكد من صفحة Sephora الرسمية${p.ends ? " — ينتهي " + when(p.ends) : ""}${p.code ? " — الكود " + esc(p.code) : ""}`
+        : `⚠️ ${nm}: غير مؤكد الآن (${esc(p.why || "لم يُقرأ بعد")}). تظهر الأسعار بدون خصم حتى يتأكد العرض من صفحة Sephora الرسمية.`; }).join("<br>")}</div>`; };
+  const top = `<nav class="subnav" dir="rtl" aria-label="Makeup">${DEST.map(([r, en, ar]) => `<a href="#${r}" ${route.startsWith(r) ? 'aria-current="page"' : ""}><span dir="ltr">${en}</span> — <span lang="ar">${ar}</span></a>`).join("")}</nav>`;
   if (route === "makeup"){
-    const n = { s: (MK.sale || []).length + (MK.offers || []).length, m: (MK.makeup || []).filter(p => mkSAR(p.price, mkPriced(p)) != null).length, g: (MK.gifts || []).filter(p => p.add != null).length };
-    const tile = (r, en, ar, cnt, note) => `<a class="mk-tile" href="#${r}"><b lang="ar">${ar}</b><span dir="ltr">${en}</span>${cnt ? `<small lang="ar">${arN(cnt)} ${note}</small>` : ""}</a>`;
-    return `${head("Makeup", "المكياج")}<div class="mk-tiles" dir="rtl">${tile("makeup-sephora", "Sephora Sale", "عروض سيفورا", n.s, "منتج وعرض")}${tile("makeup-sale", "Makeup Sale", "تخفيضات المكياج", n.m, "منتج")}${tile("makeup-gifts", "Gifts", "مجموعات الهدايا", n.g, "مجموعة")}</div>`;
+    const tile = ([r, en, ar, k]) => { const n = listOf(k).length; return `<a class="mk-tile" href="#${r}"><b dir="ltr">${en}</b><span lang="ar">${ar}</span>${n ? `<small lang="ar">${arN(n)} ${k === "gifts" ? "مجموعة" : "منتج"}</small>` : ""}</a>`; };
+    return `${head("Makeup", "المكياج")}${promoNote("")}<div class="mk-tiles" dir="rtl">${DEST.map(tile).join("")}</div>`;
   }
-  if (route.startsWith("makeup-sephora")){
-    const tabs = mkSephoraTabs();
-    const r = route === "makeup-sephora" || !tabs.some(t => t[0] === route) ? (tabs[0] || [])[0] : route;
-    const nav = `<nav class="subnav sub2" dir="rtl" aria-label="Sephora Sale">${tabs.map(([k, a]) => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ""}><span lang="ar">${esc(a)}</span></a>`).join("")}</nav>`;
-    const c = r && (MK.campaigns || []).find(x => "makeup-sephora-c-" + x.label === r);
-    return `${head("Sephora Sale", "عروض سيفورا")}${top}${tabs.length ? nav + mkCampaign(c) : '<div class="empty" lang="ar"><h3>لا توجد عروض حالياً</h3></div>'}`;
-  }
-  if (route.startsWith("makeup-sale")){
-    const u = mkui("makeup-sale"); const sub = route.slice("makeup-sale-".length) || ""; u.cat = route === "makeup-sale" ? "" : sub;
-    const all = MK.makeup || [];
-    const inCat = mkFilter(all, Object.assign({}, u, { brand: "" }));
-    const brandsAll = Object.entries(MK.meta.brandNames || {});
-    const chips = `<nav class="subnav" dir="ltr" aria-label="Brands"><a href="#${route}" data-mkbrand="" ${!u.brand ? 'aria-current="page"' : ""} lang="ar">كل الماركات <small>${inCat.length}</small></a>${brandsAll.map(([k, n]) => { const c = inCat.filter(p => (p.brandKey || p.brand) === k).length; return `<a href="#${route}" data-mkbrand="${k}" ${u.brand === k ? 'aria-current="page"' : ""}>${esc(n)} <small>${c}</small></a>`; }).join("")}</nav>`;
-    const g = u.cat.startsWith("g:") ? u.cat.slice(2) : u.cat ? mkGroupOf(u.cat) : "";
-    const cats = `<nav class="subnav sub2" dir="rtl" aria-label="Categories"><a href="#makeup-sale" ${!u.cat ? 'aria-current="page"' : ""} lang="ar">الكل</a>${MK_GROUPS.map(([k, a]) => `<a href="#makeup-sale-g:${k}" ${g === k ? 'aria-current="page"' : ""} lang="ar">${a}</a>`).join("")}</nav>
-      ${g ? `<nav class="subnav sub2" dir="rtl">${MK_CATS().filter(c => c[3] === g && c[0] !== c[3]).map(c => { const n = mkFilter(all, Object.assign({}, u, { cat: c[0] })).length; return `<a href="#makeup-sale-${c[0]}" ${u.cat === c[0] ? 'aria-current="page"' : ""} lang="ar">${c[2]} <small>${n}</small></a>`; }).join("")}</nav>` : ""}`;
-    const res = mkFilter(all, u);
-    const bname = u.brand ? (MK.meta.brandNames || {})[u.brand] : "";
-    return `${head("Makeup Sale", "تخفيضات المكياج")}${top}${chips}${cats}${mkToolbar(u, all, { disc: 1, price: 1 })}${mkGrid(res, u, "لا توجد منتجات حالياً")}`;
-  }
-  if (route.startsWith("makeup-gifts")){
-    const u = mkui("makeup-gifts"); const res = mkFilter(MK.gifts || [], u);
-    return `${head("Gifts", "مجموعات الهدايا")}${top}${mkToolbar(u, MK.gifts || [], { brand: 1, disc: 1, price: 1 })}${mkGrid(res, u, "لا توجد مجموعات الآن")}`;
-  }
-  return "";
+  const d = DEST.find(x => route.startsWith(x[0])); if (!d) return "";
+  const [r0, en, ar, key, pk] = d, u = mkui(r0), all = listOf(key);
+  const sub = route.slice(r0.length + 1); u.cat = sub || "";
+  const inCat = mkFilter(all, Object.assign({}, u, { brand: "" }));
+  const bn = MK.meta.brandNames || {}, brands = [...new Set(all.map(p => p.brandKey || p.brand))].sort((a, b) => String(bn[a] || a).localeCompare(String(bn[b] || b)));
+  const chips = `<nav class="subnav" dir="ltr" aria-label="Brands"><a href="#${route}" data-mkbrand="" ${!u.brand ? 'aria-current="page"' : ""} lang="ar">كل الماركات <small>${inCat.length}</small></a>${brands.map(k => { const c = inCat.filter(p => (p.brandKey || p.brand) === k).length; return c || u.brand === k ? `<a href="#${route}" data-mkbrand="${esc(k)}" ${u.brand === k ? 'aria-current="page"' : ""}>${esc(bn[k] || k)} <small>${c}</small></a>` : ""; }).join("")}</nav>`;
+  const inBrand = mkFilter(all, Object.assign({}, u, { cat: "" }));
+  const g = u.cat.startsWith("g:") ? u.cat.slice(2) : u.cat ? mkGroupOf(u.cat) : "";
+  const cats = `<nav class="subnav sub2" dir="rtl" aria-label="Types"><a href="#${r0}" ${!u.cat ? 'aria-current="page"' : ""} lang="ar">كل الأنواع <small>${inBrand.length}</small></a>${MK_GROUPS.map(([k, a]) => { const n = inBrand.filter(p => mkGroupOf(p.cat) === k).length; return n ? `<a href="#${r0}-g:${k}" ${g === k ? 'aria-current="page"' : ""} lang="ar">${a} <small>${n}</small></a>` : ""; }).join("")}</nav>
+    ${g ? `<nav class="subnav sub2" dir="rtl">${MK_CATS().filter(c => c[3] === g && c[0] !== c[3]).map(c => { const n = inBrand.filter(p => p.cat === c[0]).length; return n ? `<a href="#${r0}-${c[0]}" ${u.cat === c[0] ? 'aria-current="page"' : ""} lang="ar">${c[2]} <small>${n}</small></a>` : ""; }).join("")}</nav>` : ""}`;
+  const res = mkFilter(all, u);
+  return `${head(en, ar)}${top}${promoNote(pk)}${chips}${cats}${mkToolbar(u, all, { price: 1 })}${mkGrid(res, u, "لا توجد منتجات حالياً")}`;
 }
 function mkItem(id){
   const p0 = mkIndex().get(id);
@@ -2340,7 +2385,7 @@ const MK_GOES_WITH = { foundation:["concealer","powder","primer","settingspray",
   palette:["eyeshadow","eyeliner","mascara"], mascara:["eyeliner","brows","eyeshadow"], eyeliner:["mascara","eyeshadow","palette"], brows:["mascara","eyeliner"],
   brushes:["tools","foundation"], tools:["brushes","foundation"] };
 function mkAlsoLike(p){
-  const pool = (p.set ? MK.gifts || [] : MK.makeup || []).map(mkPriced).filter(x => x.id !== p.id && mkSAR(x.price, x) != null && x.available !== false && !x.oos);
+  const pool = (p.set ? MK.gifts || [] : (MK.makeup || []).concat(MK.sc || [])).map(mkPriced).filter(x => x.id !== p.id && mkSAR(x.price, x) != null && x.available !== false && !x.oos);
   const near = MK_GOES_WITH[p.cat] || [], g = mkGroupOf(p.cat);
   const score = x => p.set ? (x.brand === p.brand ? 3 : 0) + ((x.brandKey || x.brand) === (p.brandKey || p.brand) ? 1 : 0)
     : (x.cat === p.cat ? 4 : near.includes(x.cat) ? 3 : mkGroupOf(x.cat) === g ? 1 : 0) + ((x.brandKey || x.brand) === (p.brandKey || p.brand) ? 1 : 0);
@@ -2350,8 +2395,7 @@ function mkAlsoLike(p){
 }
 function wireMakeup(route){
   if (!MK) return;
-  const sephTab = route.startsWith("makeup-sephora") ? (mkSephoraTabs().some(t => t[0] === route) ? route : ((mkSephoraTabs()[0] || [])[0] || "")) : "";
-  const r = route.startsWith("makeup-sale") ? "makeup-sale" : sephTab ? "camp-" + sephTab.replace("makeup-sephora-c-", "") : route.startsWith("makeup-gifts") ? "makeup-gifts" : route;
+  const r = ["makeup-p20", "makeup-sc", "makeup-gifts"].find(x => route.startsWith(x)) || route;
   const u = mkui(r), re = () => { u.limit = 48; render(); };
   const on = (id, ev, f) => { const el = $(id); if (el) el[ev] = f; };
   on("#mkQ", "oninput", e => { u.q = e.target.value; const pos = e.target.selectionStart; re(); const n = $("#mkQ"); if (n){ n.focus(); n.setSelectionRange(pos, pos); } });
@@ -2372,7 +2416,7 @@ function drawMakeupAdmin(){
   const M = MK.meta || {}, ago = t => t ? when(t) : "—";
   const T = (h, rows, n) => rows ? `<div class="tbl"><table><thead><tr>${h.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="small">${n || "لا شيء"}</p>`;
   const pages = (M.pages || []).map(p => `<tr><td dir="ltr">${esc(p.label)}</td><td>${ago(p.at)}</td><td>${p.ageH > 12 ? '<span class="warnline">يحتاج إعادة تحقق</span>' : "✓ محدّث"}</td><td><a href="${esc(p.url)}" target="_blank" rel="noopener">فتح</a></td></tr>`).join("");
-  const lists = Object.entries(M.sale || {}).map(([k, s]) => `<tr><td dir="ltr">${esc(k)}</td><td>${arN(s.read)} / ${arN(s.total || 0)}</td><td>${s.complete ? "✓ كامل" : '<span class="warnline">ناقص</span>'}</td><td>${s.bestselling ? "✓ ترتيب الأكثر مبيعاً" : '<span class="warnline">بدون ترتيب الأكثر مبيعاً</span>'}</td><td>${ago(s.at)}</td></tr>`).join("");
+  const lists = Object.entries(Object.assign({}, M.sale || {}, M.lists || {})).map(([k, s]) => s.missing ? `<tr><td dir="ltr">${esc(k)}</td><td colspan="4" class="warnline">لم تُقرأ بعد من Sephora (تحتاج جهاز رنا متصلاً)</td></tr>` : `<tr><td dir="ltr">${esc(k)}</td><td>${arN(s.read)} / ${arN(s.total || 0)}</td><td>${s.complete ? "✓ كامل" : '<span class="warnline">ناقص</span>'}</td><td>${s.bestselling ? "✓ ترتيب الأكثر مبيعاً" : '<span class="warnline">بدون ترتيب الأكثر مبيعاً</span>'}</td><td>${ago(s.at)}</td></tr>`).join("");
   const C = MK.campaigns || [], st = { active:"🟢 نشط", preview:"🟡 معاينة (لم يبدأ)", ended:"⚪ منتهٍ" };
   const camps = C.map(c => `<tr><td dir="ltr">${esc(c.title)}</td><td>${st[c.status] || c.status}${c.stale ? ' · <span class="warnline">قديم</span>' : ""}</td><td>${c.startsAt ? esc(fmtPT(c.startsAt)) : "لم يُعلن"}</td><td>${c.endsAt ? esc(fmtDay(c.endsAt)) : "لم يُعلن"}</td><td>${arN((c.sections || []).reduce((a, s) => a + (s.products || []).length, 0))}${(c.sections || []).some(s => s.more && !s.allRead) ? ' <span class="warnline">(بعض القوائم الكاملة لم تُقرأ بعد)</span>' : ""}</td></tr>`).join("");
   const all = [...(MK.makeup || []), ...(MK.gifts || [])];
@@ -2414,7 +2458,8 @@ function render(){
   document.querySelectorAll("nav.tabs a").forEach(a => { if (a.getAttribute("href") === "#" + navRoute) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   $("#top").classList.toggle("home", route === "home");
   $("#navAdmin").classList.toggle("hidden", !OWNER);
-  $("#navMakeup").classList.toggle("hidden", !OWNER);   // Makeup is private to the admin until it's ready
+  $("#navMakeup").classList.toggle("hidden", !OWNER);
+  $("#navRalph").classList.toggle("hidden", !BLOOM.length);   // Makeup is private to the admin until it's ready
   statusBar();
   const list = products(); counts(list);
   const v = $("#view");
@@ -2634,11 +2679,12 @@ const sgAll = () => sgTx("readonly", s => s.getAll());
 function sgCatalog(){
   const out = [];
   const fashion = products().filter(p => p.status !== "verify");
-  const vsList = vsColourCards(fashion.filter(isVS)), rest = fashion.filter(p => !isVS(p));
-  for (const p of rest.concat(vsList)){
+  const vsList = vsColourCards(fashion.filter(isVS)), rest = fashion.filter(p => !isVS(p) && !isBL(p));
+  const blList = [].concat(...fashion.filter(isBL).map(p => (p.variants || []).filter(v => v.a && v.image).map((v, i) => Object.assign({}, p, { _link: "#item-" + p.handle + "@" + p.variants.indexOf(v), _color: v.color, image: v.image, colors: [v.color] }))));
+  for (const p of rest.concat(vsList, blList)){
     const off = offShown(p) || 0, now = finalSAR(p), was = off > 0 ? wasSAR(p) : null;
     const cat = catOf(p) === "shoes" ? (STYLE1[p.style] || "Shoes") : (CAT1[catOf(p)] || catOf(p));
-    out.push({ key:"p:" + (p._link || p.handle), ck: catOf(p), brand: BRANDS[brandOf(p)] || brandOf(p), cat, name: p.title + (p._color ? " — " + p._color : ""), title: p.title, color: p._color || (p.colors || []).slice(0, 3).join(" / "),
+    out.push({ key:"p:" + (p._link || p.handle), ck: isLRLSlip(p) || (catOf(p) === "shoes" && p.style === "slippers") ? "slippers" : catOf(p), brand: BRANDS[brandOf(p)] || brandOf(p), cat, name: p.title + (p._color ? " — " + p._color : ""), title: p.title, color: p._color || (p.colors || []).slice(0, 3).join(" / "),
       image: p.image || "", now, was, pct: off > 0 ? off : 0, out: p.status === "unavailable" || p.status === "discontinued" });
   }
   if (MK && MK !== MK_EMPTY) for (const p0 of mkIndex().values()){
@@ -3037,6 +3083,7 @@ function wireAdmin(list){
   $("#sExtra").onchange = e => { const v = Number(e.target.value); if (!Number.isFinite(v) || v < 0) return toast("أدخلي رقماً بالريال، صفر أو أكثر."); S.settings.extra = v; save(); render(); toast("يُضاف الآن " + fmt(v) + " ر.س لكل فستان Self-Portrait."); };
   $("#sExtraEF").onchange = e => { const v = Number(e.target.value); if (!Number.isFinite(v) || v < 0) return toast("أدخلي رقماً بالريال، صفر أو أكثر."); S.settings.extraEF = v; save(); render(); toast("يُضاف الآن " + fmt(v) + " ر.س لكل فستان ELISABETTA FRANCHI."); };
   ["pajamas","robes","vsbags","slippers","vsscarves"].forEach(c => { const el = $("#sExtraVS_" + c); if (el) el.onchange = e => { const v = Number(e.target.value); if (!Number.isFinite(v) || v < 0) return toast("أدخلي رقماً بالريال، صفر أو أكثر."); S.settings["extraVS_" + c] = v; save(); render(); toast("يُضاف الآن " + fmt(v) + " ر.س لكل قطعة Victoria's Secret في " + SUB_AR[c] + "."); }; });
+  [["sExtraBL_pajamas","extraBL_pajamas","بجامة Bloomingdale's"],["sExtraBL_robes","extraBL_robes","روب Bloomingdale's"],["sExtraSlipRL","extraSlipRL","سليبرز Lauren Ralph Lauren"]].forEach(([id, key, what]) => { const el = $("#" + id); if (el) el.onchange = e => { const v = Number(e.target.value); if (!Number.isFinite(v) || v < 0) return toast("أدخلي رقماً بالريال، صفر أو أكثر."); S.settings[key] = v; save(); render(); toast("يُضاف الآن " + fmt(v) + " ر.س لكل " + what + "."); }; });
   $("#sExtraShoes").onchange = e => { const v = Number(e.target.value); if (!Number.isFinite(v) || v < 0) return toast("أدخلي رقماً بالريال، صفر أو أكثر."); S.settings.extraShoes = v; save(); render(); toast("يُضاف الآن " + fmt(v) + " ر.س لكل جزمة."); };
   $("#sExtraRL").onchange = e => { const v = Number(e.target.value); if (!Number.isFinite(v) || v < 0) return toast("أدخلي رقماً بالريال، صفر أو أكثر."); S.settings.extraRL = v; save(); render(); toast("يُضاف الآن " + fmt(v) + " ر.س لكل قطعة في التخفيضات الشتوية."); };
   $("#sExtraMD").onchange = e => { const v = Number(e.target.value); if (!Number.isFinite(v) || v < 0) return toast("أدخلي رقماً بالريال، صفر أو أكثر."); S.settings.extraMD = v; save(); render(); toast("يُضاف الآن " + fmt(v) + " ر.س لكل فستان Mac Duggal."); };
