@@ -627,7 +627,7 @@ const PASS_HASH = "d6f7961e955b42afb04e910ef174ce7b82af4efe180a05605bc68aee28cad
 const REPO = "ranaa4117/black-friday-deals";
 const WORKFLOW = "self-portrait-update.yml";
 const LS = "sp-edit-v1";
-const APP_VERSION = "61";
+const APP_VERSION = "62";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
@@ -2344,7 +2344,8 @@ function viewMakeup(route){
   const promoNote = key => { if (!OWNER) return ""; const ks = key ? [key] : ["all20", "sc30"];
     return `<div class="note warnline" lang="ar" dir="rtl">${ks.map(k => { const p = pr[k] || {}; const nm = k === "sc30" ? "خصم 30% على Sephora Collection" : "خصم 20% على المكياج";
       return p.verified ? `✅ ${nm}: مؤكد من صفحة Sephora الرسمية${p.ends ? " — ينتهي " + when(p.ends) : ""}${p.code ? " — الكود " + esc(p.code) : ""}`
-        : `⚠️ ${nm}: غير مؤكد الآن (${esc(p.why || "لم يُقرأ بعد")}). تظهر الأسعار بدون خصم حتى يتأكد العرض من صفحة Sephora الرسمية.`; }).join("<br>")}</div>`; };
+        : `⚠️ ${nm}: غير مؤكد الآن — ${WHY_AR(p.why)}. تظهر الأسعار بدون خصم حتى يتأكد العرض من صفحة Sephora الرسمية.`; }).join("<br>")}</div>`; };
+  const WHY_AR = w => /30 hours/.test(w || "") ? "آخر قراءة لصفحة العروض أقدم من ٣٠ ساعة" : /end date/.test(w || "") ? "تاريخ انتهاء العرض المكتوب في الصفحة قد مضى" : /owner/.test(w || "") ? "أوقفتِه من الإعدادات" : "لا توجد صفحة رسمية من Sephora أمريكا تذكر هذا العرض حالياً";
   const top = `<nav class="subnav" dir="rtl" aria-label="Makeup">${DEST.map(([r, en, ar]) => `<a href="#${r}" ${route.startsWith(r) ? 'aria-current="page"' : ""}><span dir="ltr">${en}</span> — <span lang="ar">${ar}</span></a>`).join("")}</nav>`;
   if (route === "makeup"){
     const tile = ([r, en, ar, k]) => { const n = listOf(k).length; return `<a class="mk-tile" href="#${r}"><b dir="ltr">${en}</b><span lang="ar">${ar}</span>${n ? `<small lang="ar">${arN(n)} ${k === "gifts" ? "مجموعة" : "منتج"}</small>` : ""}</a>`; };
@@ -2360,8 +2361,10 @@ function viewMakeup(route){
   const g = u.cat.startsWith("g:") ? u.cat.slice(2) : u.cat ? mkGroupOf(u.cat) : "";
   const cats = `<nav class="subnav sub2" dir="rtl" aria-label="Types"><a href="#${r0}" ${!u.cat ? 'aria-current="page"' : ""} lang="ar">كل الأنواع <small>${inBrand.length}</small></a>${MK_GROUPS.map(([k, a]) => { const n = inBrand.filter(p => mkGroupOf(p.cat) === k).length; return n ? `<a href="#${r0}-g:${k}" ${g === k ? 'aria-current="page"' : ""} lang="ar">${a} <small>${n}</small></a>` : ""; }).join("")}</nav>
     ${g ? `<nav class="subnav sub2" dir="rtl">${MK_CATS().filter(c => c[3] === g && c[0] !== c[3]).map(c => { const n = inBrand.filter(p => p.cat === c[0]).length; return n ? `<a href="#${r0}-${c[0]}" ${u.cat === c[0] ? 'aria-current="page"' : ""} lang="ar">${c[2]} <small>${n}</small></a>` : ""; }).join("")}</nav>` : ""}`;
-  const res = mkFilter(all, u);
-  return `${head(en, ar)}${top}${promoNote(pk)}${chips}${cats}${mkToolbar(u, all, { price: 1 })}${mkGrid(res, u, "لا توجد منتجات حالياً")}`;
+  const res = mkFilter(all, u), lab = { makeup:"mk-all", sc:"mk-sc", gifts:"gifts-makeup" }[key], lm = ((MK.meta || {}).lists || {})[lab] || {};
+  const empty = OWNER && lm.missing ? "لم تُقرأ هذه القائمة من Sephora بعد. تُقرأ في الفحص القادم على جهازك (٢:٢٣ و١١:٢٣ و٣:٢٣ و١٠:٢٣ بتوقيت الرياض) إذا كان الجهاز وتطبيق Claude مفتوحين." : "لا توجد منتجات حالياً";
+  if (!all.length) return `${head(en, ar)}${top}${promoNote(pk)}${mkGrid([], u, empty)}`;
+  return `${head(en, ar)}${top}${promoNote(pk)}${chips}${cats}${mkToolbar(u, all, { price: 1 })}${mkGrid(res, u, empty)}`;
 }
 function mkItem(id){
   const p0 = mkIndex().get(id);
