@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-05T22:32:17Z",
- "sig": "623439d7a2d480a9",
+ "generatedAt": "2026-12-05T23:00:12Z",
+ "sig": "da26761bf8c1cf3b",
  "rate": 3.75,
  "add": 248,
- "products": 29,
+ "products": 28,
  "images": [
   {
-   "file": "vs-pajamas-12052232-01.jpg",
+   "file": "vs-pajamas-12052259-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052232-02.jpg",
+   "file": "vs-pajamas-12052259-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -64,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052232-03.jpg",
+   "file": "vs-pajamas-12052259-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052232-04.jpg",
+   "file": "vs-pajamas-12052259-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052232-05.jpg",
+   "file": "vs-pajamas-12052259-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -151,7 +151,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052232-06.jpg",
+   "file": "vs-pajamas-12052259-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052232-07.jpg",
+   "file": "vs-pajamas-12052259-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -209,7 +209,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052232-08.jpg",
+   "file": "vs-pajamas-12052259-08.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -238,7 +238,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052232-09.jpg",
+   "file": "vs-pajamas-12052259-09.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -267,7 +267,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052232-10.jpg",
+   "file": "vs-pajamas-12052259-10.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -296,7 +296,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052232-11.jpg",
+   "file": "vs-pajamas-12052259-11.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -325,19 +325,19 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052232-12.jpg",
+   "file": "vs-pajamas-12052259-12.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
-     "color": "Medium Heather Grey",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/07/27/01/112911807CVX_OF_F.jpg",
-     "usd": 44.99,
+     "color": "Blue",
+     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/08/23/10/1128624133M3_OF_F.jpg",
+     "usd": 54.99,
      "usdWas": 79.95,
-     "pct": 44,
-     "now": 417,
+     "pct": 31,
+     "now": 454,
      "was": 548
     },
     {
@@ -354,7 +354,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052232-13.jpg",
+   "file": "vs-pajamas-12052259-13.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -372,24 +372,6 @@
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
-     "color": "Classic Smoke Snakes",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/08/28/01/112541417TLP_OF_F.jpg",
-     "usd": 59.99,
-     "usdWas": 89.95,
-     "pct": 33,
-     "now": 473,
-     "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12052232-14.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
-    {
-     "h": "vs-5000000279",
-     "title": "Signature Satin Long Pajama Set",
      "color": "Yacht Blue",
      "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/02/17/01/1127044541K3_OF_F.jpg",
      "usd": 54.99,
@@ -397,7 +379,14 @@
      "pct": 39,
      "now": 454,
      "was": 585
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12052259-14.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -408,14 +397,7 @@
      "pct": 40,
      "now": 473,
      "was": 623
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12052232-15.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
