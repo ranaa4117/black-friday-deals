@@ -108,6 +108,11 @@ jobs:
           python3 tools/snapgen_test.py
           cd /tmp/sg && git init -q && git checkout -q -b debug-snap && git add -A
           git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Snap tool test" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" debug-snap
+      - name: Bloomingdale's access check
+        if: ${{ github.event.inputs.ef_probe == '12' }}
+        run: |
+          pip install -q playwright==1.48.0 || true
+          python3 tools/bloom_probe.py
       - name: Product photo servers (CORS) check
         if: ${{ github.event.inputs.ef_probe == '10' }}
         run: python3 tools/cors_probe.py
