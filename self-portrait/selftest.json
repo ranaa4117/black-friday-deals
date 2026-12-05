@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T11:37:48Z",
+ "at": "2026-12-05T17:38:08Z",
  "results": [
   {
    "n": 1,
@@ -9,9 +9,9 @@
   },
   {
    "n": 2,
-   "test": "Mac Duggal dresses previously marked 'extra ended' (3)",
+   "test": "Mac Duggal dresses previously marked 'extra ended' (1)",
    "result": "PASS",
-   "detail": "re-read the 1 most recent: label still shown on 0 (+0 checkout-verify) → the updater gives these their 25% back; truly no label on 1; unreadable 2"
+   "detail": "re-read the 1 most recent: label still shown on 0 (+0 checkout-verify) → the updater gives these their 25% back; truly no label on 1; unreadable 0"
   },
   {
    "n": 3,
@@ -41,7 +41,7 @@
    "n": 7,
    "test": "Permanently removed from the official site",
    "result": "PASS",
-   "detail": "«Navy Lace Embellished Midi Dress»: data and official page both 'not found' → kept on 1st check, deleted only after 3 checks over 24h"
+   "detail": "«Navy Viscose Knit Maxi Dress»: data and official page both 'not found' → kept on 1st check, deleted only after 3 checks over 24h"
   },
   {
    "n": 8,
