@@ -113,7 +113,9 @@ jobs:
         run: python3 tools/cors_probe.py
       - name: Victoria's Secret diagnostics
         if: ${{ github.event.inputs.ef_probe == '9' }}
-        run: python3 tools/vs_probe.py
+        run: |
+          pip install -q playwright==1.48.0 || true
+          mkdir -p /tmp/vs && python3 tools/vs_probe.py
       - name: Keep Victoria's Secret pages for inspection (debug branch)
         if: ${{ github.event.inputs.ef_probe == '9' }}
         run: |
