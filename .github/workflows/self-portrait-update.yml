@@ -121,6 +121,12 @@ jobs:
         run: |
           pip install -q playwright==1.48.0 || true
           mkdir -p /tmp/vs && python3 tools/vs_probe.py
+      - name: Victoria's Secret colour stability diagnostics (read-only)
+        if: ${{ github.event.inputs.ef_probe == '13' }}
+        continue-on-error: true
+        run: |
+          pip install -q playwright==1.48.0 || true
+          python3 tools/vs_color_probe.py
       - name: Keep Victoria's Secret pages for inspection (debug branch)
         if: ${{ github.event.inputs.ef_probe == '9' }}
         run: |
