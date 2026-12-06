@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-06T19:18:41Z",
- "sig": "95c5c1063997457f",
+ "generatedAt": "2026-12-06T19:48:41Z",
+ "sig": "0ac3de1bef788894",
  "rate": 3.75,
  "add": 248,
  "products": 22,
  "images": [
   {
-   "file": "vs-pajamas-12061918-01.jpg",
+   "file": "vs-pajamas-12061948-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12061918-02.jpg",
+   "file": "vs-pajamas-12061948-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -64,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12061918-03.jpg",
+   "file": "vs-pajamas-12061948-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12061918-04.jpg",
+   "file": "vs-pajamas-12061948-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12061918-05.jpg",
+   "file": "vs-pajamas-12061948-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -140,8 +140,8 @@
     {
      "h": "vs-5000000360",
      "title": "CozyFlannel™ Cotton Long Pajama Set",
-     "color": "Velvet Pine Tartan",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/11/13/04/112744597ZCK_OF_F.jpg",
+     "color": "Kiss Kiss Red Cheerful Plaid",
+     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/11/08/23/112744597ZET_OF_F.jpg",
      "usd": 39.95,
      "usdWas": 79.95,
      "pct": 50,
@@ -151,15 +151,15 @@
    ]
   },
   {
-   "file": "vs-pajamas-12061918-06.jpg",
+   "file": "vs-pajamas-12061948-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
     {
      "h": "vs-5000000360",
      "title": "CozyFlannel™ Cotton Long Pajama Set",
-     "color": "Kiss Kiss Red Cheerful Plaid",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/11/08/23/112744597ZET_OF_F.jpg",
+     "color": "Black & White Dots",
+     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/08/28/01/112912127SZL_OF_F.jpg",
      "usd": 39.95,
      "usdWas": 79.95,
      "pct": 50,
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12061918-07.jpg",
+   "file": "vs-pajamas-12061948-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -209,7 +209,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12061918-08.jpg",
+   "file": "vs-pajamas-12061948-08.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -238,7 +238,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12061918-09.jpg",
+   "file": "vs-pajamas-12061948-09.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -267,10 +267,21 @@
    ]
   },
   {
-   "file": "vs-pajamas-12061918-10.jpg",
+   "file": "vs-pajamas-12061948-10.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
+    {
+     "h": "vs-5000007337",
+     "title": "SoSoft™ Modal Long Pajama Set",
+     "color": "Medium Heather Grey",
+     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/07/27/01/112911807CVX_OF_F.jpg",
+     "usd": 44.99,
+     "usdWas": 79.95,
+     "pct": 44,
+     "now": 417,
+     "was": 548
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -281,7 +292,14 @@
      "pct": 33,
      "now": 473,
      "was": 585
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12061948-11.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -292,14 +310,7 @@
      "pct": 44,
      "now": 435,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12061918-11.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -309,17 +320,6 @@
      "usdWas": 89.95,
      "pct": 39,
      "now": 454,
-     "was": 585
-    },
-    {
-     "h": "vs-5000000279",
-     "title": "Signature Satin Long Pajama Set",
-     "color": "Pink Fire",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/08/28/01/112912094KOF_OF_F.jpg",
-     "usd": 49.99,
-     "usdWas": 89.95,
-     "pct": 44,
-     "now": 435,
      "was": 585
     }
    ]
