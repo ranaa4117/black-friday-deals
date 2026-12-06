@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-05T23:33:09Z",
- "sig": "98446873b088b39c",
+ "generatedAt": "2026-12-06T00:32:40Z",
+ "sig": "0272194e930bc3e8",
  "rate": 3.75,
  "add": 248,
- "products": 24,
+ "products": 25,
  "images": [
   {
-   "file": "vs-pajamas-12052332-01.jpg",
+   "file": "vs-pajamas-12060032-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052332-02.jpg",
+   "file": "vs-pajamas-12060032-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -64,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052332-03.jpg",
+   "file": "vs-pajamas-12060032-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052332-04.jpg",
+   "file": "vs-pajamas-12060032-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052332-05.jpg",
+   "file": "vs-pajamas-12060032-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -151,7 +151,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052332-06.jpg",
+   "file": "vs-pajamas-12060032-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052332-07.jpg",
+   "file": "vs-pajamas-12060032-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -209,7 +209,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052332-08.jpg",
+   "file": "vs-pajamas-12060032-08.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -238,7 +238,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052332-09.jpg",
+   "file": "vs-pajamas-12060032-09.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -267,7 +267,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12052332-10.jpg",
+   "file": "vs-pajamas-12060032-10.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -283,6 +283,24 @@
      "was": 548
     },
     {
+     "h": "vs-5000007337",
+     "title": "SoSoft™ Modal Long Pajama Set",
+     "color": "Blue",
+     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/08/23/10/1128624133M3_OF_F.jpg",
+     "usd": 54.99,
+     "usdWas": 79.95,
+     "pct": 31,
+     "now": 454,
+     "was": 548
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12060032-11.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
+    {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
      "color": "Dark Floral",
@@ -292,14 +310,7 @@
      "pct": 33,
      "now": 473,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12052332-11.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -310,7 +321,14 @@
      "pct": 44,
      "now": 435,
      "was": 585
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12060032-12.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -321,14 +339,7 @@
      "pct": 39,
      "now": 454,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12052332-12.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -339,7 +350,14 @@
      "pct": 40,
      "now": 473,
      "was": 623
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12060032-13.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
