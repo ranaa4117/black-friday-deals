@@ -17,6 +17,7 @@ create table if not exists public.orders (
   src_ref     text unique                            -- set only for rows moved in from an earlier list, so they can't be added twice
 );
 alter table public.orders add column if not exists order_no text not null default '';
+alter table public.orders add column if not exists kind text not null default 'regular';   -- regular | makeup (makeup orders show only in طلبات الميكب)
 alter table public.orders enable row level security;
 revoke all on public.orders from anon, authenticated;
 
@@ -31,17 +32,19 @@ end $$;
 create or replace function public.admin_order_save(p_key text, p_row jsonb)
 returns public.orders language plpgsql security definer set search_path = public as $$
 declare r public.orders; v_pay text := coalesce(nullif(p_row->>'pay',''), 'غير محدد');
+        v_kind text := case when p_row->>'kind' = 'makeup' then 'makeup' else 'regular' end;
 begin
   if not public.admin_ok(p_key) then raise exception 'not authorized' using errcode = '42501'; end if;
   if v_pay not in ('عربون','أقساط','كامل','غير محدد') then v_pay := 'غير محدد'; end if;
   if coalesce(p_row->>'id','') = '' then
-    insert into public.orders (order_no, customer, phone, details, item, price, pay)
-    values (left(coalesce(p_row->>'order_no',''),60), left(coalesce(p_row->>'customer',''),200), left(coalesce(p_row->>'phone',''),40), left(coalesce(p_row->>'details',''),2000),
+    insert into public.orders (kind, order_no, customer, phone, details, item, price, pay)
+    values (v_kind, left(coalesce(p_row->>'order_no',''),60), left(coalesce(p_row->>'customer',''),200), left(coalesce(p_row->>'phone',''),40), left(coalesce(p_row->>'details',''),2000),
             left(coalesce(p_row->>'item',''),300), nullif(p_row->>'price','')::numeric, v_pay)
     returning * into r;
   else
     update public.orders set
       order_no = left(coalesce(p_row->>'order_no', order_no),60),
+      kind = case when p_row ? 'kind' then v_kind else kind end,
       customer = left(coalesce(p_row->>'customer', customer),200), phone = left(coalesce(p_row->>'phone', phone),40),
       details = left(coalesce(p_row->>'details', details),2000), item = left(coalesce(p_row->>'item', item),300),
       price = case when p_row ? 'price' then nullif(p_row->>'price','')::numeric else price end,
