@@ -577,6 +577,17 @@ ul.breakdown li.tot{font-size:16px}
   .ar-filters .fprice input{width:96px}
   .ar-filters .frow{gap:12px}
 }
+.ord{font-size:14px}.ord .ototal{font-size:18px;margin:0 0 12px}.ord .ototal b{font-weight:600}
+.osums{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}.osum{border:1px solid #e6e6e6;padding:10px 12px}.osum h4{margin:0 0 6px;font-size:14px;font-weight:600}.osum h4 span{font-weight:400;color:var(--stone);margin-inline-start:6px}
+.osum table{width:100%;border-collapse:collapse;font-size:13px}.osum td{padding:3px 0;border-top:1px solid #f1f1f1}.osum td.n,.otab td.n{text-align:left;white-space:nowrap}
+.otools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.otools input,.otools select{border:1px solid #ddd;padding:7px 10px;font:inherit;background:#fff;min-width:0}.otools input{flex:1 1 200px}.otools .ost{font-size:12px;color:var(--stone);margin-inline-start:auto}
+.owrap{overflow:auto;border:1px solid #e6e6e6;background:#fff}.owrap.otall{max-height:70vh}
+.otab{width:100%;border-collapse:collapse;min-width:820px}.otab th{position:sticky;top:0;background:#f8f8f8;z-index:1;font-weight:600;text-align:right;padding:8px 10px;border-bottom:1px solid #e0e0e0;border-inline-start:1px solid #eee;white-space:nowrap;cursor:pointer;user-select:none;font-size:13px}
+.otab td{border-bottom:1px solid #eee;border-inline-start:1px solid #f2f2f2;padding:0}.otab input,.otab select{width:100%;border:0;background:transparent;font:inherit;padding:8px 10px;outline:none}.otab input:focus,.otab select:focus{box-shadow:inset 0 0 0 2px #1a73e8;background:#fff}
+.otab th:nth-child(1){width:16%}.otab th:nth-child(2){width:15%}.otab th:nth-child(3){width:24%}.otab th:nth-child(4){width:19%}.otab th:nth-child(5){width:9%}.otab th:nth-child(6){width:11%}.otab th:nth-child(7){width:6%;cursor:default}
+.otab tr.late td{background:#fdecec}.odel button{border:0;background:none;color:var(--stone);font:inherit;font-size:12px;padding:8px;cursor:pointer;white-space:nowrap}.odel button:hover{color:var(--red)}
+.operf{min-width:520px}.operf td{padding:8px 10px}.operf th{cursor:default}.ohead{margin:26px 0 10px;font-size:16px;font-weight:600}
+@media (max-width:700px){.osums{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -627,7 +638,7 @@ const PASS_HASH = "d6f7961e955b42afb04e910ef174ce7b82af4efe180a05605bc68aee28cad
 const REPO = "ranaa4117/black-friday-deals";
 const WORKFLOW = "self-portrait-update.yml";
 const LS = "sp-edit-v1";
-const APP_VERSION = "64";
+const APP_VERSION = "65";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
@@ -889,7 +900,7 @@ async function loadData(manual){
   } catch (e) {
     if (manual || !loaded) toast("تعذّر تحميل آخر البيانات. تأكدي من الاتصال وحاولي مرة أخرى.");
   }
-  render();
+  if (!(routeOf() === "admin-orders" && $("#ordBox") && $("#ordBox").childElementCount)) render();
 }
 async function pullSync(){
   try {
@@ -1799,8 +1810,8 @@ function wireStats(){
 }
 
 /* ---------- admin: one page per job, with a sidebar ---------- */
-const ADMIN_PAGES = [["admin","الرئيسية","Dashboard"],["stats","الإحصائيات","Analytics"],["admin-products","المنتجات","Products"],["admin-sheet","جدول الطلبات","Orders Sheet"],["admin-brands","البراندات","Brands"],["admin-problems","المشاكل والحلول","Problems & Fixes"],["admin-updates","سجل التحديثات","Website Updates"],["admin-monitor","المراقبة والتحقق","Monitoring & Verification"],["admin-makeup","المكياج","Makeup"],["admin-snap","تصاميم السناب","Snapchat Promotions"],["admin-settings","الإعدادات","Settings"]];
-const ADMIN_DESC = { admin:"ملخص سريع لما يحتاج انتباهك. اضغطي على أي بطاقة لفتح التفاصيل.", stats:"", "admin-products":"كل المنتجات: السعر، حالة الخصم، ورابط القطعة في المتجر الأصلي.", "admin-brands":"كل ماركة: حالتها، عدد منتجاتها، أقسامها، مصدرها، ومبلغ الإضافة في سعرها.", "admin-problems":"كل مشكلة في الموقع أو الماركات: ماذا حدث، سببها، كيف حُلّت، وكيف تم التحقق.", "admin-updates":"ما تغيّر فعلاً في الموقع وبياناته في كل تحديث.", "admin-snap":"صور ستوري سناب (1080 × 1920) لبجامات Victoria's Secret المخفّضة، بنفس أسعار الموقع. تتحدّث تلقائياً عند تغيّر أي سعر أو خصم.", "admin-monitor":"حالة المراقبة التلقائية للأسعار والخصومات، وما يحتاج تحققاً.", "admin-makeup":"عروض سيفورا وتخفيضات المكياج ومجموعات الهدايا: ما قُرئ ومتى، الحملات النشطة والمنتهية، الشروط، وما ينقصه سعر.", "admin-sheet":"ملف قوقل شيت الخاص بك داخل الإدارة. تعدّلين عليه هنا مباشرة، ولا يراه أي عميل.", "admin-settings":"سعر الصرف، المزامنة والنشر، النسخ الاحتياطي، وطريقة العرض." };
+const ADMIN_PAGES = [["admin","الرئيسية","Dashboard"],["stats","الإحصائيات","Analytics"],["admin-products","المنتجات","Products"],["admin-orders","الطلبات","Orders"],["admin-brands","البراندات","Brands"],["admin-problems","المشاكل والحلول","Problems & Fixes"],["admin-updates","سجل التحديثات","Website Updates"],["admin-monitor","المراقبة والتحقق","Monitoring & Verification"],["admin-makeup","المكياج","Makeup"],["admin-snap","تصاميم السناب","Snapchat Promotions"],["admin-settings","الإعدادات","Settings"]];
+const ADMIN_DESC = { admin:"ملخص سريع لما يحتاج انتباهك. اضغطي على أي بطاقة لفتح التفاصيل.", stats:"", "admin-products":"كل المنتجات: السعر، حالة الخصم، ورابط القطعة في المتجر الأصلي.", "admin-brands":"كل ماركة: حالتها، عدد منتجاتها، أقسامها، مصدرها، ومبلغ الإضافة في سعرها.", "admin-problems":"كل مشكلة في الموقع أو الماركات: ماذا حدث، سببها، كيف حُلّت، وكيف تم التحقق.", "admin-updates":"ما تغيّر فعلاً في الموقع وبياناته في كل تحديث.", "admin-snap":"صور ستوري سناب (1080 × 1920) لبجامات Victoria's Secret المخفّضة، بنفس أسعار الموقع. تتحدّث تلقائياً عند تغيّر أي سعر أو خصم.", "admin-monitor":"حالة المراقبة التلقائية للأسعار والخصومات، وما يحتاج تحققاً.", "admin-makeup":"عروض سيفورا وتخفيضات المكياج ومجموعات الهدايا: ما قُرئ ومتى، الحملات النشطة والمنتهية، الشروط، وما ينقصه سعر.", "admin-settings":"سعر الصرف، المزامنة والنشر، النسخ الاحتياطي، وطريقة العرض." };
 const isAdminRoute = r => r === "admin" || r === "stats" || r.startsWith("admin-");
 function adminShell(page, body){
   const cur = ADMIN_PAGES.find(x => x[0] === page) || ADMIN_PAGES[0], open = FIXL.list ? FIXL.list.filter(x => fixSt(x) !== "resolved").length : 0;
@@ -1997,7 +2008,7 @@ function viewAdmin(all, page){
       ${hidden ? `<div class="row"><button class="btn quiet" id="aRestore">استرجاع ${hidden} منتج محذوف</button></div>` : ""}
     </div></section>
 
-  <section class="panel" data-pg="admin-sheet"><div class="fields" style="max-width:none" id="sheetBox"></div></section>
+  <section class="panel" data-pg="admin-orders"><div id="ordBox"></div></section>
 
   <section class="panel" data-pg="admin-makeup"><div class="fields" style="max-width:none" id="mkBox"><p class="small">جارٍ التحميل…</p></div></section>
   <section class="panel" data-pg="admin-monitor"><div class="fields" style="max-width:none" id="monBox"><p class="small">جارٍ التحميل…</p></div>
@@ -3067,31 +3078,105 @@ function drawEF(v){
   ${ex2.length ? `<details class="small"><summary>قطع في الصفحة ٢ لم تُضف (ليست فساتين طويلة)</summary>${ex2.map(x => `<div dir="auto"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a></div>`).join("")}</details>` : ""}`;
 }
 const EF_PAGE_URL = "https://outlet.elisabettafranchi.com/it-it/abbigliamento/abiti/abiti-lunghi/?page=2";
-/* orders sheet: the owner's private Google Sheet, shown only inside admin.
-   The link is kept on this device only (never in the site files), and the sheet stays restricted in Google,
-   so only Google accounts it is shared with can open or edit it. */
-const SHEET_K = "ro-sheet-url";
-const sheetId = u => { const m = /^https:\/\/docs\.google\.com\/spreadsheets\/d\/([A-Za-z0-9_-]{20,})/.exec(String(u || "").trim()); return m ? m[1] : ""; };
-const sheetGid = u => { const m = /[#&?]gid=(\d+)/.exec(String(u || "")); return m ? m[1] : ""; };
-function drawSheet(edit){
-  const box = $("#sheetBox"); if (!box) return;
-  const u = store.get(SHEET_K) || "", id = sheetId(u), gid = sheetGid(u);
-  if (!id || edit){
-    box.innerHTML = `<div><h3>ربط ملف قوقل شيت</h3><p class="why">افتحي الملف في قوقل شيت، انسخي الرابط من شريط العنوان، والصقيه هنا. يُحفظ الرابط على هذا الجهاز فقط، فإذا فتحتِ الإدارة من جهاز آخر الصقيه مرة واحدة هناك أيضاً.<br>اتركي مشاركة الملف في قوقل على «مقيّد» (وليس «أي شخص لديه الرابط»)، حتى لا يفتحه إلا حسابك ومن تضيفينه.</p></div>
-      <div class="row"><label class="search" style="flex:1"><input id="shUrl" type="url" dir="ltr" placeholder="https://docs.google.com/spreadsheets/d/..." value="${esc(u)}"></label><button class="btn solid" id="shSave">حفظ</button>${id ? '<button class="btn quiet" id="shCancel">إلغاء</button>' : ""}</div>
-      <p class="small warnline" id="shErr"></p>`;
-    $("#shSave").onclick = () => { const v = $("#shUrl").value.trim(); if (!sheetId(v)){ $("#shErr").textContent = "هذا ليس رابط ملف قوقل شيت. يجب أن يبدأ بـ https://docs.google.com/spreadsheets/d/"; return; } store.set(SHEET_K, v); drawSheet(); toast("تم ربط الملف على هذا الجهاز"); };
-    if (id) $("#shCancel").onclick = () => drawSheet();
-    return;
-  }
-  const src = `https://docs.google.com/spreadsheets/d/${id}/edit${gid ? "?gid=" + gid + "#gid=" + gid : ""}`;
-  const open = `https://docs.google.com/spreadsheets/d/${id}/edit${gid ? "#gid=" + gid : ""}`;
-  box.innerHTML = `<div class="row" style="flex-wrap:wrap;gap:8px"><a class="btn solid" href="${esc(open)}" target="_blank" rel="noopener noreferrer">فتح في قوقل شيت</a><button class="btn quiet" id="shReload">تحديث</button><button class="btn quiet" id="shEdit">تغيير الملف</button><button class="btn quiet" id="shDel">إزالة من هذا الجهاز</button></div>
-    <p class="small muted">إذا ظهر داخل الإطار طلب تسجيل الدخول أو «تحتاجين إذناً» (يحدث غالباً في سفاري على الآيفون)، اضغطي «فتح في قوقل شيت» وعدّلي هناك. كل تعديل يُحفظ تلقائياً في قوقل.</p>
-    <iframe id="shFrame" src="${esc(src)}" title="جدول الطلبات" style="width:100%;height:78vh;min-height:480px;border:1px solid var(--rule);background:#fff" allow="clipboard-read; clipboard-write" referrerpolicy="no-referrer"></iframe>`;
-  $("#shReload").onclick = () => { $("#shFrame").src = src; };
-  $("#shEdit").onclick = () => drawSheet(true);
-  $("#shDel").onclick = () => { store.set(SHEET_K, ""); drawSheet(); toast("أُزيل الرابط من هذا الجهاز. الملف نفسه لم يتغيّر."); };
+/* orders: a simple editable table kept privately in Supabase (admin key required for every read and write) */
+const ORD = { list: null, q: "", pay: "", sort: "", dir: 1, err: "", saving: 0, timers: {}, del: "" };
+const PAYS = ["عربون","أقساط","كامل","غير محدد"];
+const ORD_COLS = [["customer","اسم العميل"],["phone","رقم الجوال"],["details","تفاصيل القطعة"],["item","اسم الصنف"],["price","السعر"],["pay","طريقة الدفع"]];
+const LATE_MS = 17.5 * 864e5;
+const sar = v => arN(Math.round(Number(v) || 0)) + " ر.س";
+const ordRpc = (fn, body) => sb("rpc/" + fn, { method:"POST", body: JSON.stringify(Object.assign({ p_key: adminKey() }, body || {})) });
+store.set("ro-sheet-url", "");
+async function openOrders(){
+  drawOrders();
+  if (!adminKey()) return;
+  try { ORD.list = await ordRpc("admin_orders") || []; ORD.err = ""; }
+  catch (e) { ORD.err = /42501|not authorized/.test(e.message) ? "أعيدي إدخال رمز الإدارة." : /404|PGRST202|does not exist/.test(e.message) ? "setup" : "تعذّر تحميل الطلبات. تحققي من الاتصال."; }
+  drawOrders();
+}
+function ordView(){
+  const q = ORD.q.trim().toLowerCase();
+  let v = (ORD.list || []).filter(o => (!ORD.pay || o.pay === ORD.pay) && (!q || [o.customer, o.phone, o.details, o.item].join(" ").toLowerCase().includes(q)));
+  if (ORD.sort){ const k = ORD.sort, num = k === "price"; v = v.slice().sort((a, b) => ORD.dir * (num ? (Number(a[k]) || 0) - (Number(b[k]) || 0) : String(a[k] || "").localeCompare(String(b[k] || ""), "ar"))); }
+  return v;
+}
+function ordSums(){
+  const L = ORD.list || [], sum = f => L.filter(f).reduce((t, o) => t + (Number(o.price) || 0), 0);
+  const part = key => { const r = L.filter(o => o.pay === key); return `<div class="osum"><h4>${key === "عربون" ? "العربون" : "الأقساط"} <span>${arN(r.length)} · ${sar(sum(o => o.pay === key))}</span></h4>${r.length ? `<table>${r.map(o => `<tr><td dir="auto">${esc(o.customer)}</td><td dir="auto">${esc(o.item)}</td><td class="n">${sar(o.price)}</td></tr>`).join("")}</table>` : ""}</div>`; };
+  return `<p class="ototal">إجمالي الطلبات: <b>${sar(sum(() => true))}</b></p><div class="osums">${part("عربون")}${part("أقساط")}</div>`;
+}
+function ordPerf(){
+  const m = new Map();
+  (ORD.list || []).forEach(o => { const k = (o.item || "").trim(); if (!k) return;
+    const r = m.get(k) || { n:0, t:0, ord: new Set() }; r.n++; r.t += Number(o.price) || 0; r.ord.add((o.phone || o.customer || o.id) + "|" + String(o.created_at || "").slice(0, 16)); m.set(k, r); });
+  const rows = [...m].sort((a, b) => b[1].t - a[1].t);
+  return `<h3 class="ohead">أداء المنتجات</h3><div class="owrap"><table class="otab operf"><thead><tr><th>اسم الصنف</th><th>عدد القطع المباعة</th><th>إجمالي المبيعات</th><th>عدد الطلبات</th></tr></thead><tbody>${rows.map(([k, r]) => `<tr><td dir="auto">${esc(k)}</td><td class="n">${arN(r.n)}</td><td class="n">${sar(r.t)}</td><td class="n">${arN(r.ord.size)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function ordRow(o, now){
+  const late = o.created_at && now - Date.parse(o.created_at) > LATE_MS;
+  const cell = (k, extra) => `<td><input data-k="${k}" value="${esc(o[k] == null ? "" : o[k])}" ${extra || 'dir="auto"'}></td>`;
+  return `<tr data-id="${esc(o.id)}" class="${late ? "late" : ""}">${cell("customer")}${cell("phone", 'dir="ltr" inputmode="tel"')}${cell("details")}${cell("item")}${cell("price", 'dir="ltr" inputmode="decimal"')}
+    <td><select data-k="pay">${PAYS.map(x => `<option ${x === (o.pay || "غير محدد") ? "selected" : ""}>${x}</option>`).join("")}</select></td>
+    <td class="odel"><button type="button" data-del="${esc(o.id)}">${ORD.del === o.id ? "تأكيد الحذف" : "حذف"}</button></td></tr>`;
+}
+function drawOrders(focus){
+  const box = $("#ordBox"); if (!box) return;
+  if (!adminKey()){ box.innerHTML = '<p class="small">افتحي «الإحصائيات» مرة واحدة على هذا الجهاز وأدخلي رمز الإدارة.</p>'; return; }
+  if (ORD.err === "setup"){ box.innerHTML = '<p class="small">جدول الطلبات لم يُفعّل بعد في Supabase.</p>'; return; }
+  if (ORD.err){ box.innerHTML = `<p class="small warnline">${esc(ORD.err)}</p>`; return; }
+  if (!ORD.list){ box.innerHTML = ""; return; }
+  const now = Date.now(), v = ordView(), arrow = k => ORD.sort === k ? (ORD.dir > 0 ? " ▲" : " ▼") : "";
+  box.innerHTML = `<div class="ord">
+    <div id="ordSum">${ordSums()}</div>
+    <div class="otools"><input id="oQ" type="search" placeholder="بحث" value="${esc(ORD.q)}" dir="auto">
+      <select id="oPay"><option value="">كل طرق الدفع</option>${PAYS.map(x => `<option ${x === ORD.pay ? "selected" : ""}>${x}</option>`).join("")}</select>
+      <span id="oSt" class="ost"></span><button class="btn solid" id="oAdd" type="button">+ طلب جديد</button></div>
+    <div class="owrap otall"><table class="otab"><thead><tr>${ORD_COLS.map(([k, t]) => `<th data-sort="${k}">${t}${arrow(k)}</th>`).join("")}<th></th></tr></thead>
+      <tbody id="oBody">${v.map(o => ordRow(o, now)).join("")}</tbody></table></div>
+    <div id="ordPerf">${ordPerf()}</div></div>`;
+  $("#oQ").oninput = e => { ORD.q = e.target.value; const pos = e.target.selectionStart; drawOrders(); const i = $("#oQ"); i.focus(); try { i.setSelectionRange(pos, pos); } catch {} };
+  $("#oPay").onchange = e => { ORD.pay = e.target.value; drawOrders(); };
+  $("#oAdd").onclick = addOrder;
+  box.querySelectorAll("th[data-sort]").forEach(th => th.onclick = () => { const k = th.dataset.sort; ORD.dir = ORD.sort === k ? -ORD.dir : 1; ORD.sort = k; drawOrders(); });
+  const body = $("#oBody");
+  body.addEventListener("input", e => { const f = e.target.closest("[data-k]"); if (f) ordEdit(f); });
+  body.addEventListener("change", e => { const f = e.target.closest("select[data-k]"); if (f) ordEdit(f, true); });
+  body.addEventListener("keydown", e => {
+    const f = e.target.closest("input[data-k]"); if (!f || e.key !== "Enter") return;
+    e.preventDefault(); const td = f.closest("td"), idx = [...td.parentNode.children].indexOf(td), tr = td.parentNode;
+    const next = (e.shiftKey ? tr.previousElementSibling : tr.nextElementSibling);
+    if (next) next.children[idx].querySelector("input,select").focus(); else if (!e.shiftKey) addOrder(idx);
+  });
+  body.addEventListener("focusout", e => { const f = e.target.closest("[data-k]"); if (f) ordFlush(f.closest("tr").dataset.id); });
+  body.querySelectorAll("[data-del]").forEach(b => b.onclick = () => delOrder(b.dataset.del));
+  if (focus) { const tr = body.querySelector(`tr[data-id="${focus.id}"]`); if (tr) { const f = tr.children[focus.col || 0].querySelector("input,select"); f.focus(); tr.scrollIntoView({ block:"nearest" }); } }
+}
+function ordStatus(){ const st = $("#oSt"); if (st) st.textContent = ORD.saving ? "جارٍ الحفظ…" : ORD.failed ? "لم يُحفظ، تحققي من الاتصال" : ""; }
+function ordRefreshSide(){ const a = $("#ordSum"), b = $("#ordPerf"); if (a) a.innerHTML = ordSums(); if (b) b.innerHTML = ordPerf(); }
+function ordEdit(f, now){
+  const tr = f.closest("tr"), id = tr.dataset.id, o = (ORD.list || []).find(x => x.id === id); if (!o) return;
+  let v = f.value; if (f.dataset.k === "price"){ v = v.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^\d.]/g, ""); }
+  o[f.dataset.k] = f.dataset.k === "price" ? (v === "" ? null : Number(v)) : v;
+  ordRefreshSide();
+  clearTimeout(ORD.timers[id]); ORD.timers[id] = setTimeout(() => ordFlush(id), now ? 0 : 800);
+}
+async function ordFlush(id){
+  if (!ORD.timers[id]) return; clearTimeout(ORD.timers[id]); delete ORD.timers[id];
+  const o = (ORD.list || []).find(x => x.id === id); if (!o) return;
+  ORD.saving++; ordStatus();
+  try { await ordRpc("admin_order_save", { p_row: { id: o.id, customer: o.customer, phone: o.phone, details: o.details, item: o.item, price: o.price == null ? "" : String(o.price), pay: o.pay || "غير محدد" } }); ORD.failed = false; }
+  catch { ORD.failed = true; ORD.timers[id] = setTimeout(() => ordFlush(id), 5000); }
+  ORD.saving--; ordStatus();
+}
+async function addOrder(col){
+  ORD.saving++; ordStatus();
+  try { const r = await ordRpc("admin_order_save", { p_row: { pay: "غير محدد" } }); ORD.list.push(r); ORD.q = ""; ORD.pay = ""; ORD.sort = ""; ORD.failed = false; ORD.saving--; drawOrders({ id: r.id, col: typeof col === "number" ? col : 0 }); }
+  catch { ORD.saving--; ORD.failed = true; ordStatus(); }
+}
+async function delOrder(id){
+  if (ORD.del !== id){ ORD.del = id; drawOrders(); clearTimeout(ORD.delT); ORD.delT = setTimeout(() => { ORD.del = ""; drawOrders(); }, 4000); return; }
+  ORD.del = ""; clearTimeout(ORD.delT); clearTimeout(ORD.timers[id]); delete ORD.timers[id];
+  try { await ordRpc("admin_order_delete", { p_id: id }); ORD.list = ORD.list.filter(o => o.id !== id); drawOrders(); }
+  catch { ORD.failed = true; ordStatus(); }
 }
 function wireAdmin(list){
   fetch(BASE + "ef_verify.json?t=" + Date.now(), { cache:"no-store" }).then(r => r.ok ? r.json() : null).catch(() => null).then(drawEF);
@@ -3104,7 +3189,7 @@ function wireAdmin(list){
   J("vs.json", {}).then(a => { MON.vs = a; drawMonitor(products()); });
   J("audit.json", {}).then(a => { MON.audit = a; drawMonitor(products()); });
   J("intake.json", { jobs:[] }).then(a => { IT.db = a; if (!IT.job && IT.pending) IT.job = IT.pending.id; drawIntake(); });
-  drawBrands(list); drawMonitor(list); drawDash(list); loadDash(); drawSheet();
+  drawBrands(list); drawMonitor(list); drawDash(list); loadDash(); if (routeOf() === "admin-orders") openOrders();
   if (routeOf() === "admin-makeup") ensureMK().then(drawMakeupAdmin);
   editList(list); $("#aQ").oninput = () => editList(products());
   $("#aCosts").onclick = () => { SHOWCOSTS = !SHOWCOSTS; render(); toast(SHOWCOSTS ? "تظهر تكاليفك الآن في كل الصفحات، لك وحدك." : "تم إخفاء التكاليف."); };
