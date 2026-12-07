@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-07T07:16:43Z",
- "sig": "62ab7e296b7b76c9",
+ "generatedAt": "2026-12-07T08:49:23Z",
+ "sig": "9f932713a79697a4",
  "rate": 3.75,
  "add": 248,
- "products": 21,
+ "products": 20,
  "images": [
   {
-   "file": "vs-pajamas-12070716-01.jpg",
+   "file": "vs-pajamas-12070849-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12070716-02.jpg",
+   "file": "vs-pajamas-12070849-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -64,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12070716-03.jpg",
+   "file": "vs-pajamas-12070849-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12070716-04.jpg",
+   "file": "vs-pajamas-12070849-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12070716-05.jpg",
+   "file": "vs-pajamas-12070849-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -151,7 +151,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12070716-06.jpg",
+   "file": "vs-pajamas-12070849-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12070716-07.jpg",
+   "file": "vs-pajamas-12070849-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -209,7 +209,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12070716-08.jpg",
+   "file": "vs-pajamas-12070849-08.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -238,7 +238,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12070716-09.jpg",
+   "file": "vs-pajamas-12070849-09.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -267,7 +267,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12070716-10.jpg",
+   "file": "vs-pajamas-12070849-10.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -282,24 +282,6 @@
      "now": 435,
      "was": 585
     },
-    {
-     "h": "vs-5000000279",
-     "title": "Signature Satin Long Pajama Set",
-     "color": "Sexy Little Pink & Pink Fire",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/07/27/01/112910777UUR_OF_F.jpg",
-     "usd": 44.99,
-     "usdWas": 89.95,
-     "pct": 50,
-     "now": 417,
-     "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12070716-11.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
