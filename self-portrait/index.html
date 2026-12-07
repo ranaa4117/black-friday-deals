@@ -582,11 +582,11 @@ ul.breakdown li.tot{font-size:16px}
 .osum table{width:100%;border-collapse:collapse;font-size:13px}.osum td{padding:3px 0;border-top:1px solid #f1f1f1}.osum td.n,.otab td.n{text-align:left;white-space:nowrap}
 .otools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.otools input,.otools select{border:1px solid #ddd;padding:7px 10px;font:inherit;background:#fff;min-width:0}.otools input{flex:1 1 200px}.otools .ost{font-size:12px;color:var(--stone);margin-inline-start:auto}
 .owrap{overflow:auto;border:1px solid #e6e6e6;background:#fff}.owrap.otall{max-height:70vh}
-.otab{width:100%;border-collapse:collapse;min-width:820px}.otab th{position:sticky;top:0;background:#f8f8f8;z-index:1;font-weight:600;text-align:right;padding:8px 10px;border-bottom:1px solid #e0e0e0;border-inline-start:1px solid #eee;white-space:nowrap;cursor:pointer;user-select:none;font-size:13px}
-.otab td{border-bottom:1px solid #eee;border-inline-start:1px solid #f2f2f2;padding:0}.otab input,.otab select{width:100%;border:0;background:transparent;font:inherit;padding:8px 10px;outline:none}.otab input:focus,.otab select:focus{box-shadow:inset 0 0 0 2px #1a73e8;background:#fff}
-.otab th:nth-child(1){width:16%}.otab th:nth-child(2){width:15%}.otab th:nth-child(3){width:24%}.otab th:nth-child(4){width:19%}.otab th:nth-child(5){width:9%}.otab th:nth-child(6){width:11%}.otab th:nth-child(7){width:6%;cursor:default}
+.otab{width:100%;border-collapse:collapse;min-width:840px;table-layout:fixed}.otab th{position:sticky;top:0;background:#f8f8f8;z-index:1;font-weight:600;text-align:right;padding:8px 10px;border-bottom:1px solid #e0e0e0;border-inline-start:1px solid #eee;white-space:nowrap;cursor:pointer;user-select:none;font-size:13px}
+.otab td{border-bottom:1px solid #eee;border-inline-start:1px solid #f2f2f2;padding:0}.otab input,.otab select{width:100%;border:0;background:transparent;font:inherit;padding:8px 8px;outline:none}.otab input:focus,.otab select:focus{box-shadow:inset 0 0 0 2px #1a73e8;background:#fff}
+.otab th:nth-child(1){width:105px}.otab th:nth-child(2){width:125px}.otab th:nth-child(3){width:132px}.otab th:nth-child(5){width:150px}.otab th:nth-child(6){width:68px}.otab th:nth-child(7){width:92px}.otab th:nth-child(8){width:48px;cursor:default}
 .otab tr.late td{background:#fdecec}.odel button{border:0;background:none;color:var(--stone);font:inherit;font-size:12px;padding:8px;cursor:pointer;white-space:nowrap}.odel button:hover{color:var(--red)}
-.operf{min-width:520px}.operf td{padding:8px 10px}.operf th{cursor:default}.ohead{margin:26px 0 10px;font-size:16px;font-weight:600}
+.operf{min-width:520px;table-layout:auto}.operf td{padding:8px 10px}.operf th{cursor:default}.ohead{margin:26px 0 10px;font-size:16px;font-weight:600}
 @media (max-width:700px){.osums{grid-template-columns:1fr}}
 </style>
 </head>
@@ -638,7 +638,7 @@ const PASS_HASH = "d6f7961e955b42afb04e910ef174ce7b82af4efe180a05605bc68aee28cad
 const REPO = "ranaa4117/black-friday-deals";
 const WORKFLOW = "self-portrait-update.yml";
 const LS = "sp-edit-v1";
-const APP_VERSION = "65";
+const APP_VERSION = "66";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
@@ -3081,7 +3081,7 @@ const EF_PAGE_URL = "https://outlet.elisabettafranchi.com/it-it/abbigliamento/ab
 /* orders: a simple editable table kept privately in Supabase (admin key required for every read and write) */
 const ORD = { list: null, q: "", pay: "", sort: "", dir: 1, err: "", saving: 0, timers: {}, del: "" };
 const PAYS = ["عربون","أقساط","كامل","غير محدد"];
-const ORD_COLS = [["customer","اسم العميل"],["phone","رقم الجوال"],["details","تفاصيل القطعة"],["item","اسم الصنف"],["price","السعر"],["pay","طريقة الدفع"]];
+const ORD_COLS = [["order_no","رقم الطلب"],["customer","اسم العميل"],["phone","رقم الجوال"],["details","تفاصيل القطعة"],["item","اسم الصنف"],["price","السعر"],["pay","طريقة الدفع"]];
 const LATE_MS = 17.5 * 864e5;
 const sar = v => arN(Math.round(Number(v) || 0)) + " ر.س";
 const ordRpc = (fn, body) => sb("rpc/" + fn, { method:"POST", body: JSON.stringify(Object.assign({ p_key: adminKey() }, body || {})) });
@@ -3095,7 +3095,7 @@ async function openOrders(){
 }
 function ordView(){
   const q = ORD.q.trim().toLowerCase();
-  let v = (ORD.list || []).filter(o => (!ORD.pay || o.pay === ORD.pay) && (!q || [o.customer, o.phone, o.details, o.item].join(" ").toLowerCase().includes(q)));
+  let v = (ORD.list || []).filter(o => (!ORD.pay || o.pay === ORD.pay) && (!q || [o.order_no, o.customer, o.phone, o.details, o.item].join(" ").toLowerCase().includes(q)));
   if (ORD.sort){ const k = ORD.sort, num = k === "price"; v = v.slice().sort((a, b) => ORD.dir * (num ? (Number(a[k]) || 0) - (Number(b[k]) || 0) : String(a[k] || "").localeCompare(String(b[k] || ""), "ar"))); }
   return v;
 }
@@ -3107,14 +3107,14 @@ function ordSums(){
 function ordPerf(){
   const m = new Map();
   (ORD.list || []).forEach(o => { const k = (o.item || "").trim(); if (!k) return;
-    const r = m.get(k) || { n:0, t:0, ord: new Set() }; r.n++; r.t += Number(o.price) || 0; r.ord.add((o.phone || o.customer || o.id) + "|" + String(o.created_at || "").slice(0, 16)); m.set(k, r); });
+    const r = m.get(k) || { n:0, t:0, ord: new Set() }; r.n++; r.t += Number(o.price) || 0; r.ord.add(o.order_no ? "#" + o.order_no : (o.phone || o.customer || o.id) + "|" + String(o.created_at || "").slice(0, 16)); m.set(k, r); });
   const rows = [...m].sort((a, b) => b[1].t - a[1].t);
   return `<h3 class="ohead">أداء المنتجات</h3><div class="owrap"><table class="otab operf"><thead><tr><th>اسم الصنف</th><th>عدد القطع المباعة</th><th>إجمالي المبيعات</th><th>عدد الطلبات</th></tr></thead><tbody>${rows.map(([k, r]) => `<tr><td dir="auto">${esc(k)}</td><td class="n">${arN(r.n)}</td><td class="n">${sar(r.t)}</td><td class="n">${arN(r.ord.size)}</td></tr>`).join("")}</tbody></table></div>`;
 }
 function ordRow(o, now){
   const late = o.created_at && now - Date.parse(o.created_at) > LATE_MS;
   const cell = (k, extra) => `<td><input data-k="${k}" value="${esc(o[k] == null ? "" : o[k])}" ${extra || 'dir="auto"'}></td>`;
-  return `<tr data-id="${esc(o.id)}" class="${late ? "late" : ""}">${cell("customer")}${cell("phone", 'dir="ltr" inputmode="tel"')}${cell("details")}${cell("item")}${cell("price", 'dir="ltr" inputmode="decimal"')}
+  return `<tr data-id="${esc(o.id)}" class="${late ? "late" : ""}">${cell("order_no", 'dir="ltr"')}${cell("customer")}${cell("phone", 'dir="ltr" inputmode="tel"')}${cell("details")}${cell("item")}${cell("price", 'dir="ltr" inputmode="decimal"')}
     <td><select data-k="pay">${PAYS.map(x => `<option ${x === (o.pay || "غير محدد") ? "selected" : ""}>${x}</option>`).join("")}</select></td>
     <td class="odel"><button type="button" data-del="${esc(o.id)}">${ORD.del === o.id ? "تأكيد الحذف" : "حذف"}</button></td></tr>`;
 }
@@ -3163,7 +3163,7 @@ async function ordFlush(id){
   if (!ORD.timers[id]) return; clearTimeout(ORD.timers[id]); delete ORD.timers[id];
   const o = (ORD.list || []).find(x => x.id === id); if (!o) return;
   ORD.saving++; ordStatus();
-  try { await ordRpc("admin_order_save", { p_row: { id: o.id, customer: o.customer, phone: o.phone, details: o.details, item: o.item, price: o.price == null ? "" : String(o.price), pay: o.pay || "غير محدد" } }); ORD.failed = false; }
+  try { await ordRpc("admin_order_save", { p_row: { id: o.id, order_no: o.order_no || "", customer: o.customer, phone: o.phone, details: o.details, item: o.item, price: o.price == null ? "" : String(o.price), pay: o.pay || "غير محدد" } }); ORD.failed = false; }
   catch { ORD.failed = true; ORD.timers[id] = setTimeout(() => ordFlush(id), 5000); }
   ORD.saving--; ordStatus();
 }
