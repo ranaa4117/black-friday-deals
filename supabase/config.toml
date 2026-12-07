@@ -1,0 +1,7 @@
+# Supabase CLI settings used when deploying the Edge Functions of this repository.
+project_id = "qhuerltbkvihmqzsphpv"
+
+# Salla calls /webhook and /callback directly (it has no Supabase login), so the gateway's JWT check is off.
+# The function checks Salla's signature on every event and the Admin passcode key on every admin action itself.
+[functions.salla]
+verify_jwt = false

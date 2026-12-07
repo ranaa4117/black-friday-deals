@@ -1,0 +1,40 @@
+# Deploys the "salla" Edge Function (Salla orders: connect, webhooks, import) to Supabase.
+# Runs ONLY when started by hand (Actions → "Deploy Salla backend" → Run workflow). It is not scheduled.
+# Needs these repository secrets (Settings → Secrets and variables → Actions):
+#   SUPABASE_ACCESS_TOKEN  — from supabase.com → Account → Access Tokens
+#   SALLA_CLIENT_ID, SALLA_CLIENT_SECRET, SALLA_WEBHOOK_SECRET — from the Salla Partners Portal (optional here:
+#   they can also be typed directly in Supabase → Edge Functions → Secrets)
+name: Deploy Salla backend
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: qhuerltbkvihmqzsphpv
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Save the Salla app keys in Supabase (only the ones provided)
+        env:
+          SALLA_CLIENT_ID: ${{ secrets.SALLA_CLIENT_ID }}
+          SALLA_CLIENT_SECRET: ${{ secrets.SALLA_CLIENT_SECRET }}
+          SALLA_WEBHOOK_SECRET: ${{ secrets.SALLA_WEBHOOK_SECRET }}
+        run: |
+          args=()
+          [ -n "$SALLA_CLIENT_ID" ] && args+=("SALLA_CLIENT_ID=$SALLA_CLIENT_ID")
+          [ -n "$SALLA_CLIENT_SECRET" ] && args+=("SALLA_CLIENT_SECRET=$SALLA_CLIENT_SECRET")
+          [ -n "$SALLA_WEBHOOK_SECRET" ] && args+=("SALLA_WEBHOOK_SECRET=$SALLA_WEBHOOK_SECRET")
+          if [ ${#args[@]} -gt 0 ]; then supabase secrets set --project-ref "$PROJECT_REF" "${args[@]}"; else echo "No Salla keys in GitHub secrets — using the ones saved in Supabase."; fi
+      - name: Deploy the function
+        run: supabase functions deploy salla --project-ref "$PROJECT_REF" --no-verify-jwt
+      - name: Check it answers
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "https://$PROJECT_REF.supabase.co/functions/v1/salla/admin" -H 'Content-Type: application/json' -d '{"key":"","action":"status"}')
+          echo "admin endpoint answered $code (401 = deployed and protected)"
+          [ "$code" = "401" ]

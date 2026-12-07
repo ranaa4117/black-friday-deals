@@ -627,7 +627,7 @@ const PASS_HASH = "d6f7961e955b42afb04e910ef174ce7b82af4efe180a05605bc68aee28cad
 const REPO = "ranaa4117/black-friday-deals";
 const WORKFLOW = "self-portrait-update.yml";
 const LS = "sp-edit-v1";
-const APP_VERSION = "62";
+const APP_VERSION = "63";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
@@ -1799,8 +1799,8 @@ function wireStats(){
 }
 
 /* ---------- admin: one page per job, with a sidebar ---------- */
-const ADMIN_PAGES = [["admin","الرئيسية","Dashboard"],["stats","الإحصائيات","Analytics"],["admin-products","المنتجات","Products"],["admin-brands","البراندات","Brands"],["admin-problems","المشاكل والحلول","Problems & Fixes"],["admin-updates","سجل التحديثات","Website Updates"],["admin-monitor","المراقبة والتحقق","Monitoring & Verification"],["admin-makeup","المكياج","Makeup"],["admin-snap","تصاميم السناب","Snapchat Promotions"],["admin-settings","الإعدادات","Settings"]];
-const ADMIN_DESC = { admin:"ملخص سريع لما يحتاج انتباهك. اضغطي على أي بطاقة لفتح التفاصيل.", stats:"", "admin-products":"كل المنتجات: السعر، حالة الخصم، ورابط القطعة في المتجر الأصلي.", "admin-brands":"كل ماركة: حالتها، عدد منتجاتها، أقسامها، مصدرها، ومبلغ الإضافة في سعرها.", "admin-problems":"كل مشكلة في الموقع أو الماركات: ماذا حدث، سببها، كيف حُلّت، وكيف تم التحقق.", "admin-updates":"ما تغيّر فعلاً في الموقع وبياناته في كل تحديث.", "admin-snap":"صور ستوري سناب (1080 × 1920) لبجامات Victoria's Secret المخفّضة، بنفس أسعار الموقع. تتحدّث تلقائياً عند تغيّر أي سعر أو خصم.", "admin-monitor":"حالة المراقبة التلقائية للأسعار والخصومات، وما يحتاج تحققاً.", "admin-makeup":"عروض سيفورا وتخفيضات المكياج ومجموعات الهدايا: ما قُرئ ومتى، الحملات النشطة والمنتهية، الشروط، وما ينقصه سعر.", "admin-settings":"سعر الصرف، المزامنة والنشر، النسخ الاحتياطي، وطريقة العرض." };
+const ADMIN_PAGES = [["admin","الرئيسية","Dashboard"],["stats","الإحصائيات","Analytics"],["admin-products","المنتجات","Products"],["admin-brands","البراندات","Brands"],["admin-problems","المشاكل والحلول","Problems & Fixes"],["admin-salla","طلبات سلة","Salla Orders"],["admin-updates","سجل التحديثات","Website Updates"],["admin-monitor","المراقبة والتحقق","Monitoring & Verification"],["admin-makeup","المكياج","Makeup"],["admin-snap","تصاميم السناب","Snapchat Promotions"],["admin-settings","الإعدادات","Settings"]];
+const ADMIN_DESC = { admin:"ملخص سريع لما يحتاج انتباهك. اضغطي على أي بطاقة لفتح التفاصيل.", stats:"", "admin-products":"كل المنتجات: السعر، حالة الخصم، ورابط القطعة في المتجر الأصلي.", "admin-brands":"كل ماركة: حالتها، عدد منتجاتها، أقسامها، مصدرها، ومبلغ الإضافة في سعرها.", "admin-problems":"كل مشكلة في الموقع أو الماركات: ماذا حدث، سببها، كيف حُلّت، وكيف تم التحقق.", "admin-updates":"ما تغيّر فعلاً في الموقع وبياناته في كل تحديث.", "admin-snap":"صور ستوري سناب (1080 × 1920) لبجامات Victoria's Secret المخفّضة، بنفس أسعار الموقع. تتحدّث تلقائياً عند تغيّر أي سعر أو خصم.", "admin-monitor":"حالة المراقبة التلقائية للأسعار والخصومات، وما يحتاج تحققاً.", "admin-makeup":"عروض سيفورا وتخفيضات المكياج ومجموعات الهدايا: ما قُرئ ومتى، الحملات النشطة والمنتهية، الشروط، وما ينقصه سعر.", "admin-salla":"طلبات متجرك في سلة: الاستيراد الأول لآخر شهرين، التحديثات التلقائية من سلة، الفلاتر، والتصدير إلى Excel. للمسؤولة فقط.", "admin-settings":"سعر الصرف، المزامنة والنشر، النسخ الاحتياطي، وطريقة العرض." };
 const isAdminRoute = r => r === "admin" || r === "stats" || r.startsWith("admin-");
 function adminShell(page, body){
   const cur = ADMIN_PAGES.find(x => x[0] === page) || ADMIN_PAGES[0], open = FIXL.list ? FIXL.list.filter(x => fixSt(x) !== "resolved").length : 0;
@@ -1978,7 +1978,9 @@ function viewAdmin(all, page){
   <style>.adm [data-pg]:not([data-pg="${page}"]){display:none!important}</style>
   <section class="panel" data-pg="admin"><div class="fields" style="max-width:none" id="dashBox"><p class="small">جارٍ التحميل…</p></div></section>
 
-  <section class="panel" data-pg="admin-problems"><div class="fields" style="max-width:none" id="pbBox"><p class="small">جارٍ التحميل…</p></div></section>
+  <section class="panel" data-pg="admin-salla"><div class="fields" style="max-width:none" id="slBox"><p class="small">جارٍ التحميل…</p></div></section>
+
+  <section class="panel" data-pg="admin-problems"><div class="fields" style="max-width:none"><div id="slPbMini"></div><div id="pbBox"><p class="small">جارٍ التحميل…</p></div></div></section>
   <section class="panel" data-pg="old-fixes" hidden><div><h3>المشاكل والحلول</h3><p class="why">كل مشكلة في الموقع أو الماركات في مكان واحد، الأحدث أولاً: المشكلة، حالتها، وكيف حُلّت. لا تُعلَّم «تم الحل» إلا بعد التحقق.</p></div>
     <div class="fields" id="fixBox"><p class="small">جارٍ التحميل…</p></div></section>
 
@@ -3078,6 +3080,7 @@ function wireAdmin(list){
   J("intake.json", { jobs:[] }).then(a => { IT.db = a; if (!IT.job && IT.pending) IT.job = IT.pending.id; drawIntake(); });
   drawBrands(list); drawMonitor(list); drawDash(list); loadDash();
   if (routeOf() === "admin-makeup") ensureMK().then(drawMakeupAdmin);
+  sallaInit(routeOf());
   editList(list); $("#aQ").oninput = () => editList(products());
   $("#aCosts").onclick = () => { SHOWCOSTS = !SHOWCOSTS; render(); toast(SHOWCOSTS ? "تظهر تكاليفك الآن في كل الصفحات، لك وحدك." : "تم إخفاء التكاليف."); };
   $("#aLeave").onclick = () => { store.set("sp-unlock", ""); OWNER = false; SHOWCOSTS = false; location.hash = "#home"; render(); loadData(false); toast("أنتِ الآن تشاهدين الموقع كعميلة. للعودة افتحي ‎#admin‎"); };
@@ -3099,6 +3102,238 @@ function wireAdmin(list){
   $("#ghSave").onclick = () => { GH = { token: $("#ghTok").value.trim(), sync: $("#ghSync").checked }; store.set("sp-gh", JSON.stringify(GH)); toast(GH.sync && GH.token ? "المزامنة مفعّلة، جارٍ النشر…" : "تم حفظ إعدادات المزامنة."); if (GH.sync && GH.token) pushSync(); render(); };
   $("#bCopy").onclick = async () => { const txt = JSON.stringify(S); try { await navigator.clipboard.writeText(txt); toast("تم نسخ النسخة الاحتياطية. احفظيها في مكان آمن."); } catch { textDialog("نسختك الاحتياطية", txt); } };
   $("#bImport").onclick = () => textDialog("استيراد نسخة احتياطية", "", txt => { try { const d = JSON.parse(txt); if (!d || typeof d !== "object" || !("fav" in d)) throw 0; S = Object.assign(defaults(), d); S.settings = Object.assign(defaults().settings, d.settings || {}); save(); $("#dlg").close(); render(); toast("تم استيراد النسخة الاحتياطية."); } catch { $("#tErr").textContent = "هذا ليس نسخة احتياطية من هذا الموقع. الصقي النص كاملاً."; } }, "استيراد");
+}
+
+/* ======================= Salla orders — طلبات سلة (admin only) =======================
+   Orders are read from Salla (read-only) by the "salla" Supabase Edge Function and kept up to date by Salla's own
+   events (webhooks). This page never polls Salla: it reads the saved orders through admin-only database functions
+   (they need the Admin passcode key) and refreshes when the server announces a change (Supabase Realtime). */
+const SALLA_FN = SB_URL + "/functions/v1/salla";
+const SALLA_EVENTS = [["order.created","طلب جديد"],["order.updated","تعديل الطلب"],["order.status.updated","تغيّر حالة الطلب"],["order.payment.updated","تغيّر حالة الدفع"],["order.products.updated","تغيّر المنتجات"],["order.total.price.updated","تغيّر المبلغ"],["order.shipping.address.updated","تغيّر عنوان الشحن"],["order.cancelled","إلغاء الطلب"],["order.refunded","استرجاع المبلغ"],["order.deleted","حذف الطلب"],["order.shipment.created","إنشاء الشحنة"]];
+const PAY_AR = { paid:"مدفوع", pending:"بانتظار الدفع", cod:"الدفع عند الاستلام", refunded:"مسترجع", cancelled:"ملغي", unknown:"غير معروف" };
+const ACT_AR = { imported:"استيراد", created:"طلب جديد", updated:"تحديث", no_change:"حدث بدون تغيير", deleted:"حُذف في سلة", connected:"ربط سلة", disconnected:"فصل سلة", import_started:"بدء الاستيراد الأول", import_finished:"انتهاء الاستيراد", sync_started:"مزامنة يدوية" };
+const SRC_AR = { import:"الاستيراد الأول", webhook:"إشعار من سلة", manual:"مزامنة يدوية", admin:"الإدارة" };
+const ymdRiyadh = d => new Intl.DateTimeFormat("en-CA", { timeZone:"Asia/Riyadh", year:"numeric", month:"2-digit", day:"2-digit" }).format(d);
+/* today minus two calendar months, Saudi date (31 Dec → 31 Oct; 30 Apr → 28/29 Feb) */
+const minus2Months = ymd => { const [y, m, d] = ymd.split("-").map(Number), f = new Date(Date.UTC(y, m - 3, 1)), last = new Date(Date.UTC(f.getUTCFullYear(), f.getUTCMonth() + 1, 0)).getUTCDate(); return new Date(Date.UTC(f.getUTCFullYear(), f.getUTCMonth(), Math.min(d, last))).toISOString().slice(0, 10); };
+const slDefault = () => { const to = ymdRiyadh(new Date()); return { from: minus2Months(to), to }; };
+const SL = Object.assign({ status:"", pay:"", ov:null, act:null, orders:null, err:"", loading:false, busy:"", ws:null, wsOk:false, showAll:false, confirmOff:false, cfg:null }, slDefault());
+const slMoney = (n, c) => n == null ? "—" : Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + (c === "SAR" || !c ? "ر.س" : esc(c));
+const slWhen = iso => iso ? new Date(iso).toLocaleString("ar-SA-u-nu-latn", { timeZone:"Asia/Riyadh", day:"numeric", month:"short", year:"numeric", hour:"numeric", minute:"2-digit" }) : "—";
+const slErr = m => /42501|401|not authorized/i.test(m) ? "رمز الدخول غير مقبول. اخرجي من الإدارة وادخلي بكلمة السر مرة أخرى."
+  : /404|PGRST202|PGRST205|does not exist/i.test(m) ? "قاعدة بيانات طلبات سلة غير جاهزة بعد — شغّلي ملف supabase/salla.sql في Supabase (خطوة واحدة، انظري دليل الإعداد)."
+  : /Failed to fetch|NetworkError|Load failed/i.test(m) ? "لم يصل المتصفح إلى الخادم. تأكدي من الإنترنت وحاولي مرة أخرى." : "تعذّر تحميل طلبات سلة. حاولي مرة أخرى.";
+async function slAdmin(action, extra = {}){
+  const r = await fetch(SALLA_FN + "/admin", { method:"POST", headers:{ "Content-Type":"application/json", apikey: SB_KEY }, body: JSON.stringify(Object.assign({ key: adminKey(), action }, extra)) });
+  let j = null; try { j = await r.json(); } catch {}
+  if (!r.ok) throw new Error((j && j.error) || ("function " + r.status));
+  return j;
+}
+const slArgs = () => ({ p_key: adminKey(), p_from: SL.from, p_to: SL.to, p_status: SL.status || null, p_pay: SL.pay || null });
+async function slLoad(quiet){
+  if (!adminKey()){ SL.err = "افتحي «الإحصائيات» مرة واحدة على هذا الجهاز أو ادخلي بكلمة السر مرة أخرى."; return slDraw(); }
+  SL.loading = !quiet; if (!quiet) slDraw();
+  try {
+    const [ov, act] = await Promise.all([sb("rpc/salla_admin_overview", { method:"POST", body: JSON.stringify(slArgs()) }), sb("rpc/salla_admin_activity", { method:"POST", body: JSON.stringify({ p_key: adminKey(), p_limit: 100 }) })]);
+    SL.ov = ov; SL.act = act; SL.err = "";
+    if (SL.showAll) SL.orders = await sb("rpc/salla_admin_orders", { method:"POST", body: JSON.stringify(Object.assign(slArgs(), { p_with_items: false })) });
+  } catch (e){ SL.err = slErr(String(e.message)); SL.errDetail = String(e.message); }
+  SL.loading = false; slDraw(); slMini();
+  if (!SL.cfg) slAdmin("status").then(c => { SL.cfg = c; slDraw(); }).catch(() => { SL.cfg = { down: true }; slDraw(); });
+}
+/* live refresh: the server sends a tiny "changed" message (no order or customer data) when an event is saved */
+function slLive(){
+  if (SL.ws && SL.ws.readyState <= 1) return;
+  try {
+    const ws = new WebSocket(SB_URL.replace(/^http/, "ws") + "/realtime/v1/websocket?apikey=" + encodeURIComponent(SB_KEY) + "&vsn=1.0.0");
+    let ref = 1, hb = null, deb = null;
+    ws.onopen = () => { ws.send(JSON.stringify({ topic:"realtime:salla-orders", event:"phx_join", payload:{ config:{ broadcast:{ self:false, ack:false }, presence:{ key:"" }, private:false } }, ref: String(ref++) }));
+      hb = setInterval(() => ws.readyState === 1 && ws.send(JSON.stringify({ topic:"phoenix", event:"heartbeat", payload:{}, ref: String(ref++) })), 25000); };
+    ws.onmessage = m => { let d; try { d = JSON.parse(m.data); } catch { return; }
+      if (d.event === "phx_reply" && d.topic === "realtime:salla-orders"){ SL.wsOk = d.payload && d.payload.status === "ok"; slDraw(); }
+      if (d.event === "broadcast" && d.payload && d.payload.event === "changed"){ clearTimeout(deb); deb = setTimeout(() => { if (routeOf() === "admin-salla"){ slLoad(true); toast("وصل تحديث جديد من سلة."); } }, 800); } };
+    ws.onclose = () => { clearInterval(hb); SL.wsOk = false; SL.ws = null; if (routeOf() === "admin-salla") setTimeout(slLive, 5000); };
+    SL.ws = ws;
+  } catch { SL.wsOk = false; }
+}
+window.addEventListener("hashchange", () => { if (routeOf() !== "admin-salla" && SL.ws){ const w = SL.ws; SL.ws = null; w.onclose = null; w.close(); SL.wsOk = false; } });
+window.addEventListener("focus", () => { if (routeOf() === "admin-salla" && OWNER) slLoad(true); });
+
+function slDraw(){
+  const box = $("#slBox"); if (!box) return;
+  const o = SL.ov, c = o && o.conn || {}, imp = c.import || {}, cfg = SL.cfg || {};
+  const connected = c.status === "connected" && c.has_token, st = { connected:["متصلة","ok"], error:["تحتاج إعادة ربط","bad"], disconnected:["غير مربوطة","bad"] }[connected ? "connected" : c.status || "disconnected"] || ["—",""];
+  const statuses = (o && o.all_statuses || []).filter(x => x.slug);
+  const dflt = slDefault(), isDefault = SL.from === dflt.from && SL.to === dflt.to;
+  const evMap = o && o.events || {};
+  const impLine = imp.running ? `<p class="small">⏳ ${imp.kind === "initial" ? "الاستيراد الأول" : "المزامنة"} جارية: ${imp.phase === "list" ? "قراءة صفحات الطلبات من سلة (صفحة " + arN(imp.page) + (imp.total_pages ? " من " + arN(imp.total_pages) : "") + ")" : "قراءة تفاصيل الطلبات " + arN(imp.done) + " من " + arN(imp.listed)}. الفترة: ${esc(imp.from)} ← ${esc(imp.to)}.</p>`
+    : imp.finished_at ? `<p class="small">آخر ${imp.kind === "initial" ? "استيراد أول" : "مزامنة يدوية"}: ${slWhen(imp.finished_at)} — ${arN(imp.listed)} طلب في الفترة ${esc(imp.from)} ← ${esc(imp.to)} (${arN(imp.added)} جديد، ${arN(imp.updated)} تحدّث${imp.failed ? "، " + arN(imp.failed) + " تعذّر" : ""}).${imp.error ? ' <span class="warnline">توقّف قبل أن يكتمل — اضغطي «مزامنة الآن».</span>' : ""}</p>` : "";
+  const setup = cfg.down ? `<p class="warnline">خدمة سلة على الخادم غير منشورة بعد (Edge Function «salla»). اتبعي دليل الإعداد: supabase/SALLA_SETUP.md</p>`
+    : cfg.configured && !cfg.configured.client ? `<p class="warnline">مفاتيح تطبيق سلة (SALLA_CLIENT_ID و SALLA_CLIENT_SECRET) غير مضافة في Supabase بعد.</p>`
+    : cfg.configured && !cfg.configured.webhook ? `<p class="warnline">المفتاح السري لإشعارات سلة (SALLA_WEBHOOK_SECRET) غير مضاف في Supabase — لن تصل التحديثات التلقائية.</p>` : "";
+  const latest = (o && o.latest || []);
+  const rowsOf = list => list.map(x => `<tr${x.deleted ? ' class="muted"' : ""}><td dir="ltr">${esc(x.ref || x.id)}</td><td>${slWhen(x.at)}</td><td dir="auto">${esc(typeof x.customer === "object" && x.customer ? x.customer.name : x.customer) || "—"}</td><td>${esc(x.status || "—")}${x.deleted ? " (حُذف في سلة)" : ""}</td><td>${PAY_AR[x.pay] || esc(x.pay || "—")}</td><td dir="ltr">${slMoney(x.total, x.cur)}</td></tr>`).join("");
+  const ordersTable = list => list.length ? `<div class="table-wrap"><table class="compare"><thead><tr><th>رقم الطلب</th><th>التاريخ</th><th>العميل</th><th>الحالة</th><th>الدفع</th><th>الإجمالي</th></tr></thead><tbody>${rowsOf(list)}</tbody></table></div>` : '<p class="small">لا توجد طلبات بهذه الفلاتر.</p>';
+  const probs = (SL.act && SL.act.problems || []), open = probs.filter(p => !p.resolved_at), failedEv = (SL.act && SL.act.events || []).filter(e => e.status === "failed");
+  const logRows = (SL.act && SL.act.log || []).slice(0, 60).map(l => { const d = l.details || {}, chg = d.changes ? Object.entries(d.changes).map(([k, v]) => k === "status" ? `الحالة: ${esc(v[0] || "—")} ← ${esc(v[1] || "—")}` : k === "payment" ? `الدفع: ${esc(PAY_AR[v[0]] || v[0] || "—")} ← ${esc(PAY_AR[v[1]] || v[1] || "—")}` : k === "total" ? `المبلغ: ${esc(v[0])} ← ${esc(v[1])}` : "تفاصيل الشحن").join("، ") : "";
+    return `<tr><td>${slWhen(l.at)}</td><td>${ACT_AR[l.action] || esc(l.action)}</td><td dir="ltr">${esc(d.ref || l.order_id || "")}</td><td>${SRC_AR[l.source] || esc(l.source || "")}${l.event ? ` <span class="small" dir="ltr">${esc(l.event)}</span>` : ""}</td><td>${chg || (d.status ? esc(d.status) : "") || (l.action === "import_finished" ? `${arN(d.listed)} طلب، ${arN(d.added)} جديد` : "")}</td></tr>`; }).join("");
+  box.innerHTML = `<div class="sl" dir="rtl" lang="ar">
+  <h3 style="margin:0 0 6px"><span dir="ltr">Salla Orders</span> — طلبات سلة</h3>
+  <p class="small">طلبات متجرك في سلة (قراءة فقط — لا يمكن لهذا الموقع تعديل أو إلغاء أو حذف أي طلب في سلة). تُستورد طلبات آخر شهرين مرة واحدة عند الربط، ثم تتحدّث تلقائياً كلما أرسلت سلة إشعاراً بطلب جديد أو تغيير. لا يوجد أي فحص مجدول.</p>
+  ${SL.err ? `<p class="warnline">${SL.err}</p>` : ""}${setup}
+  <section style="margin-top:14px"><h4>الاتصال والإشعارات</h4>
+    <div class="dash">
+      ${dCard("حالة الربط بسلة", `<span style="color:${st[1] === "ok" ? "#1e7a46" : "var(--red)"}">${st[0]}</span>`, connected ? esc(c.store || "") + (c.connected_at ? " · منذ " + slWhen(c.connected_at) : "") : c.disconnected_at ? "فُصلت " + slWhen(c.disconnected_at) : "اضغطي «ربط سلة»")}
+      ${dCard("آخر إشعار ناجح من سلة", o && o.last_event ? slWhen(o.last_event.at) : "—", o && o.last_event ? `<span dir="ltr">${esc(o.last_event.event)}</span>` : "لم يصل أي إشعار بعد")}
+      ${dCard("التحديث المباشر لهذه الصفحة", SL.wsOk ? "يعمل" : "متوقف", SL.wsOk ? "تتحدّث الصفحة فور وصول إشعار" : "اضغطي «تحديث» لعرض آخر البيانات")}
+      ${dCard("إشعارات فشلت", arN(o && o.failed_events), (o && o.failed_events) ? "انظري «المشاكل والحلول» أدناه" : "لا يوجد")}
+    </div>
+    ${impLine}
+    <div class="row" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0">
+      ${connected ? `<button class="btn" id="slSync" ${SL.busy || imp.running ? "disabled" : ""}>${SL.busy === "sync" ? "جارٍ البدء…" : "مزامنة الآن"}</button>
+        ${SL.confirmOff ? `<button class="btn" id="slOffYes">نعم، افصلي سلة</button><button class="btn quiet" id="slOffNo">إلغاء</button>` : `<button class="btn quiet" id="slOff" ${SL.busy ? "disabled" : ""}>فصل سلة</button>`}`
+        : `<button class="btn" id="slOn" ${SL.busy ? "disabled" : ""}>${SL.busy === "connect" ? "جارٍ الفتح…" : "ربط سلة"}</button>`}
+      <button class="btn quiet" id="slReload">تحديث الصفحة</button>
+    </div>
+    <p class="small">«مزامنة الآن» تعيد قراءة كل طلبات آخر شهرين من سلة يدوياً — للاستخدام عند الحاجة فقط (مثلاً بعد انقطاع). «فصل سلة» يحذف مفاتيح الدخول من الخادم ويوقف التحديثات، وتبقى الطلبات المحفوظة كما هي. لإيقاف الإشعارات تماماً احذفي التطبيق من متجرك في سلة.</p>
+    <details style="margin-top:8px"><summary>الإشعارات المطلوبة من سلة وآخر وصول لكل منها</summary>
+      <div class="table-wrap"><table class="compare"><thead><tr><th>الحدث</th><th>المعنى</th><th>آخر وصول</th><th>العدد</th></tr></thead><tbody>
+      ${SALLA_EVENTS.map(([k, ar]) => { const e = evMap[k]; return `<tr><td dir="ltr">${k}</td><td>${ar}</td><td>${e ? slWhen(e.last) : '<span class="small">لم يصل بعد</span>'}</td><td>${e ? arN(e.n) : "0"}</td></tr>`; }).join("")}
+      </tbody></table></div>
+      <p class="small">«لم يصل بعد» طبيعي إذا لم يحدث ذلك النوع من التغيير بعد. إذا حدث تغيير في سلة ولم يظهر هنا، تأكدي أن الحدث مفعّل في بوابة شركاء سلة (Webhooks) لنفس رابط الإشعارات${cfg.webhook_url ? `: <span dir="ltr">${esc(cfg.webhook_url)}</span>` : ""}. كل هذه الأحداث تدعمها سلة؛ وإذا لم تدعم سلة حدثاً ما، يظهر هنا كقيد ولا يُستبدل بأي فحص مجدول.</p>
+    </details>
+  </section>
+
+  <section style="margin-top:18px"><h4>الفلاتر</h4>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end">
+      <label>من <input type="date" id="slFrom" value="${esc(SL.from)}"></label>
+      <label>إلى <input type="date" id="slTo" value="${esc(SL.to)}"></label>
+      <label>الحالة <select id="slStatus"><option value="">كل الحالات</option>${statuses.map(s => `<option value="${esc(s.slug)}" ${SL.status === s.slug ? "selected" : ""}>${esc(s.name || s.slug)}</option>`).join("")}</select></label>
+      <label>الدفع <select id="slPay"><option value="">كل حالات الدفع</option>${Object.entries(PAY_AR).map(([k, v]) => `<option value="${k}" ${SL.pay === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+      ${isDefault && !SL.status && !SL.pay ? "" : '<button class="btn quiet" id="slReset">آخر شهرين (الافتراضي)</button>'}
+      <button class="btn" id="slXlsx" ${SL.busy ? "disabled" : ""}>${SL.busy === "xlsx" ? "جارٍ التجهيز…" : "تصدير Excel"}</button>
+    </div>
+    <p class="small">${isDefault ? "الفترة الافتراضية: من اليوم إلى قبل شهرين ميلاديين، بتوقيت السعودية." : "فترة مخصّصة."} التصدير يتبع نفس الفترة والفلاتر.</p>
+  </section>
+
+  ${SL.loading && !o ? '<p class="small">جارٍ التحميل…</p>' : o ? `
+  <section style="margin-top:14px"><div class="dash">
+    ${dCard("كل الطلبات في الفترة", arN(o.total_orders), esc(SL.from) + " ← " + esc(SL.to))}
+    ${dCard("طلبات جديدة", arN(o.new_24h), "آخر ٢٤ ساعة")}
+    ${dCard("قيمة الطلبات", slMoney(o.value, o.currency), "بدون الملغية والمسترجعة · الكل: " + slMoney(o.value_all, o.currency))}
+    ${dCard("آخر طلب وصل", latest[0] ? slWhen(latest[0].at) : "—", latest[0] ? "رقم " + esc(latest[0].ref || latest[0].id) : "")}
+  </div></section>
+  <section style="margin-top:8px"><div class="dash3">
+    <div class="dlist"><h4>الطلبات حسب الحالة</h4>${(o.by_status || []).length ? o.by_status.map(s => `<p><span>${esc(s.name || s.slug || "—")}</span><b>${arN(s.n)}</b></p>`).join("") : '<p class="small">لا بيانات</p>'}</div>
+    <div class="dlist"><h4>حسب حالة الدفع</h4>${(o.by_payment || []).length ? o.by_payment.map(s => `<p><span>${PAY_AR[s.k] || esc(s.k || "—")}</span><b>${arN(s.n)}</b></p>`).join("") : '<p class="small">لا بيانات</p>'}</div>
+  </div><p class="small">حالة الدفع مأخوذة من بيانات الطلب في سلة (الحالة وطريقة الدفع وانتظار الدفع).</p></section>
+  <section style="margin-top:14px"><h4>آخر الطلبات الواردة</h4>${ordersTable(latest)}
+    <button class="btn quiet" id="slAll" style="margin-top:8px">${SL.showAll ? "إخفاء كل الطلبات" : "عرض كل طلبات الفترة"}</button>
+    ${SL.showAll ? (SL.orders ? `<div style="margin-top:10px">${ordersTable(SL.orders.map(x => Object.assign({}, x, { customer: x.customer && x.customer.name })))}</div>` : '<p class="small">جارٍ التحميل…</p>') : ""}
+  </section>` : ""}
+
+  <section style="margin-top:18px"><h4>المشاكل والحلول — سلة</h4>
+    ${open.length ? open.map(p => `<div style="display:flex;justify-content:space-between;gap:12px;align-items:start;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px"><span>${esc(p.message)}<br><span class="small">${slWhen(p.last_at)}${p.n > 1 ? " · تكرر " + arN(p.n) + " مرات" : ""}${p.details ? ` · <span dir="ltr">${esc(String(p.details).slice(0, 160))}</span>` : ""}</span></span><span style="display:flex;gap:6px">${p.event_id ? `<button class="btn quiet" data-slretry="${p.event_id}">إعادة المحاولة</button>` : ""}<button class="btn quiet" data-slres="${p.id}">تم الحل</button></span></div>`).join("") : '<p class="small">لا توجد مشاكل مفتوحة في طلبات سلة.</p>'}
+    ${failedEv.length ? `<p class="small" style="margin-top:6px">إشعارات فشلت (تُعاد تلقائياً من سلة حتى ٣ مرات): ${failedEv.map(e => `<button class="chip" data-slretry="${e.id}"><span dir="ltr">${esc(e.event)}</span> ${e.order ? "#" + esc(e.order) : ""} — إعادة</button>`).join(" ")}</p>` : ""}
+    ${probs.length > open.length ? `<details><summary>مشاكل محلولة (${arN(probs.length - open.length)})</summary>${probs.filter(p => p.resolved_at).slice(0, 30).map(p => `<p class="small">✓ ${esc(p.message)} — حُلّت ${slWhen(p.resolved_at)}</p>`).join("")}</details>` : ""}
+  </section>
+
+  <section style="margin-top:18px"><h4>سجل نشاط الطلبات</h4>
+    ${logRows ? `<div class="table-wrap"><table class="compare"><thead><tr><th>الوقت</th><th>ماذا حدث</th><th>الطلب</th><th>المصدر</th><th>التفاصيل</th></tr></thead><tbody>${logRows}</tbody></table></div>` : '<p class="small">لا يوجد نشاط بعد.</p>'}
+  </section></div>`;
+  const on = (id, f) => { const el = $("#" + id); if (el) el.onclick = f; };
+  on("slReload", () => slLoad());
+  on("slOn", async () => { SL.busy = "connect"; slDraw(); try { const r = await slAdmin("connect"); location.href = r.url; } catch (e){ SL.busy = ""; slDraw(); toast(/missing_app_keys/.test(e.message) ? "أضيفي مفاتيح تطبيق سلة في Supabase أولاً (انظري دليل الإعداد)." : "تعذّر فتح صفحة الربط: " + e.message); } });
+  on("slOff", () => { SL.confirmOff = true; slDraw(); });
+  on("slOffNo", () => { SL.confirmOff = false; slDraw(); });
+  on("slOffYes", async () => { SL.confirmOff = false; SL.busy = "off"; slDraw(); try { await slAdmin("disconnect"); toast("فُصلت سلة. الطلبات المحفوظة باقية."); } catch (e){ toast("تعذّر الفصل: " + e.message); } SL.busy = ""; slLoad(); });
+  on("slSync", async () => { SL.busy = "sync"; slDraw(); try { const r = await slAdmin("sync"); toast(r.busy ? "هناك مزامنة جارية الآن." : "بدأت المزامنة. تتحدّث الصفحة عند انتهائها."); } catch (e){ toast(/not_connected/.test(e.message) ? "سلة غير مربوطة." : "تعذّر بدء المزامنة: " + e.message); } SL.busy = ""; slLoad(true); });
+  on("slAll", async () => { SL.showAll = !SL.showAll; SL.orders = null; slDraw(); if (SL.showAll) slLoad(true); });
+  on("slReset", () => { Object.assign(SL, slDefault(), { status:"", pay:"" }); slLoad(); });
+  on("slXlsx", slExport);
+  const setF = () => { const f = $("#slFrom").value, t = $("#slTo").value; if (!f || !t || f > t) return toast("اختاري تاريخ بداية قبل تاريخ النهاية."); SL.from = f; SL.to = t; SL.status = $("#slStatus").value; SL.pay = $("#slPay").value; SL.orders = null; slLoad(); };
+  ["slFrom","slTo","slStatus","slPay"].forEach(id => { const el = $("#" + id); if (el) el.onchange = setF; });
+  box.querySelectorAll("[data-slres]").forEach(b => b.onclick = async () => { try { await sb("rpc/salla_admin_resolve", { method:"POST", body: JSON.stringify({ p_key: adminKey(), p_id: Number(b.dataset.slres) }) }); slLoad(true); } catch (e){ toast(slErr(e.message)); } });
+  box.querySelectorAll("[data-slretry]").forEach(b => b.onclick = async () => { b.disabled = true; try { const r = await slAdmin("retry", { event: Number(b.dataset.slretry) }); toast(r.ok ? "تمت معالجة الإشعار بنجاح." : "ما زال يفشل: " + (r.error || "")); } catch (e){ toast("تعذّرت إعادة المحاولة: " + e.message); } slLoad(true); });
+}
+/* small Salla box on the main Problems & Fixes page */
+function slMini(){
+  const box = $("#slPbMini"); if (!box) return;
+  const n = SL.act ? (SL.act.problems || []).filter(p => !p.resolved_at).length : null;
+  box.innerHTML = n == null ? "" : `<p class="small" style="margin-bottom:10px">طلبات سلة: ${n ? `<a href="#admin-salla">${arN(n)} مشكلة مفتوحة — افتحي «طلبات سلة»</a>` : "لا توجد مشاكل مفتوحة."}</p>`;
+}
+function sallaInit(route){
+  const q = new URLSearchParams(location.search), s = q.get("salla");
+  if (s){ q.delete("salla"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
+    toast({ connected:"تم ربط سلة. بدأ استيراد طلبات آخر شهرين.", cancelled:"أُلغي ربط سلة.", expired:"انتهت صلاحية رابط الربط. اضغطي «ربط سلة» مرة أخرى.", error:"لم يكتمل ربط سلة — انظري «المشاكل والحلول»." }[s] || ""); }
+  if (route === "admin-salla"){ slDraw(); slLoad(!!SL.ov); slLive(); }
+  else if (route === "admin-problems" && adminKey()) sb("rpc/salla_admin_activity", { method:"POST", body: JSON.stringify({ p_key: adminKey(), p_limit: 1 }) }).then(a => { SL.act = a; slMini(); }).catch(() => {});
+}
+
+/* ---------- Excel export (.xlsx built in the browser; nothing is uploaded anywhere) ---------- */
+function xlsxBlob(sheets){
+  const x = s => String(s ?? "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+  const col = i => { let s = ""; i++; while (i){ const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+  const cell = (v, r, c, head) => { const ref = col(c) + (r + 1), st = head ? ' s="1"' : "";
+    if (v == null || v === "") return `<c r="${ref}"${st}/>`;
+    if (typeof v === "number" && isFinite(v)) return `<c r="${ref}"${st}><v>${v}</v></c>`;
+    return `<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${x(v)}</t></is></c>`; };
+  const sheetXml = sh => { const w = sh.rows[0] ? sh.rows[0].map((h, i) => Math.min(60, Math.max(10, ...sh.rows.slice(0, 300).map(r => String(r[i] ?? "").length + 2)))) : [];
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0">${sh.freeze ? '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>' : ""}</sheetView></sheetViews>${w.length ? `<cols>${w.map((n, i) => `<col min="${i + 1}" max="${i + 1}" width="${n}" customWidth="1"/>`).join("")}</cols>` : ""}<sheetData>${sh.rows.map((r, ri) => `<row r="${ri + 1}">${r.map((v, ci) => cell(v, ri, ci, sh.freeze ? ri === 0 : sh.bold && sh.bold.includes(ri))).join("")}</row>`).join("")}</sheetData></worksheet>`; };
+  const T = (name, s) => ({ name, blob: new Blob([s], { type:"application/xml" }) });
+  const files = [
+    T("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`),
+    T("_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`),
+    T("xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s, i) => `<sheet name="${x(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`),
+    T("xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`),
+    T("xl/styles.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf/><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>`),
+    ...sheets.map((s, i) => T(`xl/worksheets/sheet${i + 1}.xml`, sheetXml(s)))
+  ];
+  return sgZip(files).then(b => new Blob([b], { type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+}
+function slWorkbook(orders, meta){
+  const n = v => v == null || v === "" ? null : Number(v);
+  const d = iso => iso ? new Date(iso).toLocaleString("sv-SE", { timeZone:"Asia/Riyadh" }).slice(0, 16) : "";
+  const live = orders.filter(o => !o.deleted && !/cancel|refund/i.test(o.slug || ""));
+  const sum = (list, k) => Math.round(list.reduce((s, o) => s + (Number(o[k]) || 0), 0) * 100) / 100;
+  const ordersRows = [["Order ID","Reference No.","Created (Riyadh)","Last update (Riyadh)","Status","Payment status","Payment method","Customer name","Mobile","Email","City","Country","Items","Subtotal","Discount","Shipping","Tax","COD fee","Total","Currency","Shipping company","Tracking number","Tracking link","Deleted in Salla"]];
+  const itemRows = [["Order ID","Reference No.","Order date (Riyadh)","Order status","Product","SKU","Variant","Quantity","Unit price","Line total","Currency"]];
+  const perf = {};
+  for (const o of orders){
+    const c = o.customer || {}, s = o.shipping || {}, items = o.items || [];
+    ordersRows.push([n(o.id), o.ref, d(o.at), d(o.upd || o.synced), o.status, PAY_AR[o.pay] ? `${o.pay} (${PAY_AR[o.pay]})` : o.pay, o.method, c.name, c.mobile, c.email, c.city, c.country,
+      items.reduce((t, i) => t + (Number(i.qty) || 0), 0), n(o.sub), n(o.disc), n(o.ship), n(o.tax), n(o.cod), n(o.total), o.cur, s.company, s.tracking_number, s.tracking_link, o.deleted ? "yes" : ""]);
+    for (const i of items){
+      itemRows.push([n(o.id), o.ref, d(o.at), o.status, i.name, i.sku, i.variant, n(i.qty), n(i.price), n(i.total), i.cur || o.cur]);
+      if (o.deleted || /cancel|refund/i.test(o.slug || "")) continue;
+      const k = (i.pid || "") + "|" + (i.name || "");
+      const p = perf[k] || (perf[k] = { name: i.name, sku: i.sku, qty: 0, sales: 0, orders: new Set(), cur: i.cur || o.cur });
+      p.qty += Number(i.qty) || 0; p.sales += Number(i.total) || 0; p.orders.add(o.id);
+    }
+  }
+  const byStatus = {}; for (const o of orders.filter(o => !o.deleted)){ const k = o.status || o.slug || "—"; const b = byStatus[k] || (byStatus[k] = { n: 0, v: 0 }); b.n++; b.v += Number(o.total) || 0; }
+  const byPay = {}; for (const o of orders.filter(o => !o.deleted)){ const k = o.pay || "—"; byPay[k] = (byPay[k] || 0) + 1; }
+  const cur0 = (orders.find(o => o.cur) || {}).cur || "SAR";
+  const summary = [["Salla Orders — طلبات سلة", ""], ["Exported (Riyadh)", d(new Date().toISOString())], ["Date range (order created, Riyadh)", meta.from + " → " + meta.to], ["Status filter", meta.statusName || "All"], ["Payment filter", meta.pay ? meta.pay + " (" + (PAY_AR[meta.pay] || "") + ")" : "All"], ["", ""],
+    ["Order count (all in range)", orders.filter(o => !o.deleted).length], ["Orders counted in revenue (excl. cancelled/refunded)", live.length], ["Orders deleted in Salla (kept for history)", orders.filter(o => o.deleted).length], ["", ""],
+    ["Revenue — total (excl. cancelled/refunded)", sum(live, "total")], ["Subtotal", sum(live, "sub")], ["Discounts", sum(live, "disc")], ["Shipping", sum(live, "ship")], ["Taxes", sum(live, "tax")], ["COD fees", sum(live, "cod")], ["Revenue — total incl. cancelled/refunded", sum(orders.filter(o => !o.deleted), "total")], ["Currency", cur0], ["", ""],
+    ["Status", "Orders", "Total value"], ...Object.entries(byStatus).sort((a, b) => b[1].n - a[1].n).map(([k, v]) => [k, v.n, Math.round(v.v * 100) / 100]), ["", ""],
+    ["Payment status", "Orders"], ...Object.entries(byPay).sort((a, b) => b[1] - a[1]).map(([k, v]) => [PAY_AR[k] ? `${k} (${PAY_AR[k]})` : k, v])];
+  const perfRows = [["Product","SKU","Quantity sold","Total sales","Orders","Currency"], ...Object.values(perf).sort((a, b) => b.sales - a.sales).map(p => [p.name, p.sku, p.qty, Math.round(p.sales * 100) / 100, p.orders.size, p.cur])];
+  perfRows.push([], ["Cancelled, refunded and deleted orders are not counted in this sheet."]);
+  const bold = [0, 6, 10, summary.findIndex(r => r[0] === "Status"), summary.findIndex(r => r[0] === "Payment status")];
+  return [{ name:"Orders", rows: ordersRows, freeze:true }, { name:"Order Items", rows: itemRows, freeze:true }, { name:"Summary", rows: summary, bold }, { name:"Products Performance", rows: perfRows, freeze:true }];
+}
+async function slExport(){
+  SL.busy = "xlsx"; slDraw();
+  try {
+    const orders = await sb("rpc/salla_admin_orders", { method:"POST", body: JSON.stringify(Object.assign(slArgs(), { p_with_items: true })) }) || [];
+    const statusName = SL.status ? ((SL.ov && SL.ov.all_statuses || []).find(s => s.slug === SL.status) || {}).name || SL.status : "";
+    const blob = await xlsxBlob(slWorkbook(orders, { from: SL.from, to: SL.to, statusName, pay: SL.pay }));
+    sgDownload(blob, `raghad-salla-orders-${SL.from}_to_${SL.to}.xlsx`);
+    toast("تم تصدير " + arN(orders.length) + " طلب إلى Excel.");
+  } catch (e){ toast("تعذّر التصدير: " + slErr(String(e.message))); }
+  SL.busy = ""; slDraw();
 }
 
 document.addEventListener("click", e => {
