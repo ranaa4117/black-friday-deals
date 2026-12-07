@@ -627,7 +627,7 @@ const PASS_HASH = "d6f7961e955b42afb04e910ef174ce7b82af4efe180a05605bc68aee28cad
 const REPO = "ranaa4117/black-friday-deals";
 const WORKFLOW = "self-portrait-update.yml";
 const LS = "sp-edit-v1";
-const APP_VERSION = "62";
+const APP_VERSION = "63";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
@@ -1799,8 +1799,8 @@ function wireStats(){
 }
 
 /* ---------- admin: one page per job, with a sidebar ---------- */
-const ADMIN_PAGES = [["admin","الرئيسية","Dashboard"],["stats","الإحصائيات","Analytics"],["admin-products","المنتجات","Products"],["admin-brands","البراندات","Brands"],["admin-problems","المشاكل والحلول","Problems & Fixes"],["admin-updates","سجل التحديثات","Website Updates"],["admin-monitor","المراقبة والتحقق","Monitoring & Verification"],["admin-makeup","المكياج","Makeup"],["admin-snap","تصاميم السناب","Snapchat Promotions"],["admin-settings","الإعدادات","Settings"]];
-const ADMIN_DESC = { admin:"ملخص سريع لما يحتاج انتباهك. اضغطي على أي بطاقة لفتح التفاصيل.", stats:"", "admin-products":"كل المنتجات: السعر، حالة الخصم، ورابط القطعة في المتجر الأصلي.", "admin-brands":"كل ماركة: حالتها، عدد منتجاتها، أقسامها، مصدرها، ومبلغ الإضافة في سعرها.", "admin-problems":"كل مشكلة في الموقع أو الماركات: ماذا حدث، سببها، كيف حُلّت، وكيف تم التحقق.", "admin-updates":"ما تغيّر فعلاً في الموقع وبياناته في كل تحديث.", "admin-snap":"صور ستوري سناب (1080 × 1920) لبجامات Victoria's Secret المخفّضة، بنفس أسعار الموقع. تتحدّث تلقائياً عند تغيّر أي سعر أو خصم.", "admin-monitor":"حالة المراقبة التلقائية للأسعار والخصومات، وما يحتاج تحققاً.", "admin-makeup":"عروض سيفورا وتخفيضات المكياج ومجموعات الهدايا: ما قُرئ ومتى، الحملات النشطة والمنتهية، الشروط، وما ينقصه سعر.", "admin-settings":"سعر الصرف، المزامنة والنشر، النسخ الاحتياطي، وطريقة العرض." };
+const ADMIN_PAGES = [["admin","الرئيسية","Dashboard"],["stats","الإحصائيات","Analytics"],["admin-products","المنتجات","Products"],["admin-sheet","جدول الطلبات","Orders Sheet"],["admin-brands","البراندات","Brands"],["admin-problems","المشاكل والحلول","Problems & Fixes"],["admin-updates","سجل التحديثات","Website Updates"],["admin-monitor","المراقبة والتحقق","Monitoring & Verification"],["admin-makeup","المكياج","Makeup"],["admin-snap","تصاميم السناب","Snapchat Promotions"],["admin-settings","الإعدادات","Settings"]];
+const ADMIN_DESC = { admin:"ملخص سريع لما يحتاج انتباهك. اضغطي على أي بطاقة لفتح التفاصيل.", stats:"", "admin-products":"كل المنتجات: السعر، حالة الخصم، ورابط القطعة في المتجر الأصلي.", "admin-brands":"كل ماركة: حالتها، عدد منتجاتها، أقسامها، مصدرها، ومبلغ الإضافة في سعرها.", "admin-problems":"كل مشكلة في الموقع أو الماركات: ماذا حدث، سببها، كيف حُلّت، وكيف تم التحقق.", "admin-updates":"ما تغيّر فعلاً في الموقع وبياناته في كل تحديث.", "admin-snap":"صور ستوري سناب (1080 × 1920) لبجامات Victoria's Secret المخفّضة، بنفس أسعار الموقع. تتحدّث تلقائياً عند تغيّر أي سعر أو خصم.", "admin-monitor":"حالة المراقبة التلقائية للأسعار والخصومات، وما يحتاج تحققاً.", "admin-makeup":"عروض سيفورا وتخفيضات المكياج ومجموعات الهدايا: ما قُرئ ومتى، الحملات النشطة والمنتهية، الشروط، وما ينقصه سعر.", "admin-sheet":"ملف قوقل شيت الخاص بك داخل الإدارة. تعدّلين عليه هنا مباشرة، ولا يراه أي عميل.", "admin-settings":"سعر الصرف، المزامنة والنشر، النسخ الاحتياطي، وطريقة العرض." };
 const isAdminRoute = r => r === "admin" || r === "stats" || r.startsWith("admin-");
 function adminShell(page, body){
   const cur = ADMIN_PAGES.find(x => x[0] === page) || ADMIN_PAGES[0], open = FIXL.list ? FIXL.list.filter(x => fixSt(x) !== "resolved").length : 0;
@@ -1996,6 +1996,8 @@ function viewAdmin(all, page){
       <div class="edit-list" id="editList"></div>
       ${hidden ? `<div class="row"><button class="btn quiet" id="aRestore">استرجاع ${hidden} منتج محذوف</button></div>` : ""}
     </div></section>
+
+  <section class="panel" data-pg="admin-sheet"><div class="fields" style="max-width:none" id="sheetBox"></div></section>
 
   <section class="panel" data-pg="admin-makeup"><div class="fields" style="max-width:none" id="mkBox"><p class="small">جارٍ التحميل…</p></div></section>
   <section class="panel" data-pg="admin-monitor"><div class="fields" style="max-width:none" id="monBox"><p class="small">جارٍ التحميل…</p></div>
@@ -3065,6 +3067,32 @@ function drawEF(v){
   ${ex2.length ? `<details class="small"><summary>قطع في الصفحة ٢ لم تُضف (ليست فساتين طويلة)</summary>${ex2.map(x => `<div dir="auto"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a></div>`).join("")}</details>` : ""}`;
 }
 const EF_PAGE_URL = "https://outlet.elisabettafranchi.com/it-it/abbigliamento/abiti/abiti-lunghi/?page=2";
+/* orders sheet: the owner's private Google Sheet, shown only inside admin.
+   The link is kept on this device only (never in the site files), and the sheet stays restricted in Google,
+   so only Google accounts it is shared with can open or edit it. */
+const SHEET_K = "ro-sheet-url";
+const sheetId = u => { const m = /^https:\/\/docs\.google\.com\/spreadsheets\/d\/([A-Za-z0-9_-]{20,})/.exec(String(u || "").trim()); return m ? m[1] : ""; };
+const sheetGid = u => { const m = /[#&?]gid=(\d+)/.exec(String(u || "")); return m ? m[1] : ""; };
+function drawSheet(edit){
+  const box = $("#sheetBox"); if (!box) return;
+  const u = store.get(SHEET_K) || "", id = sheetId(u), gid = sheetGid(u);
+  if (!id || edit){
+    box.innerHTML = `<div><h3>ربط ملف قوقل شيت</h3><p class="why">افتحي الملف في قوقل شيت، انسخي الرابط من شريط العنوان، والصقيه هنا. يُحفظ الرابط على هذا الجهاز فقط، فإذا فتحتِ الإدارة من جهاز آخر الصقيه مرة واحدة هناك أيضاً.<br>اتركي مشاركة الملف في قوقل على «مقيّد» (وليس «أي شخص لديه الرابط»)، حتى لا يفتحه إلا حسابك ومن تضيفينه.</p></div>
+      <div class="row"><label class="search" style="flex:1"><input id="shUrl" type="url" dir="ltr" placeholder="https://docs.google.com/spreadsheets/d/..." value="${esc(u)}"></label><button class="btn solid" id="shSave">حفظ</button>${id ? '<button class="btn quiet" id="shCancel">إلغاء</button>' : ""}</div>
+      <p class="small warnline" id="shErr"></p>`;
+    $("#shSave").onclick = () => { const v = $("#shUrl").value.trim(); if (!sheetId(v)){ $("#shErr").textContent = "هذا ليس رابط ملف قوقل شيت. يجب أن يبدأ بـ https://docs.google.com/spreadsheets/d/"; return; } store.set(SHEET_K, v); drawSheet(); toast("تم ربط الملف على هذا الجهاز"); };
+    if (id) $("#shCancel").onclick = () => drawSheet();
+    return;
+  }
+  const src = `https://docs.google.com/spreadsheets/d/${id}/edit${gid ? "?gid=" + gid + "#gid=" + gid : ""}`;
+  const open = `https://docs.google.com/spreadsheets/d/${id}/edit${gid ? "#gid=" + gid : ""}`;
+  box.innerHTML = `<div class="row" style="flex-wrap:wrap;gap:8px"><a class="btn solid" href="${esc(open)}" target="_blank" rel="noopener noreferrer">فتح في قوقل شيت</a><button class="btn quiet" id="shReload">تحديث</button><button class="btn quiet" id="shEdit">تغيير الملف</button><button class="btn quiet" id="shDel">إزالة من هذا الجهاز</button></div>
+    <p class="small muted">إذا ظهر داخل الإطار طلب تسجيل الدخول أو «تحتاجين إذناً» (يحدث غالباً في سفاري على الآيفون)، اضغطي «فتح في قوقل شيت» وعدّلي هناك. كل تعديل يُحفظ تلقائياً في قوقل.</p>
+    <iframe id="shFrame" src="${esc(src)}" title="جدول الطلبات" style="width:100%;height:78vh;min-height:480px;border:1px solid var(--rule);background:#fff" allow="clipboard-read; clipboard-write" referrerpolicy="no-referrer"></iframe>`;
+  $("#shReload").onclick = () => { $("#shFrame").src = src; };
+  $("#shEdit").onclick = () => drawSheet(true);
+  $("#shDel").onclick = () => { store.set(SHEET_K, ""); drawSheet(); toast("أُزيل الرابط من هذا الجهاز. الملف نفسه لم يتغيّر."); };
+}
 function wireAdmin(list){
   fetch(BASE + "ef_verify.json?t=" + Date.now(), { cache:"no-store" }).then(r => r.ok ? r.json() : null).catch(() => null).then(drawEF);
   const J = (f0, d0) => fetch(BASE + f0 + "?t=" + Date.now(), { cache:"no-store" }).then(r => r.ok ? r.json() : d0).catch(() => d0);
@@ -3076,7 +3104,7 @@ function wireAdmin(list){
   J("vs.json", {}).then(a => { MON.vs = a; drawMonitor(products()); });
   J("audit.json", {}).then(a => { MON.audit = a; drawMonitor(products()); });
   J("intake.json", { jobs:[] }).then(a => { IT.db = a; if (!IT.job && IT.pending) IT.job = IT.pending.id; drawIntake(); });
-  drawBrands(list); drawMonitor(list); drawDash(list); loadDash();
+  drawBrands(list); drawMonitor(list); drawDash(list); loadDash(); drawSheet();
   if (routeOf() === "admin-makeup") ensureMK().then(drawMakeupAdmin);
   editList(list); $("#aQ").oninput = () => editList(products());
   $("#aCosts").onclick = () => { SHOWCOSTS = !SHOWCOSTS; render(); toast(SHOWCOSTS ? "تظهر تكاليفك الآن في كل الصفحات، لك وحدك." : "تم إخفاء التكاليف."); };
