@@ -1,11 +1,28 @@
 {
  "fixes": [
   {
+   "key": "stale:full.json",
+   "at": "2026-12-07T23:50:42Z",
+   "updated": "2026-12-07T23:50:42Z",
+   "status": "progress",
+   "problem": "تحديث Self-Portrait وMac Duggal وElisabetta Franchi: لم تتحدّث منذ 5 ساعة",
+   "fix": "التحديث التلقائي يُعاد تشغيله كل ١٥ دقيقة.",
+   "n": 1,
+   "src": "auto",
+   "desc": "تحديث Self-Portrait وMac Duggal وElisabetta Franchi: لم تتحدّث منذ 5 ساعة",
+   "cause": "لم يُحدَّد السبب بعد.",
+   "verification": "",
+   "related": [],
+   "brand": "Self-Portrait / Mac Duggal / Elisabetta Franchi",
+   "priority": "high",
+   "investigation": "الفحص الآلي راجع وقت آخر تحديث للملف على GitHub."
+  },
+  {
    "key": "stale:shoes.json",
    "at": "2026-12-05T21:03:49Z",
-   "updated": "2026-12-07T18:48:38Z",
+   "updated": "2026-12-07T23:50:42Z",
    "status": "open",
-   "problem": "أسعار Macy's (الجزم): لم تتحدّث منذ 49 ساعة",
+   "problem": "أسعار Macy's (الجزم): لم تتحدّث منذ 54 ساعة",
    "fix": "تبقى آخر الأسعار المؤكدة. الفحص الدوري يحدّثها كلما سُمح له بفتح صفحات Macy's.",
    "n": 4,
    "src": "auto",
@@ -20,9 +37,9 @@
   {
    "key": "stale:winter.json",
    "at": "2026-12-05T21:03:49Z",
-   "updated": "2026-12-07T18:48:38Z",
+   "updated": "2026-12-07T23:50:42Z",
    "status": "open",
-   "problem": "أسعار Macy's (التخفيضات الشتوية): لم تتحدّث منذ 49 ساعة",
+   "problem": "أسعار Macy's (التخفيضات الشتوية): لم تتحدّث منذ 54 ساعة",
    "fix": "تبقى آخر الأسعار المؤكدة. الفحص الدوري يحدّثها كلما سُمح له بفتح صفحات Macy's.",
    "n": 5,
    "src": "auto",
