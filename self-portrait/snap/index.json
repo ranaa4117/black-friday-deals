@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-08T23:16:10Z",
- "sig": "d47249b9aa783e4d",
+ "generatedAt": "2026-12-08T23:48:29Z",
+ "sig": "0d1c2a03089a4e22",
  "rate": 3.75,
  "add": 248,
  "products": 18,
  "images": [
   {
-   "file": "vs-pajamas-12082316-01.jpg",
+   "file": "vs-pajamas-12082348-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12082316-02.jpg",
+   "file": "vs-pajamas-12082348-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -64,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12082316-03.jpg",
+   "file": "vs-pajamas-12082348-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12082316-04.jpg",
+   "file": "vs-pajamas-12082348-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12082316-05.jpg",
+   "file": "vs-pajamas-12082348-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -151,7 +151,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12082316-06.jpg",
+   "file": "vs-pajamas-12082348-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12082316-07.jpg",
+   "file": "vs-pajamas-12082348-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -209,7 +209,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12082316-08.jpg",
+   "file": "vs-pajamas-12082348-08.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -227,6 +227,24 @@
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
+     "color": "Victoria Pink Panthers",
+     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/06/08/02/112541417RJA_OF_F.jpg",
+     "usd": 59.99,
+     "usdWas": 89.95,
+     "pct": 33,
+     "now": 473,
+     "was": 585
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12082348-09.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
+    {
+     "h": "vs-5000000279",
+     "title": "Signature Satin Long Pajama Set",
      "color": "Black & White Newspaper",
      "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/06/08/02/112541417RJD_OF_F.jpg",
      "usd": 49.99,
@@ -234,14 +252,7 @@
      "pct": 44,
      "now": 435,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12082316-09.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -252,17 +263,6 @@
      "pct": 40,
      "now": 473,
      "was": 623
-    },
-    {
-     "h": "vs-5000000279",
-     "title": "Signature Satin Long Pajama Set",
-     "color": "Sexy Little Pink & Pink Fire",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/07/27/01/112910777UUR_OF_F.jpg",
-     "usd": 44.99,
-     "usdWas": 89.95,
-     "pct": 50,
-     "now": 417,
-     "was": 585
     }
    ]
   }
