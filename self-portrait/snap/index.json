@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-09T23:04:32Z",
- "sig": "7b6b4bda6cd7afe7",
+ "generatedAt": "2026-12-09T23:35:41Z",
+ "sig": "809034884da74a80",
  "rate": 3.75,
  "add": 248,
- "products": 17,
+ "products": 15,
  "images": [
   {
-   "file": "vs-pajamas-12092304-01.jpg",
+   "file": "vs-pajamas-12092335-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12092304-02.jpg",
+   "file": "vs-pajamas-12092335-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -64,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12092304-03.jpg",
+   "file": "vs-pajamas-12092335-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12092304-04.jpg",
+   "file": "vs-pajamas-12092335-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12092304-05.jpg",
+   "file": "vs-pajamas-12092335-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -151,7 +151,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12092304-06.jpg",
+   "file": "vs-pajamas-12092335-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -180,36 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12092304-07.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
-    {
-     "h": "vs-5000007337",
-     "title": "SoSoft™ Modal Long Pajama Set",
-     "color": "Blue",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/08/23/10/1128624133M3_OF_F.jpg",
-     "usd": 54.99,
-     "usdWas": 79.95,
-     "pct": 31,
-     "now": 454,
-     "was": 548
-    },
-    {
-     "h": "vs-5000007337",
-     "title": "SoSoft™ Modal Long Pajama Set",
-     "color": "Medium Heather Grey",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/07/27/01/112911807CVX_OF_F.jpg",
-     "usd": 44.99,
-     "usdWas": 79.95,
-     "pct": 44,
-     "now": 417,
-     "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12092304-08.jpg",
+   "file": "vs-pajamas-12092335-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -238,7 +209,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12092304-09.jpg",
+   "file": "vs-pajamas-12092335-08.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
