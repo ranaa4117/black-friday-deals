@@ -581,10 +581,10 @@ ul.breakdown li.tot{font-size:16px}
 .osums{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}.osum{border:1px solid #e6e6e6;padding:10px 12px}.osum h4{margin:0 0 6px;font-size:14px;font-weight:600}.osum h4 span{font-weight:400;color:var(--stone);margin-inline-start:6px}
 .osum table{width:100%;border-collapse:collapse;font-size:13px}.osum td{padding:3px 0;border-top:1px solid #f1f1f1}.osum td.n,.otab td.n{text-align:left;white-space:nowrap}
 .otools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.otools input,.otools select{border:1px solid #ddd;padding:7px 10px;font:inherit;background:#fff;min-width:0}.otools input{flex:1 1 200px}.otools .ost{font-size:12px;color:var(--stone);margin-inline-start:auto}
-.owrap{overflow:auto;border:1px solid #e6e6e6;background:#fff}.owrap.otall{max-height:70vh}
-.otab{width:100%;border-collapse:collapse;min-width:840px;table-layout:fixed}.otab th{position:sticky;top:0;background:#f8f8f8;z-index:1;font-weight:600;text-align:right;padding:8px 10px;border-bottom:1px solid #e0e0e0;border-inline-start:1px solid #eee;white-space:nowrap;cursor:pointer;user-select:none;font-size:13px}
-.otab td{border-bottom:1px solid #eee;border-inline-start:1px solid #f2f2f2;padding:0}.otab input,.otab select{width:100%;border:0;background:transparent;font:inherit;padding:8px 8px;outline:none}.otab input:focus,.otab select:focus{box-shadow:inset 0 0 0 2px #1a73e8;background:#fff}
-.otab th:nth-child(1){width:100px}.otab th:nth-child(2){width:120px}.otab th:nth-child(3){width:125px}.otab th:nth-child(5){width:150px}.otab th:nth-child(6){width:68px}.otab th:nth-child(7){width:92px}.otab th:nth-child(8){width:72px;cursor:default}.otab.omk th:nth-child(1){width:92px}.otab.omk th:nth-child(2){width:100px}.otab.omk th:nth-child(3){width:118px}.otab.omk th:nth-child(5){width:96px}.otab.omk th:nth-child(6){width:58px}.otab.omk th:nth-child(7){width:84px}.otab.omk th:nth-child(8),.otab.omk th:nth-child(9){width:56px;cursor:pointer;padding:8px 4px}.otab.omk th:nth-child(10){width:60px;cursor:default}.otab td.ochk{text-align:center}.otab td.ochk input{width:18px;height:18px;padding:0;accent-color:#1a7f37;cursor:pointer;vertical-align:middle}
+.owrap{overflow:auto;border:1px solid #e6e6e6;background:#fff}.owrap.otall{height:65vh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;position:relative}
+.otab{width:100%;border-collapse:separate;border-spacing:0;min-width:840px;table-layout:fixed}.otab th{position:sticky;top:0;background:#f8f8f8;z-index:1;font-weight:600;text-align:right;padding:8px 10px;border-bottom:1px solid #e0e0e0;border-inline-start:1px solid #eee;white-space:nowrap;cursor:pointer;user-select:none;font-size:13px}
+.otab td{border-bottom:1px solid #eee;border-inline-start:1px solid #f2f2f2;padding:0}.otab th:nth-child(1){width:90px}.otab th:nth-child(2){width:105px}.otab th:nth-child(3){width:114px}.otab th:nth-child(5){width:120px}.otab th:nth-child(6){width:58px}.otab th:nth-child(7){width:84px}.otab th:nth-child(8){width:48px;cursor:default}.otab.omk th:nth-child(1){width:92px}.otab.omk th:nth-child(2){width:92px}.otab.omk th:nth-child(3){width:114px}.otab.omk th:nth-child(5){width:96px}.otab.omk th:nth-child(6){width:54px}.otab.omk th:nth-child(7){width:80px}.otab.omk th:nth-child(8),.otab.omk th:nth-child(9){width:48px;padding:8px 2px;text-align:center;white-space:normal;line-height:1.2}.otab.omk th:nth-child(10){width:48px;cursor:default}.otab{font-size:13.5px}.odel button{display:block;width:100%;padding:5px 2px!important;text-align:center}.otab td.odet{background:#fcfcfa}.otab tr.late td.odet{background:#fbe3e3}.otab textarea{display:block;width:100%;border:0;background:transparent;font:inherit;line-height:1.55;padding:8px 10px;resize:none;overflow:hidden;white-space:pre-wrap;word-break:break-word;text-align:right;min-height:38px;outline:none;color:inherit}.otab textarea:focus{box-shadow:inset 0 0 0 2px #1a73e8;background:#fff}.otab th.othd{background:#f3f3ef}.otab td{vertical-align:top}.otab select{padding-inline:2px!important}.otab input,.otab select{width:100%;border:0;background:transparent;font:inherit;padding:8px 6px;outline:none}.otab input:focus,.otab select:focus{box-shadow:inset 0 0 0 2px #1a73e8;background:#fff}
+.otab td.ochk{text-align:center;vertical-align:top;padding-top:8px;cursor:pointer}.otab td.ochk input{width:20px;height:20px;padding:0;margin:0;accent-color:#1a7f37;cursor:pointer;vertical-align:middle}
 .otab tr.late td{background:#fdecec}.odel{white-space:nowrap}.odel button{border:0;background:none;color:var(--stone);font:inherit;font-size:12px;padding:8px 4px;cursor:pointer;white-space:nowrap}.otabs{display:flex;gap:0;border-bottom:1px solid #e0e0e0;margin-bottom:16px}.otabs button{border:0;background:none;font:inherit;font-size:15px;padding:10px 16px;cursor:pointer;color:var(--stone);border-bottom:2px solid transparent;margin-bottom:-1px}.otabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}.odel button:hover{color:var(--red)}
 .operf{min-width:520px;table-layout:auto}.operf td{padding:8px 10px}.operf th{cursor:default}.ohead{margin:26px 0 10px;font-size:16px;font-weight:600}
 @media (max-width:700px){.osums{grid-template-columns:1fr}}
@@ -638,7 +638,7 @@ const PASS_HASH = "d6f7961e955b42afb04e910ef174ce7b82af4efe180a05605bc68aee28cad
 const REPO = "ranaa4117/black-friday-deals";
 const WORKFLOW = "self-portrait-update.yml";
 const LS = "sp-edit-v1";
-const APP_VERSION = "69";
+const APP_VERSION = "70";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
@@ -3115,7 +3115,7 @@ function ordPerf(){
 }
 function ordRow(o, now){
   const late = o.created_at && now - Date.parse(o.created_at) > LATE_MS;
-  const cell = (k, extra) => `<td><input data-k="${k}" value="${esc(o[k] == null ? "" : o[k])}" ${extra || 'dir="auto"'}></td>`;
+  const cell = (k, extra) => k === "details" ? `<td class="odet"><textarea data-k="details" rows="1" dir="auto">${esc(o.details || "")}</textarea></td>` : `<td><input data-k="${k}" value="${esc(o[k] == null ? "" : o[k])}" ${extra || 'dir="auto"'}></td>`;
   return `<tr data-id="${esc(o.id)}" class="${late ? "late" : ""}">${cell("order_no", 'dir="ltr"')}${cell("customer")}${cell("phone", 'dir="ltr" inputmode="tel"')}${cell("details")}${cell("item")}${cell("price", 'dir="ltr" inputmode="decimal"')}
     <td><select data-k="pay">${PAYS.map(x => `<option ${x === (o.pay || "غير محدد") ? "selected" : ""}>${x}</option>`).join("")}</select></td>${ORD.tab === "makeup" ? ["ordered","shipped"].map(k => `<td class="ochk"><input type="checkbox" data-k="${k}" ${o[k] ? "checked" : ""} aria-label="${k === "ordered" ? "تم الطلب" : "تم الشحن"}"></td>`).join("") : ""}
     <td class="odel"><button type="button" data-move="${esc(o.id)}" title="${ORD.tab === "makeup" ? "نقل إلى كل الطلبات" : "نقل إلى طلبات الميكب"}">نقل</button><button type="button" data-del="${esc(o.id)}">${ORD.del === o.id ? "تأكيد" : "حذف"}</button></td></tr>`;
@@ -3133,28 +3133,38 @@ function drawOrders(focus){
     <div class="otools"><input id="oQ" type="search" placeholder="بحث" value="${esc(ORD.q)}" dir="auto">
       <select id="oPay"><option value="">كل طرق الدفع</option>${PAYS.map(x => `<option ${x === ORD.pay ? "selected" : ""}>${x}</option>`).join("")}</select>
       <span id="oSt" class="ost"></span><button class="btn solid" id="oAdd" type="button">+ طلب جديد</button></div>
-    <div class="owrap otall"><table class="otab ${ORD.tab === "makeup" ? "omk" : ""}"><thead><tr>${ordCols().map(([k, t]) => `<th data-sort="${k}">${t}${arrow(k)}</th>`).join("")}<th></th></tr></thead>
+    <div class="owrap otall"><table class="otab ${ORD.tab === "makeup" ? "omk" : ""}"><thead><tr>${ordCols().map(([k, t]) => `<th data-sort="${k}"${k === "details" ? ' class="othd"' : ""}>${t}${arrow(k)}</th>`).join("")}<th></th></tr></thead>
       <tbody id="oBody">${v.map(o => ordRow(o, now)).join("")}</tbody></table></div>
     <div id="ordPerf">${ordPerf()}</div></div>`;
   $("#oQ").oninput = e => { ORD.q = e.target.value; const pos = e.target.selectionStart; drawOrders(); const i = $("#oQ"); i.focus(); try { i.setSelectionRange(pos, pos); } catch {} };
   $("#oPay").onchange = e => { ORD.pay = e.target.value; drawOrders(); };
   $("#oAdd").onclick = addOrder;
-  box.querySelectorAll("[data-otab]").forEach(b => b.onclick = () => { if (ORD.tab === b.dataset.otab) return; ORD.tab = b.dataset.otab; ORD.q = ""; ORD.pay = ""; ORD.sort = ""; ORD.del = ""; drawOrders(); });
+  box.querySelectorAll("[data-otab]").forEach(b => b.onclick = () => { if (ORD.tab === b.dataset.otab) return; ORD.tab = b.dataset.otab; ORD.scrollY = 0; ORD.scrollX = 0; ORD.q = ""; ORD.pay = ""; ORD.sort = ""; ORD.del = ""; drawOrders(); });
   box.querySelectorAll("th[data-sort]").forEach(th => th.onclick = () => { const k = th.dataset.sort; ORD.dir = ORD.sort === k ? -ORD.dir : 1; ORD.sort = k; drawOrders(); });
   const body = $("#oBody");
-  body.addEventListener("input", e => { const f = e.target.closest("[data-k]"); if (f && f.type !== "checkbox") ordEdit(f); });
+  body.addEventListener("input", e => { const f = e.target.closest("[data-k]"); if (f && f.type !== "checkbox"){ if (f.tagName === "TEXTAREA") ordGrow(f); ordEdit(f); } });
+  body.querySelectorAll("textarea").forEach(ordGrow);
+  body.addEventListener("click", e => { const td = e.target.closest("td.ochk"); if (td && e.target === td){ const c = td.querySelector("input"); c.checked = !c.checked; ordEdit(c, true); } });
+  const wrap = box.querySelector(".otall"); wrap.scrollTop = ORD.scrollY || 0; wrap.scrollLeft = ORD.scrollX || 0;
+  wrap.addEventListener("scroll", () => { ORD.scrollY = wrap.scrollTop; ORD.scrollX = wrap.scrollLeft; }, { passive:true });
+  ordFit();
   body.addEventListener("change", e => { const f = e.target.closest("select[data-k],input[type=checkbox][data-k]"); if (f) ordEdit(f, true); });
   body.addEventListener("keydown", e => {
-    const f = e.target.closest("input[data-k]"); if (!f || e.key !== "Enter") return;
+    const f = e.target.closest("input[data-k],textarea[data-k]"); if (!f || e.key !== "Enter" || f.type === "checkbox") return;
+    if (f.tagName === "TEXTAREA" && (e.shiftKey || e.altKey)) return;   /* Shift+Enter: new line inside تفاصيل القطعة */
     e.preventDefault(); const td = f.closest("td"), idx = [...td.parentNode.children].indexOf(td), tr = td.parentNode;
     const next = (e.shiftKey ? tr.previousElementSibling : tr.nextElementSibling);
-    if (next) next.children[idx].querySelector("input,select").focus(); else if (!e.shiftKey) addOrder(idx);
+    if (next) next.children[idx].querySelector("input,select,textarea").focus(); else if (!e.shiftKey) addOrder(idx);
   });
   body.addEventListener("focusout", e => { const f = e.target.closest("[data-k]"); if (f) ordFlush(f.closest("tr").dataset.id); });
   body.querySelectorAll("[data-del]").forEach(b => b.onclick = () => delOrder(b.dataset.del));
   body.querySelectorAll("[data-move]").forEach(b => b.onclick = () => moveOrder(b.dataset.move));
-  if (focus) { const tr = body.querySelector(`tr[data-id="${focus.id}"]`); if (tr) { const f = tr.children[focus.col || 0].querySelector("input,select"); f.focus(); tr.scrollIntoView({ block:"nearest" }); } }
+  if (focus) { const tr = body.querySelector(`tr[data-id="${focus.id}"]`); if (tr) { const f = tr.children[focus.col || 0].querySelector("input,select,textarea"); f.focus(); tr.scrollIntoView({ block:"nearest" }); } }
 }
+function ordGrow(t){ t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; }
+/* the rows scroll inside their own area, sized to the screen, so the page and the summary stay still */
+function ordFit(){ const w = document.querySelector("#ordBox .otall"); if (!w) return; const h = Math.max(420, window.innerHeight - Math.max(0, w.getBoundingClientRect().top) - 16); w.style.height = Math.min(h, window.innerHeight - 80) + "px"; }
+window.addEventListener("resize", () => { ordFit(); document.querySelectorAll("#oBody textarea").forEach(ordGrow); });
 function ordStatus(){ const st = $("#oSt"); if (st) st.textContent = ORD.saving ? "جارٍ الحفظ…" : ORD.failed ? "لم يُحفظ، تحققي من الاتصال" : ""; }
 function ordRefreshSide(){ const a = $("#ordSum"), b = $("#ordPerf"); if (a) a.innerHTML = ordSums(); if (b) b.innerHTML = ordPerf(); }
 function ordEdit(f, now){
