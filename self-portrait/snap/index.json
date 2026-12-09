@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-09T15:16:30Z",
- "sig": "dd02188546c5a021",
+ "generatedAt": "2026-12-09T15:44:54Z",
+ "sig": "804f759d716833cb",
  "rate": 3.75,
  "add": 248,
- "products": 19,
+ "products": 18,
  "images": [
   {
-   "file": "vs-pajamas-12091516-01.jpg",
+   "file": "vs-pajamas-12091544-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091516-02.jpg",
+   "file": "vs-pajamas-12091544-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -64,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091516-03.jpg",
+   "file": "vs-pajamas-12091544-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091516-04.jpg",
+   "file": "vs-pajamas-12091544-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091516-05.jpg",
+   "file": "vs-pajamas-12091544-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -151,7 +151,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091516-06.jpg",
+   "file": "vs-pajamas-12091544-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091516-07.jpg",
+   "file": "vs-pajamas-12091544-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -209,7 +209,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091516-08.jpg",
+   "file": "vs-pajamas-12091544-08.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -238,7 +238,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091516-09.jpg",
+   "file": "vs-pajamas-12091544-09.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -253,24 +253,6 @@
      "now": 435,
      "was": 585
     },
-    {
-     "h": "vs-5000000279",
-     "title": "Signature Satin Long Pajama Set",
-     "color": "Yacht Blue",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/02/17/01/1127044541K3_OF_F.jpg",
-     "usd": 54.99,
-     "usdWas": 89.95,
-     "pct": 39,
-     "now": 454,
-     "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12091516-10.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
