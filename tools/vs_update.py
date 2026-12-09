@@ -46,15 +46,13 @@ FIXED = [  # (official product id, catalog, section, exact official name)
 ]
 # Gift sets: the count shown to customers and the owner's markup (20 SAR per lip piece; "size" = extra SAR added only when
 # a set's size/weight needs more than that). "gloss" is set only when the official page confirms every piece is a gloss;
-# "review" is an admin-only note (simple Arabic) for anything that could not be confirmed.
+# "review" is an admin-only note (simple Arabic) for anything that could not be confirmed. Owner approved all prices 9 Dec.
 GIFTS = {
     "1128620100": {"pieces": 5, "gloss": 5, "size": 0},
     "1128590000": {"pieces": 8, "gloss": 8, "size": 0},
-    "1128792100": {"pieces": 5, "gloss": None, "size": 0,
-                   "review": "ليست كلها ملمعات: المجموعة ٥ قطع (ملمع، ملمع لامع، بلامبر، زيت شفاه، ماسك شفاه). حُسبت الإضافة ٢٠ ر.س لكل قطعة — راجعيها."},
+    "1128792100": {"pieces": 5, "gloss": None, "size": 0},
     "1128987800": {"pieces": 3, "gloss": 3, "size": 0},
-    "1129294200": {"pieces": 4, "gloss": None, "size": 0,
-                   "review": "ليست كلها ملمعات: ٢ زيت شفاه + ملمع واحد + ماسك شفاه في علبة. حُسبت الإضافة ٢٠ ر.س لكل قطعة — راجعيها."},
+    "1129294200": {"pieces": 4, "gloss": None, "size": 0},
     "1128911000": {"pieces": 3, "gloss": 3, "size": 0},
 }
 SLIPPERS_PAGE = SITE + "/us/vs/sleepwear/slippers"
