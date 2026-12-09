@@ -638,14 +638,14 @@ const PASS_HASH = "d6f7961e955b42afb04e910ef174ce7b82af4efe180a05605bc68aee28cad
 const REPO = "ranaa4117/black-friday-deals";
 const WORKFLOW = "self-portrait-update.yml";
 const LS = "sp-edit-v1";
-const APP_VERSION = "70";
+const APP_VERSION = "71";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
 
 /* ---------- categories ---------- */
-const CATS = { midi:"Midi dresses", maxi:"Maxi dresses", bags:"Bags", jackets:"Jackets", coats:"Coats", scarves:"Scarves", shoes:"Shoes", pajamas:"Pajamas", slippers:"Slippers", robes:"Robes", vsbags:"Bags", vsscarves:"Scarves" };
-const CAT1 = { midi:"Midi dress", maxi:"Maxi dress", bags:"Bag", jackets:"Jacket", coats:"Coat", scarves:"Scarf", shoes:"Shoes", pajamas:"Pajama set", slippers:"Slippers", robes:"Robe", vsbags:"Makeup bag", vsscarves:"Scarf" };
+const CATS = { midi:"Midi dresses", maxi:"Maxi dresses", bags:"Bags", jackets:"Jackets", coats:"Coats", scarves:"Scarves", shoes:"Shoes", pajamas:"Pajamas", slippers:"Slippers", robes:"Robes", vsbags:"Bags", vsscarves:"Scarves", vsgifts:"Gift Sets" };
+const CAT1 = { midi:"Midi dress", maxi:"Maxi dress", bags:"Bag", jackets:"Jacket", coats:"Coat", scarves:"Scarf", shoes:"Shoes", pajamas:"Pajama set", slippers:"Slippers", robes:"Robe", vsbags:"Makeup bag", vsscarves:"Scarf", vsgifts:"Gift set" };
 const STYLE1 = { pumps:"Pumps", sandals:"Sandals", booties:"Booties", clogs:"Clogs", slippers:"Slippers" };
 const catOf = p => p.cat || "midi";
 const BRANDS = { sp:"Self-Portrait", md:"Mac Duggal", rl:"Lauren Ralph Lauren", jc:"Juicy Couture", bj:"Betsey Johnson", kl:"KARL LAGERFELD PARIS", ck:"Calvin Klein", inc:"I.N.C. International Concepts", sm:"Steve Madden", ef:"ELISABETTA FRANCHI", vs:"Victoria's Secret", lrl:"Lauren Ralph Lauren", polo:"Polo Ralph Lauren", ralph:"Ralph Lauren" };
@@ -662,7 +662,7 @@ const isUS = p => isMD(p) || isMacys(p) || isVS(p) || isBL(p);
 const isLRLSlip = p => p.src === "macys" && brandOf(p) === "rl" && catOf(p) === "shoes";   // Macy's Lauren Ralph Lauren slippers
 const WCATS = { jackets:"جاكيتات", coats:"بالطوات", scarves:"سكارفات" };
 const kindOf = p => BRANDS[brandOf(p)] + " · " + (catOf(p) === "shoes" ? STYLE1[p.style] || "Shoes" : CAT1[catOf(p)]);
-const isDress = p => catOf(p) !== "bags" && catOf(p) !== "vsbags" && catOf(p) !== "vsscarves";
+const isDress = p => catOf(p) !== "bags" && catOf(p) !== "vsbags" && catOf(p) !== "vsscarves" && catOf(p) !== "vsgifts";
 const BAG_STYLES = [["clutch","Clutch"],["tote","Tote"],["crossbody","Crossbody"],["cross body","Crossbody"],["shoulder","Shoulder bag"],["top handle","Top handle"],["bucket","Bucket bag"],["baguette","Baguette"],["pouch","Pouch"],["micro","Mini bag"],["mini","Mini bag"],["bow","Bow bag"]];
 const bagStyle = p => { const t = p.title.toLowerCase(); const m = BAG_STYLES.find(([k]) => t.includes(k)); return m ? m[1] : "Other bags"; };
 const colorOf = p => { const w = p.title.split(/\s+/); return /^(off|light|dark|pale|hot|baby|burnt)$/i.test(w[0]) ? w[0] + " " + w[1] : w[0]; };
@@ -799,7 +799,11 @@ const rate = () => Number(C().settings && C().settings.rate) || Number(DATA.meta
 const extra = () => { const v = C().settings && C().settings.extra; return v !== undefined && v !== null && v !== "" && Number.isFinite(Number(v)) ? Number(v) : 450; };
 const extraBags = () => { const v = C().settings && C().settings.extraBags; return v !== undefined && v !== null && v !== "" && Number.isFinite(Number(v)) ? Number(v) : 450; };
 const extraMD = () => { const v = C().settings && C().settings.extraMD; return v !== undefined && v !== null && v !== "" && Number.isFinite(Number(v)) ? Number(v) : 450; };
-const VS_ADD = { pajamas:248, robes:244, vsbags:263, slippers:150, vsscarves:200 };
+const VS_ADD = { pajamas:248, robes:244, vsbags:263, slippers:150, vsscarves:200, vsgifts:20 };   // vsgifts = SAR per lip piece
+/* Gift sets: (SAR per lip piece × pieces in the set) + any extra the set's size/weight needs (set in tools/vs_update.py) */
+const giftAdd = p => { const per = extraVS("vsgifts"), n = Number(p.pieces) || 0; return n ? n * per + Math.max(0, (Number(p.giftAdd) || 0) - n * 20) : (Number(p.giftAdd) || 0); };
+const giftLine = p => catOf(p) !== "vsgifts" ? "" : p.gloss ? `<p class="small vscolor" lang="ar" dir="rtl">${arN(p.gloss)} ملمعات شفاه</p>` : p.pieces ? `<p class="small vscolor" lang="ar" dir="rtl">${arN(p.pieces)} قطع للشفاه</p>` : "";
+const giftReview = p => OWNER && catOf(p) === "vsgifts" && p.review ? `<div class="adm-note" lang="ar" dir="rtl"><b>للإدارة فقط — تحتاج مراجعة</b><br>${esc(p.review)}</div>` : "";
 const extraVS = cat => { const k = "extraVS_" + cat, v = C().settings && C().settings[k]; return v !== undefined && v !== null && v !== "" && Number.isFinite(Number(v)) ? Number(v) : (VS_ADD[cat] ?? 0); };
 const extraEF = () => { const v = C().settings && C().settings.extraEF; return v !== undefined && v !== null && v !== "" && Number.isFinite(Number(v)) ? Number(v) : 660; };
 const extraShoes = () => { const v = C().settings && C().settings.extraShoes; return v !== undefined && v !== null && v !== "" && Number.isFinite(Number(v)) ? Number(v) : 450; };
@@ -809,7 +813,7 @@ const extraSlipRL = () => { const v = C().settings && C().settings.extraSlipRL; 
 const extraRL = () => { const v = C().settings && C().settings.extraRL; return v !== undefined && v !== null && v !== "" && Number.isFinite(Number(v)) ? Number(v) : 450; };
 const usdRate = () => Number(C().settings && C().settings.usdRate) || Number(DATA.meta.usdRate && DATA.meta.usdRate.value) || 3.75;
 const rateFor = p => isUS(p) ? usdRate() : rate();
-const extraFor = p => isBL(p) ? extraBL(catOf(p)) : isLRLSlip(p) ? extraSlipRL() : isVS(p) ? extraVS(catOf(p)) : isEF(p) ? extraEF() : isMC(p) ? extraShoes() : isRL(p) ? extraRL() : isMD(p) ? extraMD() : catOf(p) === "bags" ? extraBags() : extra();
+const extraFor = p => isBL(p) ? extraBL(catOf(p)) : isLRLSlip(p) ? extraSlipRL() : isVS(p) ? (catOf(p) === "vsgifts" ? giftAdd(p) : extraVS(catOf(p))) : isEF(p) ? extraEF() : isMC(p) ? extraShoes() : isRL(p) ? extraRL() : isMD(p) ? extraMD() : catOf(p) === "bags" ? extraBags() : extra();
 /* Mac Duggal's extra 25% is taken in the cart from the current (sale) price, so it applies after any markdown */
 /* Self-Portrait's store-wide extra (e.g. Black Friday "Extra 20% off sale") applies automatically to sale items only (not full price);
    it is read from the store's own banner by the updater and disappears when the store stops showing it */
@@ -979,7 +983,7 @@ function favLine(p){
 }
 let showPop = false;
 function vsCardPrice(p){
-  if (p._color) return `<p class="small vscolor" dir="ltr">${esc(p._color)}</p><p class="sar${offShown(p) ? " hot" : ""}">${fmt(finalSAR(p))}<small>SAR</small></p>${offShown(p) ? `<p class="eur"><s>${fmt(wasSAR(p))} SAR</s></p>` : ""}${COSTS() ? `<p class="calc">${money(p, p.price)} (was ${money(p, p.compare)}) × ${usdRate().toFixed(3)} + ${fmt(extraFor(p))} SAR</p>` : ""}`;
+  if (p._color) return `${catOf(p) === "vsgifts" ? giftLine(p) + giftReview(p) : `<p class="small vscolor" dir="ltr">${esc(p._color)}</p>`}<p class="sar${offShown(p) ? " hot" : ""}">${fmt(finalSAR(p))}<small>SAR</small></p>${offShown(p) ? `<p class="eur"><s>${fmt(wasSAR(p))} SAR</s></p>` : ""}${COSTS() ? `<p class="calc">${money(p, p.price)} (was ${money(p, p.compare)}) × ${usdRate().toFixed(3)} + ${fmt(extraFor(p))} SAR</p>` : ""}`;
   const vs = (p.variants || []).filter(v => v.a), list = (vs.length ? vs : p.variants || []).map(v => vsPriced(p, v));
   const fins = list.map(finalSAR), lo = Math.min(...fins), hi = Math.max(...fins), off = offShown(p);
   const n = (p.variants || []).length, sw = (p.variants || []).slice(0, 7);
@@ -1089,8 +1093,8 @@ const SECTIONS = {
   ralph:   { en:"Ralph Lauren Sleepwear", ar:"رالف لورين — بجامات وأرواب", has: p => isBL(p), brandOnly: true },
   vs:      { en:"Victoria's Secret", ar:"فيكتوريا سيكريت", has: p => isVS(p), brandOnly: true },
 };
-const VS_ROUTES = ["vsbags","robes","pajamas","slippers","vsscarves"];   // the order customers see: Bags, Robes, Pajamas, Slippers, Scarves
-const SUB_AR = { midi:"ميدي", maxi:"ماكسي", jackets:"جاكيتات", coats:"بالطوات", scarves:"سكارفات", pajamas:"بجامات", slippers:"سليبرز", robes:"أرواب", vsbags:"شنط", vsscarves:"سكارفات" };
+const VS_ROUTES = ["vsbags","robes","pajamas","slippers","vsscarves","vsgifts"];   // the order customers see: Bags, Robes, Pajamas, Slippers, Scarves, Gift Sets
+const SUB_AR = { midi:"ميدي", maxi:"ماكسي", jackets:"جاكيتات", coats:"بالطوات", scarves:"سكارفات", pajamas:"بجامات", slippers:"سليبرز", robes:"أرواب", vsbags:"شنط", vsscarves:"سكارفات", vsgifts:"مجموعات الهدايا" };
 const LEGACY = { sp:"dresses-sp", midi:"dresses-sp-midi", maxi:"dresses-sp-maxi", md:"dresses-md", jackets:"winter-jackets", coats:"winter-coats", scarves:"winter-scarves" };
 function parseSec(route){
   const [sec, a, b] = route.split("-");
@@ -1155,7 +1159,7 @@ function viewList(route, all){
     const fresh = [...all].sort((a,b) => (b.publishedAt||"").localeCompare(a.publishedAt||"")).slice(0, 8);
     body = `<div class="empty" style="padding:40px 0"><h3>Nothing new yet</h3></div><div class="grid">${fresh.map(p => card(p, true)).join("")}</div>`;
   } else if (false){
-    const VS_EN = { pajamas:"Pajamas", slippers:"Slippers", robes:"Robes", vsbags:"Bags", vsscarves:"Scarves" };
+    const VS_EN = { pajamas:"Pajamas", slippers:"Slippers", robes:"Robes", vsbags:"Bags", vsscarves:"Scarves", vsgifts:"Gift Sets" };
     body = `<section class="vscats" aria-label="Victoria's Secret sections">${VS_ROUTES.map(c => { const l = base.filter(p => catOf(p) === c); if (!l.length) return "";
       const cover = [...l].sort((a, b) => engage(b.handle) - engage(a.handle))[0];
       return `<a class="vscat" href="#vs-${c}"><span class="vsci">${cover && cover.image ? `<img loading="lazy" src="${esc(img(cover.image, W.tile || 600))}" alt="">` : ""}</span><b lang="ar">${SUB_AR[c]}</b><span dir="ltr">${VS_EN[c]}</span><small lang="ar">${arN(l.length)} ${l.length > 2 ? "تصاميم" : "تصميم"}</small></a>`; }).join("")}</section>`;
@@ -1186,7 +1190,7 @@ function viewList(route, all){
 /* Victoria's Secret banners: only on the Victoria's Secret page; official product photos, real discounts from the data */
 function vsBanners(all){
   const vs = all.filter(p => isVS(p));
-  const EN = { vsbags:"Bags", robes:"Robes", pajamas:"Pajamas", slippers:"Slippers", vsscarves:"Scarves" };
+  const EN = { vsbags:"Bags", robes:"Robes", pajamas:"Pajamas", slippers:"Slippers", vsscarves:"Scarves", vsgifts:"Gift Sets" };
   const pick = c => { const l = vs.filter(p => catOf(p) === c && isAvail(p)); if (!l.length) return null;
     const cards = vsColourCards(l), best = Math.max(0, ...cards.map(x => offShown(x) || 0));
     const po = cards.filter(x => x.image && (x.variants || [])[0] && x.variants[0].productOnly); const cover = (po.length ? po : cards.filter(x => x.image)).sort((a, b) => (offShown(b) || 0) - (offShown(a) || 0))[0];
@@ -1417,7 +1421,7 @@ function completeLook(p, all){
     <div class="look-row n${look.length}">${look.map(([slot, c]) => `<a class="look" href="${plink(c)}" data-rec="look" data-slot="${slot}" data-from="${esc(p.handle)}" data-h="${esc(c.handle)}"><span class="slot">${SLOT_NAMES[slot]}</span><span class="lph"><img loading="lazy" decoding="async" src="${esc(img(c.image, 400))}" alt="${esc(BRANDS[brandOf(c)] + " " + c.title)}"></span>
       <span class="lk">${esc(BRANDS[brandOf(c)])}</span><span class="ln">${esc(c.title)}</span><span class="lp${offShown(c) ? " hot" : ""}">${fmt(finalSAR(c))} SAR</span></a>`).join("")}</div></section>`;
 }
-const SIMILAR_CATS = { pajamas:["pajamas"], robes:["robes"], slippers:["slippers"], vsbags:["vsbags"], vsscarves:["vsscarves","scarves"], midi:["midi"], maxi:["maxi"], bags:["bags"], shoes:["shoes"], jackets:["jackets","coats"], coats:["coats","jackets"], scarves:["scarves"] };
+const SIMILAR_CATS = { pajamas:["pajamas"], robes:["robes"], slippers:["slippers"], vsbags:["vsbags"], vsscarves:["vsscarves","scarves"], vsgifts:["vsgifts"], midi:["midi"], maxi:["maxi"], bags:["bags"], shoes:["shoes"], jackets:["jackets","coats"], coats:["coats","jackets"], scarves:["scarves"] };
 function alsoLike(p, all, skip){
   const cats = SIMILAR_CATS[catOf(p)] || [catOf(p)], words = new Set(p.title.toLowerCase().split(/[^a-zà-ú]+/).filter(w => w.length > 3));
   const sim = c => {
@@ -1576,7 +1580,8 @@ function viewItem(all, handle){
       ${COSTS() ? `<p class="calc">${money(p, p.price)}${pct(p) ? " (was " + money(p, p.compare) + ")" : ""} × ${usdRate().toFixed(3)} + ${fmt(extraFor(p))} SAR</p>` : ""}`
       : isVS(p) ? `<p class="sar big${offShown(vpx) ? " hot" : ""}">${fmt(finalSAR(vpx))}<small>SAR</small></p>
       ${offShown(vpx) ? `<p class="eur"><s>${fmt(wasSAR(vpx))} SAR</s><span class="pct">−${offShown(vpx)}%</span></p>` : ""}
-      ${vsv ? `<div class="vsvars" role="group" aria-label="Colours"><p class="small" lang="ar" dir="rtl">${p.variants.length > 1 ? `الألوان المتوفرة (${arN(p.variants.length)}) — ` : ""}اللون المختار: <b dir="ltr">${esc(vsv.color)}</b> · <span class="${vsv.a ? "" : "warnline"}">${vsv.a ? "متوفر" : "غير متوفر بهذا اللون"}</span></p><div class="vsv-row">${p.variants.map((v, k) => `<button class="vsv${v === vsv ? " on" : ""}${v.a === false ? " out" : ""}" data-vsvar="${k}" data-h="${esc(p.handle)}" title="${esc(v.color)}${v.price !== p.price ? " — " + fmt(finalSAR(vsPriced(p, v))) + " SAR" : ""}${v.a ? "" : " — غير متوفر"}" aria-pressed="${v === vsv}"><img loading="lazy" src="${esc(img(v.image, 200))}" alt="${esc(v.color)}"><span dir="ltr">${esc(v.color)}</span></button>`).join("")}</div></div>` : ""}
+      ${catOf(p) === "vsgifts" ? giftLine(p) + giftReview(p) : ""}
+      ${vsv && catOf(p) !== "vsgifts" ? `<div class="vsvars" role="group" aria-label="Colours"><p class="small" lang="ar" dir="rtl">${p.variants.length > 1 ? `الألوان المتوفرة (${arN(p.variants.length)}) — ` : ""}اللون المختار: <b dir="ltr">${esc(vsv.color)}</b> · <span class="${vsv.a ? "" : "warnline"}">${vsv.a ? "متوفر" : "غير متوفر بهذا اللون"}</span></p><div class="vsv-row">${p.variants.map((v, k) => `<button class="vsv${v === vsv ? " on" : ""}${v.a === false ? " out" : ""}" data-vsvar="${k}" data-h="${esc(p.handle)}" title="${esc(v.color)}${v.price !== p.price ? " — " + fmt(finalSAR(vsPriced(p, v))) + " SAR" : ""}${v.a ? "" : " — غير متوفر"}" aria-pressed="${v === vsv}"><img loading="lazy" src="${esc(img(v.image, 200))}" alt="${esc(v.color)}"><span dir="ltr">${esc(v.color)}</span></button>`).join("")}</div></div>` : ""}
       ${vsv && vsNeedsSize(vsv) ? (() => { const rows = vsRows(vsv), sizes = [...new Set(rows.map(r => r.s))], shoe = p.shoeSizes || {};
         const lens = vst.s ? [...new Set(rows.filter(r => r.s === vst.s && r.l).map(r => r.l))] : [];
         return `<div class="vssel" lang="ar" dir="rtl"><p class="small">١. اختاري المقاس${vst.s ? ": <b dir=\"ltr\">" + esc(vst.s) + "</b>" : ""}</p><div class="vsz" dir="ltr">${sizes.map(z => { const ok = rows.some(r => r.s === z && r.a); return `<button data-vssize="${esc(z)}" data-h="${esc(p.handle)}" class="${vst.s === z ? "on" : ""}" ${ok ? "" : "disabled"} aria-pressed="${vst.s === z}">${esc(z)}<small>${esc(shoe[z] || VS_SIZE_AR[z] || "")}</small></button>`; }).join("")}</div>
@@ -1870,7 +1875,7 @@ function drawBrands(all){
     ["Self-Portrait", isSP, "متجر Self-Portrait الرسمي — إسبانيا (eu.self-portrait.com)", "اليورو × سعر الصرف + " + fmt(extra()) + " ر.س (الشنط + " + fmt(extraBags()) + ")", "كل ١٥ دقيقة"],
     ["Mac Duggal", isMD, "متجر Mac Duggal الرسمي — أمريكا (macduggal.com)", "الدولار (بعد الخصم الإضافي حيث يظهر) × " + usdRate() + " + " + fmt(extraMD()) + " ر.س", "كل ١٥ دقيقة"],
     ["Elisabetta Franchi", isEF, "outlet.elisabettafranchi.com — صفحة الفساتين الطويلة ٢ فقط", "اليورو بعد خصم المتجر × سعر الصرف + " + fmt(extraEF()) + " ر.س", "كل ١٥ دقيقة + تحقق بالمتصفح كل ساعة"],
-    ["Victoria's Secret", isVS, "victoriassecret.com/us — منتجات Victoria's Secret فقط", "الدولار × " + usdRate() + " + بجامات " + fmt(extraVS("pajamas")) + " · أرواب " + fmt(extraVS("robes")) + " · شنط " + fmt(extraVS("vsbags")) + " · سليبرز " + fmt(extraVS("slippers")) + " · سكارفات " + fmt(extraVS("vsscarves")) + " ر.س (السكارفات فقط تحت 450 ر.س)", "كل ٣٠ دقيقة"],
+    ["Victoria's Secret", isVS, "victoriassecret.com/us — منتجات Victoria's Secret فقط", "الدولار × " + usdRate() + " + بجامات " + fmt(extraVS("pajamas")) + " · أرواب " + fmt(extraVS("robes")) + " · شنط " + fmt(extraVS("vsbags")) + " · سليبرز " + fmt(extraVS("slippers")) + " · سكارفات " + fmt(extraVS("vsscarves")) + " ر.س (السكارفات فقط تحت 450 ر.س) · مجموعات الهدايا " + fmt(extraVS("vsgifts")) + " ر.س لكل قطعة", "كل ٣٠ دقيقة"],
     ["Lauren Ralph Lauren (التخفيضات الشتوية)", isRL, "Macy's أمريكا (macys.com)", "الدولار × " + usdRate() + " + " + fmt(extraRL()) + " ر.س", "فحص كل ساعة (يحتاج قراءة الصفحات)"],
     ["الجزم (Macy's)", p => isMC(p) && !isLRLSlip(p), "Macy's أمريكا (macys.com)", "الدولار × " + usdRate() + " + " + fmt(extraShoes()) + " ر.س", "فحص كل ساعة (يحتاج قراءة الصفحات)"],
     ["سليبرز Lauren Ralph Lauren (Macy's)", isLRLSlip, "Macy's أمريكا (macys.com) — قسم الجزم", "الدولار × " + usdRate() + " + " + fmt(extraSlipRL()) + " ر.س", "فحص كل ساعة (يحتاج قراءة الصفحات)"],
@@ -2041,6 +2046,7 @@ function viewAdmin(all, page){
       ${priceRow("sExtraSlipRL", "Macy's — سليبرز Lauren Ralph Lauren", "الدولار × ٣٫٧٥", extraSlipRL())}
       ${priceRow("sExtraVS_vsscarves", "Victoria's Secret — سكارفات", "الدولار × سعر الصرف (تظهر فقط إذا كان السعر النهائي أقل من 450 ر.س)", extraVS("vsscarves"))}
       ${priceRow("sExtraVS_slippers", "Victoria's Secret — سليبرز", "الدولار × سعر الصرف", extraVS("slippers"))}
+      ${priceRow("sExtraVS_vsgifts", "Victoria's Secret — مجموعات الهدايا (لكل ملمع)", "الدولار × سعر الصرف + هذا المبلغ × عدد قطع المجموعة", extraVS("vsgifts"))}
       ${priceRow("sExtraRL", "التخفيضات الشتوية", "الدولار × ٣٫٧٥", extraRL())}
       ${priceRow("sExtraShoes", "الجزم (Macy's)", "الدولار × ٣٫٧٥", extraShoes())}
       <p class="small">مثال: فستان بـ €200 → ${fmt(Math.round(200 * rate()))} ر.س + ${fmt(extra())} = <b>${fmt(Math.round(200 * rate() + extra()))} ر.س</b></p>
@@ -2570,7 +2576,7 @@ const IT = { urls:[], text:"", db:null, job:null, pending:null, choice:{}, timer
 const IT_ST = { ready:["Ready for approval","جاهزة للاعتماد","ok"], exists:["Already exists","موجودة في الموقع","info"], added:["Added to the website","أُضيفت للموقع","ok"],
   updated:["Updated existing product","تم تحديث القطعة الموجودة","ok"], review:["Requires manual review","تحتاج مراجعتك","warn"], unavailable:["Source unavailable","المصدر غير متاح","bad"],
   failed:["Failed to retrieve","تعذّرت القراءة","bad"], rejected:["Excluded","مستبعدة","muted"], queued:["Sent to the Macy's check","أُرسلت لفحص Macy's","info"] };
-const IT_CAT = { midi:"Midi dress — ميدي", maxi:"Maxi dress — ماكسي", bags:"Bag — شنطة", pajamas:"Pajamas — بجامات", robes:"Robes — أرواب", vsbags:"Makeup bags — شنط مكياج",
+const IT_CAT = { midi:"Midi dress — ميدي", maxi:"Maxi dress — ماكسي", bags:"Bag — شنطة", pajamas:"Pajamas — بجامات", robes:"Robes — أرواب", vsbags:"Makeup bags — شنط مكياج", vsgifts:"Gift sets — مجموعات الهدايا",
   slippers:"Slippers — سليبرز", jackets:"Jackets — جاكيتات", coats:"Coats — بالطوات", scarves:"Scarves — سكارفات", shoes:"Shoes — أحذية" };
 const IT_BRAND = { sp:"Self-Portrait", md:"Mac Duggal", ef:"ELISABETTA FRANCHI", vs:"Victoria's Secret", macys:"Macy's", sephora:"Sephora", mk:"Makeup" };
 const itLoad = () => fetch(BASE + "intake.json?t=" + Date.now(), { cache:"no-store" }).then(r => r.ok ? r.json() : { jobs:[] }).catch(() => IT.db || { jobs:[] });
@@ -3222,7 +3228,7 @@ function wireAdmin(list){
   $("#aNewDeals").onclick = () => runCheck("new");
   $("#sExtra").onchange = e => { const v = Number(e.target.value); if (!Number.isFinite(v) || v < 0) return toast("أدخلي رقماً بالريال، صفر أو أكثر."); S.settings.extra = v; save(); render(); toast("يُضاف الآن " + fmt(v) + " ر.س لكل فستان Self-Portrait."); };
   $("#sExtraEF").onchange = e => { const v = Number(e.target.value); if (!Number.isFinite(v) || v < 0) return toast("أدخلي رقماً بالريال، صفر أو أكثر."); S.settings.extraEF = v; save(); render(); toast("يُضاف الآن " + fmt(v) + " ر.س لكل فستان ELISABETTA FRANCHI."); };
-  ["pajamas","robes","vsbags","slippers","vsscarves"].forEach(c => { const el = $("#sExtraVS_" + c); if (el) el.onchange = e => { const v = Number(e.target.value); if (!Number.isFinite(v) || v < 0) return toast("أدخلي رقماً بالريال، صفر أو أكثر."); S.settings["extraVS_" + c] = v; save(); render(); toast("يُضاف الآن " + fmt(v) + " ر.س لكل قطعة Victoria's Secret في " + SUB_AR[c] + "."); }; });
+  ["pajamas","robes","vsbags","slippers","vsscarves","vsgifts"].forEach(c => { const el = $("#sExtraVS_" + c); if (el) el.onchange = e => { const v = Number(e.target.value); if (!Number.isFinite(v) || v < 0) return toast("أدخلي رقماً بالريال، صفر أو أكثر."); S.settings["extraVS_" + c] = v; save(); render(); toast("يُضاف الآن " + fmt(v) + " ر.س لكل قطعة Victoria's Secret في " + SUB_AR[c] + "."); }; });
   [["sExtraBL_pajamas","extraBL_pajamas","بجامة Bloomingdale's"],["sExtraBL_robes","extraBL_robes","روب Bloomingdale's"],["sExtraSlipRL","extraSlipRL","سليبرز Lauren Ralph Lauren"]].forEach(([id, key, what]) => { const el = $("#" + id); if (el) el.onchange = e => { const v = Number(e.target.value); if (!Number.isFinite(v) || v < 0) return toast("أدخلي رقماً بالريال، صفر أو أكثر."); S.settings[key] = v; save(); render(); toast("يُضاف الآن " + fmt(v) + " ر.س لكل " + what + "."); }; });
   $("#sExtraShoes").onchange = e => { const v = Number(e.target.value); if (!Number.isFinite(v) || v < 0) return toast("أدخلي رقماً بالريال، صفر أو أكثر."); S.settings.extraShoes = v; save(); render(); toast("يُضاف الآن " + fmt(v) + " ر.س لكل جزمة."); };
   $("#sExtraRL").onchange = e => { const v = Number(e.target.value); if (!Number.isFinite(v) || v < 0) return toast("أدخلي رقماً بالريال، صفر أو أكثر."); S.settings.extraRL = v; save(); render(); toast("يُضاف الآن " + fmt(v) + " ر.س لكل قطعة في التخفيضات الشتوية."); };

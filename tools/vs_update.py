@@ -36,7 +36,27 @@ FIXED = [  # (official product id, catalog, section, exact official name)
     ("5000007992", "accessories-catalog", "vsbags", "4-Piece Makeup Bag"),
     ("5000008768", "accessories-catalog", "vsbags", "2-Piece Makeup Bag"),
     ("5000011697", "accessories-catalog", "vsbags", "4-Piece Nested Beauty Case Set"),
+    # Gift Sets — مجموعات الهدايا (owner, 9 Dec 2026): lip gloss gift sets, one product per complete set
+    ("1128620100", "beauty-catalog", "vsgifts", "5-Piece Mistle Glow Gloss Gift Set ft. Exclusive Holiday Flavors"),
+    ("1128590000", "beauty-catalog", "vsgifts", "8 Days of Flavor Gloss Gift Set ft. Bestselling, Fan-Favorite Shades"),
+    ("1128792100", "beauty-catalog", "vsgifts", "5-Piece Ultimate Lip Gift Set ft. Top Shades of Gloss, Glow Oil, & Plumper"),
+    ("1128987800", "beauty-catalog", "vsgifts", "3-Piece Gloss the Halls Gift Set ft. Mini Holiday Exclusives"),
+    ("1129294200", "beauty-catalog", "vsgifts", "KISS KIT 4-Piece Lip Care Gift Set"),
+    ("1128911000", "beauty-catalog", "vsgifts", "Lil Lippies Holiday Exclusive Gummy Lip Gloss Gift Set"),
 ]
+# Gift sets: the count shown to customers and the owner's markup (20 SAR per lip piece; "size" = extra SAR added only when
+# a set's size/weight needs more than that). "gloss" is set only when the official page confirms every piece is a gloss;
+# "review" is an admin-only note (simple Arabic) for anything that could not be confirmed.
+GIFTS = {
+    "1128620100": {"pieces": 5, "gloss": 5, "size": 0},
+    "1128590000": {"pieces": 8, "gloss": 8, "size": 0},
+    "1128792100": {"pieces": 5, "gloss": None, "size": 0,
+                   "review": "ليست كلها ملمعات: المجموعة ٥ قطع (ملمع، ملمع لامع، بلامبر، زيت شفاه، ماسك شفاه). حُسبت الإضافة ٢٠ ر.س لكل قطعة — راجعيها."},
+    "1128987800": {"pieces": 3, "gloss": 3, "size": 0},
+    "1129294200": {"pieces": 4, "gloss": None, "size": 0,
+                   "review": "ليست كلها ملمعات: ٢ زيت شفاه + ملمع واحد + ماسك شفاه في علبة. حُسبت الإضافة ٢٠ ر.س لكل قطعة — راجعيها."},
+    "1128911000": {"pieces": 3, "gloss": 3, "size": 0},
+}
 SLIPPERS_PAGE = SITE + "/us/vs/sleepwear/slippers"
 GAL = {}
 NO_MODEL = {"offModelFront", "offModelBack", "offModelSide", "digitalOffModelFront", "digitalOffModelBack", "detail", "flat", "flatFront", "flatBack"}
@@ -187,7 +207,7 @@ def gallery(images, section):
     if section in ("slippers", "vsscarves"):
         prod = [n for n in names if product_only(n)]
         return prod or names
-    return names
+    return names   # bags and gift sets: every official picture, in the store's own order
 
 
 SIZE_ORDER = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "XS/S", "M/L", "XL/XXL", "One Size", "O/S"]
@@ -356,6 +376,8 @@ def build(pid, catalog, section, name, pd):
         g.setdefault("genericId", gid)
     groups = [g for g in pd.values() if (g.get("shortDescription") or "").strip() == name] or \
              [g for g in pd.values() if (g.get("shortDescription") or "").strip().lower() == name.lower()]
+    if not groups and section == "vsgifts" and len(pd) == 1:
+        groups = list(pd.values())   # a gift set's own page carries only that set (its name may differ in punctuation)
     if not groups:
         return None, "the page does not show a product called «%s»" % name
     url = f"{SITE}/us/vs/{catalog}/{pid}"
@@ -740,6 +762,9 @@ def main():
             continue
         time.sleep(2)
         n["catalog"] = catalog
+        if section == "vsgifts" and pid in GIFTS:
+            g = GIFTS[pid]
+            n.update(pieces=g["pieces"], gloss=g["gloss"], giftAdd=g["pieces"] * 20 + g["size"], review=g.get("review", ""))
         n["checkedAt"] = ts
         n["firstSeen"] = (o or {}).get("firstSeen", ts)
         if o:
@@ -761,7 +786,7 @@ def main():
             else:
                 n["lastChanged"], n["changes"] = o.get("lastChanged", ts), o.get("changes", [])
         else:
-            first = "Newly added: Victoria's Secret scarf under 450 SAR" if section == "vsscarves" else "Newly discovered on sale"
+            first = "Newly added: Victoria's Secret scarf under 450 SAR" if section == "vsscarves" else "Newly added: Victoria's Secret gift set" if section == "vsgifts" else "Newly discovered on sale"
             n["lastChanged"], n["changes"] = ts, [first]
             items.append(U.change_item(n, [first]))
         n["arDesc"] = ar.get(h, "")
