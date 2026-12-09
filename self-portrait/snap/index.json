@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-09T19:20:28Z",
- "sig": "44857d2562117612",
+ "generatedAt": "2026-12-09T19:48:58Z",
+ "sig": "8526f5273520f8f4",
  "rate": 3.75,
  "add": 248,
- "products": 16,
+ "products": 14,
  "images": [
   {
-   "file": "vs-pajamas-12091920-01.jpg",
+   "file": "vs-pajamas-12091948-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091920-02.jpg",
+   "file": "vs-pajamas-12091948-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -64,36 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091920-03.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
-    {
-     "h": "vs-5000000360",
-     "title": "CozyFlannel™ Cotton Long Pajama Set",
-     "color": "Lipstick Candy Cane Stripes",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/10/02/01/112534037USW_OF_F.jpg",
-     "usd": 35,
-     "usdWas": 79.95,
-     "pct": 56,
-     "now": 379,
-     "was": 548
-    },
-    {
-     "h": "vs-5000000360",
-     "title": "CozyFlannel™ Cotton Long Pajama Set",
-     "color": "Sexy Little Pink Plaid",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/08/28/01/112744597UR3_OF_F.jpg",
-     "usd": 35,
-     "usdWas": 79.95,
-     "pct": 56,
-     "now": 379,
-     "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12091920-04.jpg",
+   "file": "vs-pajamas-12091948-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,7 +93,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091920-05.jpg",
+   "file": "vs-pajamas-12091948-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -151,7 +122,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091920-06.jpg",
+   "file": "vs-pajamas-12091948-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -180,7 +151,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091920-07.jpg",
+   "file": "vs-pajamas-12091948-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -209,7 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091920-08.jpg",
+   "file": "vs-pajamas-12091948-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
