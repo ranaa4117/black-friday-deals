@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-09T15:44:54Z",
- "sig": "804f759d716833cb",
+ "generatedAt": "2026-12-09T16:14:47Z",
+ "sig": "efe855de209f895a",
  "rate": 3.75,
  "add": 248,
- "products": 18,
+ "products": 17,
  "images": [
   {
-   "file": "vs-pajamas-12091544-01.jpg",
+   "file": "vs-pajamas-12091614-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091544-02.jpg",
+   "file": "vs-pajamas-12091614-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -64,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091544-03.jpg",
+   "file": "vs-pajamas-12091614-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091544-04.jpg",
+   "file": "vs-pajamas-12091614-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091544-05.jpg",
+   "file": "vs-pajamas-12091614-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -151,7 +151,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091544-06.jpg",
+   "file": "vs-pajamas-12091614-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091544-07.jpg",
+   "file": "vs-pajamas-12091614-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -209,7 +209,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091544-08.jpg",
+   "file": "vs-pajamas-12091614-08.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -238,7 +238,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091544-09.jpg",
+   "file": "vs-pajamas-12091614-09.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -251,17 +251,6 @@
      "usdWas": 89.95,
      "pct": 44,
      "now": 435,
-     "was": 585
-    },
-    {
-     "h": "vs-5000000279",
-     "title": "Signature Satin Long Pajama Set",
-     "color": "Party On Purple & Scuba Blue",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/06/25/01/112910777UUS_OF_F.jpg",
-     "usd": 59.99,
-     "usdWas": 89.95,
-     "pct": 33,
-     "now": 473,
      "was": 585
     }
    ]
