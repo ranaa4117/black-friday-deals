@@ -638,7 +638,7 @@ const PASS_HASH = "d6f7961e955b42afb04e910ef174ce7b82af4efe180a05605bc68aee28cad
 const REPO = "ranaa4117/black-friday-deals";
 const WORKFLOW = "self-portrait-update.yml";
 const LS = "sp-edit-v1";
-const APP_VERSION = "71";
+const APP_VERSION = "72";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
@@ -2690,7 +2690,7 @@ function drawIntake(){
 /* ---------- Create Snapchat Design — إنشاء تصميم سناب (inside Snapchat Promotions) ----------
    Products come from the site's own data (same prices, discounts and photos the customers see).
    Each design is drawn in the browser at exactly 1080 × 1920 and kept on this device (IndexedDB) until deleted. */
-const SG = { mode:"pairs", sugFor:"", open:false, q:"", brand:"", cat:"", disc:false, limit:60, sel:[], per:2, bg:"white", side:"left", title:"", designs:[], busy:false, imgIx:null, msg:"" };
+const SG = { mode:"pairs", sugFor:"", open:false, phone:"", q:"", brand:"", cat:"", disc:false, limit:60, sel:[], per:2, bg:"white", side:"left", title:"", designs:[], busy:false, imgIx:null, msg:"" };
 const SG_W = 1080, SG_H = 1920;
 const sgDB = () => new Promise((ok, no) => { const r = indexedDB.open("ro-snap", 1); r.onupgradeneeded = () => r.result.createObjectStore("designs", { keyPath:"id" }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 const sgTx = async (mode, fn) => { const db = await sgDB(); return new Promise((ok, no) => { const t = db.transaction("designs", mode), s = t.objectStore("designs"); const r = fn(s); t.oncomplete = () => ok(r && r.result); t.onerror = () => no(t.error); }); };
@@ -2796,8 +2796,13 @@ async function sgFonts(){
 }
 /* mandatory on every design: the order / contact line, centred at the bottom inside Snapchat's safe area.
    Drawn as two runs (Arabic right, number left) so the number is never re-ordered by right-to-left text. */
-const SG_CONTACT_AR = "للطلبات والتواصل", SG_CONTACT_NUM = "+966 59 404 8036";
-function sgContact(x){
+const SG_CONTACT_AR = "للطلبات والتواصل";
+/* Contact Phone Number — رقم التواصل: the numbers offered in the tool (after +966). Edit this list to add or fix a number.
+   No number is pre-selected: one must be chosen before any design is generated. Designs saved before this option keep the first number. */
+const SG_PHONES = ["59 404 8036", "50 941 620"];
+const sgPhoneTxt = n => "+966 " + n;
+function sgContact(x, num){
+  const SG_CONTACT_NUM = sgPhoneTxt(num);
   const y = 1612, gap = 16;
   x.save(); x.direction = "rtl"; x.font = `500 36px Tajawal, "Noto Naskh Arabic", "Geeza Pro", Arial, sans-serif`; const aw = x.measureText(SG_CONTACT_AR).width;
   x.direction = "ltr"; x.font = `400 36px ${SG_SANS}`; const nw = x.measureText(SG_CONTACT_NUM).width;
@@ -2847,7 +2852,8 @@ async function sgDraw(items, opts){
   if (photos.some(p => !p)) throw new Error("photo");
   const solo = items.length === 1;
   const top = opts.title ? 330 : 280, bottom = 1520;
-  sgContact(x);
+  if (!opts.phone) throw new Error("nophone");
+  sgContact(x, opts.phone);
   if (solo){
     const it = items[0], fr = sgFrame(photos[0]), ch = bottom - top, cw = 960, X = 60, Y = top + 10;
     x.fillStyle = cardBg; sgRound(x, X, Y, cw, ch - 20, 26); x.fill(); x.strokeStyle = border; x.lineWidth = 2; x.stroke();
@@ -2879,11 +2885,12 @@ async function sgDraw(items, opts){
 const sgBlob = c => new Promise(ok => c.toBlob(ok, "image/png"));
 /* a design is drawn from the products' LATEST data each time (never from old saved prices) */
 async function sgMake(keys, opts, id){
+  opts = Object.assign({}, opts); if (id && !opts.phone) opts.phone = SG_PHONES[0];
   const by = sgByKey(), items = keys.map(k => by.get(k)).filter(Boolean);
   const gone = keys.filter(k => !by.has(k));
   if (gone.length) throw new Error("بعض القطع لم تعد في الموقع");
   const bad = items.filter(i => i.problem); if (bad.length) throw new Error(bad.map(i => i.name + ": " + i.problem).join("، "));
-  let c; try { c = await sgDraw(items, opts); } catch (e) { throw new Error(e.message === "photo" ? "تعذّر تحميل صورة إحدى القطع من المتجر" : e.message); }
+  let c; try { c = await sgDraw(items, opts); } catch (e) { throw new Error(e.message === "photo" ? "تعذّر تحميل صورة إحدى القطع من المتجر" : e.message === "nophone" ? "اختاري رقم التواصل أولاً" : e.message); }
   const blob = await sgBlob(c);
   const d = { id: id || ("d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), keys, opts, at: Date.now(), blob,
     items: items.map(i => ({ name:i.name, brand:i.brand, now:i.now, was:i.was, pct:i.pct })) };
@@ -2891,8 +2898,9 @@ async function sgMake(keys, opts, id){
 }
 async function sgGenerate(){
   if (SG.busy || !SG.sel.length) return;
+  if (!SG.phone){ SG.msg = "اختاري رقم التواصل أولاً — لا يُنشأ أي تصميم بدون رقم."; return drawSnapGen(); }
   SG.busy = true; SG.msg = "جارٍ إنشاء التصاميم…"; drawSnapGen();
-  const opts = { bg: SG.bg, side: SG.side, title: SG.title.trim(), outfit: SG.mode === "outfit" }, per = SG.mode === "outfit" ? SG.sel.length : SG.per, made = [], errs = [];
+  const opts = { bg: SG.bg, side: SG.side, title: SG.title.trim(), outfit: SG.mode === "outfit", phone: SG.phone }, per = SG.mode === "outfit" ? SG.sel.length : SG.per, made = [], errs = [];
   if (SG.mode === "outfit" && (SG.sel.length < 2 || SG.sel.length > 3)){ SG.busy = false; SG.msg = "الطقم يحتاج قطعتين أو ثلاث قطع."; return drawSnapGen(); }
   for (let i = 0; i < SG.sel.length; i += per){
     const keys = SG.sel.slice(i, i + per);
@@ -2938,7 +2946,7 @@ let sgURLs = [];
 function drawSnapGen(){
   const box = $("#snapGen"); if (!box) return;
   sgURLs.forEach(u => URL.revokeObjectURL(u)); sgURLs = [];
-  if (!SG.open){ box.innerHTML = `<button class="btn solid" id="sgOpen">Create Snapchat Design — <span lang="ar">إنشاء تصميم سناب</span></button>${SG.designs.length ? ` <span class="small">${arN(SG.designs.length)} تصميم محفوظ على هذا الجهاز</span>` : ""}`; $("#sgOpen").onclick = () => { SG.open = true; ensureMK().then(drawSnapGen); drawSnapGen(); }; return; }
+  if (!SG.open){ box.innerHTML = `<button class="btn solid" id="sgOpen">Create Snapchat Design — <span lang="ar">إنشاء تصميم سناب</span></button>${SG.designs.length ? ` <span class="small">${arN(SG.designs.length)} تصميم محفوظ على هذا الجهاز</span>` : ""}`; $("#sgOpen").onclick = () => { SG.open = true; SG.phone = ""; ensureMK().then(drawSnapGen); drawSnapGen(); }; return; }
   const all = sgCatalog(), by = new Map(all.map(x => [x.key, x]));
   const q = SG.q.trim().toLowerCase();
   const brands = [...new Set(all.map(x => x.brand))].sort(), cats = [...new Set(all.filter(x => !SG.brand || x.brand === SG.brand).map(x => x.cat))].sort();
@@ -2975,8 +2983,10 @@ function drawSnapGen(){
       <label>الخلفية <select id="sgBg"><option value="white" ${SG.bg === "white" ? "selected" : ""}>أبيض</option><option value="pink" ${SG.bg === "pink" ? "selected" : ""}>وردي فاتح</option></select></label>
       <label>مكان صورة القطعة <select id="sgSide"><option value="left" ${SG.side === "left" ? "selected" : ""}>يسار (السعر يمين)</option><option value="right" ${SG.side === "right" ? "selected" : ""}>يمين (السعر يسار)</option></select></label>
       <label>عنوان صغير تحت الاسم (اختياري) <input id="sgTitle" dir="ltr" maxlength="40" value="${esc(SG.title)}" placeholder="مثال: Victoria's Secret Pajamas"></label>
+      <label><b>Contact Phone Number — رقم التواصل</b> <span class="warnline">(إلزامي)</span> <select id="sgPhone" required><option value="" ${SG.phone ? "" : "selected"}>— اختاري الرقم —</option>${SG_PHONES.map(n => `<option value="${esc(n)}" dir="ltr" ${SG.phone === n ? "selected" : ""}>${esc(sgPhoneTxt(n))}</option>`).join("")}</select></label>
+      <p class="small">${SG.phone ? `يظهر أسفل كل صورة في هذه الدفعة: <span lang="ar">${SG_CONTACT_AR}</span> <span dir="ltr">${esc(sgPhoneTxt(SG.phone))}</span>` : "اختاري رقم التواصل الذي يظهر أسفل الصور. يمكنك تغييره لكل تصميم أو دفعة جديدة."}</p>
       <p class="small">التصميم: أنيق وبسيط — صورة القطعة الحقيقية من الموقع بجانب سعرها. السعر الأصلي مشطوب والسعر بعد الخصم والنسبة فقط للقطع المخفّضة، وللقطع غير المخفّضة سعرها العادي فقط.</p>
-      <button class="btn solid" id="sgGo" ${!sel.length || SG.busy || (SG.mode === "outfit" && (sel.length < 2 || sel.length > 3)) ? "disabled" : ""}>${SG.mode === "outfit" ? "إنشاء صورة الطقم — Generate Outfit Design" : `Generate Designs — إنشاء التصاميم (${arN(Math.ceil(sel.length / SG.per) || 0)})`}</button>
+      <button class="btn solid" id="sgGo" ${!sel.length || !SG.phone || SG.busy || (SG.mode === "outfit" && (sel.length < 2 || sel.length > 3)) ? "disabled" : ""}>${SG.mode === "outfit" ? "إنشاء صورة الطقم — Generate Outfit Design" : `Generate Designs — إنشاء التصاميم (${arN(Math.ceil(sel.length / SG.per) || 0)})`}</button>
       ${SG.msg ? `<p class="small" lang="ar">${esc(SG.msg)}</p>` : ""}
     </div>
    </div>
@@ -2985,7 +2995,7 @@ function drawSnapGen(){
     ${SG.designs.length ? '<button class="btn quiet" id="sgAll">تنزيل الكل (ZIP)</button>' : ""}</div>
    <div class="snapgrid">${SG.designs.map((d, i) => { const u = URL.createObjectURL(d.blob); sgURLs.push(u);
      return `<figure class="snapfig"><a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="" width="216" height="384"></a>
-      <figcaption>${d.opts && d.opts.outfit ? '<b lang="ar">طقم</b><br>' : ""}${d.items.map(t => `<span dir="ltr">${esc(t.name)} · ${fmt(t.now)} SAR${t.pct ? " (−" + t.pct + "%)" : ""}</span>`).join("<br>")}<br><span class="muted">${esc(when(new Date(d.at).toISOString()))}</span></figcaption>
+      <figcaption>${d.opts && d.opts.outfit ? '<b lang="ar">طقم</b><br>' : ""}${d.items.map(t => `<span dir="ltr">${esc(t.name)} · ${fmt(t.now)} SAR${t.pct ? " (−" + t.pct + "%)" : ""}</span>`).join("<br>")}<br><span class="muted" dir="ltr">${esc(sgPhoneTxt((d.opts && d.opts.phone) || SG_PHONES[0]))}</span><br><span class="muted">${esc(when(new Date(d.at).toISOString()))}</span></figcaption>
       <div class="sgacts"><button class="btn quiet" data-sgdl="${esc(d.id)}">تنزيل PNG</button><button class="btn quiet" data-sgre="${esc(d.id)}">إعادة إنشاء</button><button class="btn quiet" data-sged="${esc(d.id)}">تعديل القطع</button><button class="btn quiet" data-sgdel="${esc(d.id)}">حذف</button></div></figure>`; }).join("")}</div>
   </div></div>`;
   const keep = (id, fn) => { const el = $(id); if (el) fn(el); };
@@ -3000,6 +3010,7 @@ function drawSnapGen(){
   keep("#sgBg", el => el.onchange = () => { SG.bg = el.value; });
   keep("#sgSide", el => el.onchange = () => { SG.side = el.value; });
   keep("#sgTitle", el => el.oninput = () => { SG.title = el.value; });
+  keep("#sgPhone", el => el.onchange = () => { SG.phone = el.value; SG.msg = ""; drawSnapGen(); });
   keep("#sgGo", el => el.onclick = sgGenerate);
   keep("#sgAll", el => el.onclick = async () => sgDownload(await sgZip(SG.designs.slice().reverse().map((d, i) => ({ name: sgName(d, i), blob: d.blob }))), "raghad-snapchat-designs.zip"));
   box.querySelectorAll("[data-sgk]").forEach(c => c.onchange = () => { const k = c.dataset.sgk;
@@ -3014,7 +3025,7 @@ function drawSnapGen(){
   box.querySelectorAll("[data-sgdel]").forEach(b => b.onclick = async () => { if (!confirmNow("حذف هذا التصميم؟")) return; await sgDel(b.dataset.sgdel); await sgRefresh(); });
   box.querySelectorAll("[data-sgre]").forEach(b => b.onclick = async () => { const d = find(b.dataset.sgre); b.disabled = true; b.textContent = "جارٍ…";
     try { await sgMake(d.keys, d.opts, d.id); SG.msg = "أُعيد إنشاء التصميم بآخر الأسعار."; } catch (e) { SG.msg = "تعذّرت إعادة الإنشاء: " + e.message; } await sgRefresh(); });
-  box.querySelectorAll("[data-sged]").forEach(b => b.onclick = () => { const d = find(b.dataset.sged); SG.sel = d.keys.slice(); SG.mode = d.opts && d.opts.outfit ? "outfit" : "pairs"; SG.per = d.keys.length === 1 ? 1 : 2; Object.assign(SG, { bg: d.opts.bg, side: d.opts.side, title: d.opts.title || "" });
+  box.querySelectorAll("[data-sged]").forEach(b => b.onclick = () => { const d = find(b.dataset.sged); SG.sel = d.keys.slice(); SG.mode = d.opts && d.opts.outfit ? "outfit" : "pairs"; SG.per = d.keys.length === 1 ? 1 : 2; Object.assign(SG, { bg: d.opts.bg, side: d.opts.side, title: d.opts.title || "", phone: d.opts.phone || SG_PHONES[0] });
     drawSnapGen(); box.scrollIntoView({ behavior:"smooth" }); });
 }
 const confirmNow = m => window.confirm(m);
