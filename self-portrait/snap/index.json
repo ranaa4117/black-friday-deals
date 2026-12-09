@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-09T14:47:04Z",
- "sig": "3caa566aea95e35f",
+ "generatedAt": "2026-12-09T15:16:30Z",
+ "sig": "dd02188546c5a021",
  "rate": 3.75,
  "add": 248,
- "products": 23,
+ "products": 19,
  "images": [
   {
-   "file": "vs-pajamas-12091446-01.jpg",
+   "file": "vs-pajamas-12091516-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091446-02.jpg",
+   "file": "vs-pajamas-12091516-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -44,35 +44,6 @@
      "title": "CozyFlannel™ Cotton Long Pajama Set",
      "color": "Blue Skiing Print W Bombshell Pink",
      "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/11/13/04/112534027ZBN_OF_F.jpg",
-     "usd": 35,
-     "usdWas": 79.95,
-     "pct": 56,
-     "now": 379,
-     "was": 548
-    },
-    {
-     "h": "vs-5000000360",
-     "title": "CozyFlannel™ Cotton Long Pajama Set",
-     "color": "Lipstick Dots",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/10/21/01/112534027ZCG_OF_F.jpg",
-     "usd": 35,
-     "usdWas": 79.95,
-     "pct": 56,
-     "now": 379,
-     "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12091446-03.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
-    {
-     "h": "vs-5000000360",
-     "title": "CozyFlannel™ Cotton Long Pajama Set",
-     "color": "Green Dots",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/10/21/01/112534027ZCI_OF_F.jpg",
      "usd": 35,
      "usdWas": 79.95,
      "pct": 56,
@@ -93,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091446-04.jpg",
+   "file": "vs-pajamas-12091516-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,36 +93,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091446-05.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
-    {
-     "h": "vs-5000000360",
-     "title": "CozyFlannel™ Cotton Long Pajama Set",
-     "color": "Pink Shimmer Heritage Stripes",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/11/17/02/112744597URA_OF_F.jpg",
-     "usd": 35,
-     "usdWas": 79.95,
-     "pct": 56,
-     "now": 379,
-     "was": 548
-    },
-    {
-     "h": "vs-5000000360",
-     "title": "CozyFlannel™ Cotton Long Pajama Set",
-     "color": "Velvet Pine Tartan",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/11/13/04/112744597ZCK_OF_F.jpg",
-     "usd": 35,
-     "usdWas": 79.95,
-     "pct": 56,
-     "now": 379,
-     "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12091446-06.jpg",
+   "file": "vs-pajamas-12091516-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -180,7 +122,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091446-07.jpg",
+   "file": "vs-pajamas-12091516-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -209,7 +151,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091446-08.jpg",
+   "file": "vs-pajamas-12091516-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -238,7 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091446-09.jpg",
+   "file": "vs-pajamas-12091516-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -267,7 +209,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091446-10.jpg",
+   "file": "vs-pajamas-12091516-08.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -296,7 +238,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091446-11.jpg",
+   "file": "vs-pajamas-12091516-09.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -325,7 +267,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091446-12.jpg",
+   "file": "vs-pajamas-12091516-10.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
