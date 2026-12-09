@@ -3,9 +3,9 @@
   {
    "key": "stale:shoes.json",
    "at": "2026-12-05T21:03:49Z",
-   "updated": "2026-12-09T17:50:20Z",
+   "updated": "2026-12-09T18:50:11Z",
    "status": "open",
-   "problem": "أسعار Macy's (الجزم): لم تتحدّث منذ 96 ساعة",
+   "problem": "أسعار Macy's (الجزم): لم تتحدّث منذ 97 ساعة",
    "fix": "تبقى آخر الأسعار المؤكدة. الفحص الدوري يحدّثها كلما سُمح له بفتح صفحات Macy's.",
    "n": 6,
    "src": "auto",
@@ -20,9 +20,9 @@
   {
    "key": "stale:winter.json",
    "at": "2026-12-05T21:03:49Z",
-   "updated": "2026-12-09T17:50:20Z",
+   "updated": "2026-12-09T18:50:10Z",
    "status": "open",
-   "problem": "أسعار Macy's (التخفيضات الشتوية): لم تتحدّث منذ 96 ساعة",
+   "problem": "أسعار Macy's (التخفيضات الشتوية): لم تتحدّث منذ 97 ساعة",
    "fix": "تبقى آخر الأسعار المؤكدة. الفحص الدوري يحدّثها كلما سُمح له بفتح صفحات Macy's.",
    "n": 7,
    "src": "auto",
@@ -37,10 +37,10 @@
   {
    "key": "efprice:ef-abr2857e2110",
    "at": "2026-12-09T14:47:40Z",
-   "updated": "2026-12-09T17:50:20Z",
+   "updated": "2026-12-09T18:50:07Z",
    "status": "progress",
    "problem": "«Abito Red Carpet in crépe con stampa pitone — Nero» (Elisabetta Franchi): لم تظهر في صفحة المتجر المعتمدة (الصفحة ٢) عند التحقق",
-   "fix": "لا يحتاج تعديلاً: الفستان يبقى في الموقع بسعره المؤكد، ويعود تلقائياً لمكانه كلما رجع للصفحة ٢. الفحص الدوري يستمر بمقارنة سعره كل ساعة، ويُغلق هذا البند تلقائياً بعد التحقق.",
+   "fix": "تبقى بآخر سعر مؤكد وتُعلَّم «غير مؤكد»، ويُعاد التحقق كل ساعة.",
    "n": 4,
    "src": "auto",
    "desc": "«Abito Red Carpet in crépe con stampa pitone — Nero» (Elisabetta Franchi): لم تظهر في صفحة المتجر المعتمدة (الصفحة ٢) عند التحقق",
@@ -50,23 +50,6 @@
    "brand": "Elisabetta Franchi",
    "priority": "high",
    "investigation": "الفحص الآلي فتح صفحة Elisabetta Franchi المعتمدة (الصفحة ٢) في متصفح حقيقي وقارن السعر الأصلي والخصم والسعر بعد الخصم. | فحص ٩ ديسمبر 18:10 غرينتش: قارنّا سجلات التحديث: كل مرة ظهر فيها الفستان كانت صفحة ٢ فيها ٢٤ قطعة (15:26 و16:40)، وكل مرة اختفى كانت فيها ٢٣ قطعة (15:41 و16:10 و16:56). الفستان لا يختفي من موقعك أبداً: يبقى ظاهراً بنفس السعر المؤكد (€ 650 بخصم 35% = € 423) فقط ينزل في الترتيب عندما لا يكون في الصفحة ٢."
-  },
-  {
-   "key": "efprice:ef-abr2857e2110",
-   "at": "2026-12-09T09:45:21Z",
-   "updated": "2026-12-09T11:47:56Z",
-   "status": "resolved",
-   "problem": "«Abito Red Carpet in crépe con stampa pitone — Nero» (Elisabetta Franchi): لم تظهر في صفحة المتجر المعتمدة (الصفحة ٢) عند التحقق",
-   "fix": "السعر الأصلي والخصم والسعر بعد الخصم مطابقة لصفحة المتجر. تم التحقق.",
-   "n": 3,
-   "src": "auto",
-   "desc": "«Abito Red Carpet in crépe con stampa pitone — Nero» (Elisabetta Franchi): لم تظهر في صفحة المتجر المعتمدة (الصفحة ٢) عند التحقق",
-   "cause": "لم يُحدَّد السبب بعد.",
-   "verification": "الفحص الآلي في 2026-12-09 11:47 UTC أعاد التحقق ووجد المشكلة غير موجودة.",
-   "related": [],
-   "brand": "Elisabetta Franchi",
-   "priority": "high",
-   "investigation": "الفحص الآلي فتح صفحة Elisabetta Franchi المعتمدة (الصفحة ٢) في متصفح حقيقي وقارن السعر الأصلي والخصم والسعر بعد الخصم."
   },
   {
    "key": "stale:shoes.json",
@@ -272,6 +255,23 @@
     "2026-11-24T17:46:21Z"
    ],
    "verification": ""
+  },
+  {
+   "key": "efprice:ef-abr2857e2110",
+   "at": "2026-12-09T09:45:21Z",
+   "updated": "2026-12-09T11:47:56Z",
+   "status": "resolved",
+   "problem": "«Abito Red Carpet in crépe con stampa pitone — Nero» (Elisabetta Franchi): لم تظهر في صفحة المتجر المعتمدة (الصفحة ٢) عند التحقق",
+   "fix": "السعر الأصلي والخصم والسعر بعد الخصم مطابقة لصفحة المتجر. تم التحقق.",
+   "n": 3,
+   "src": "auto",
+   "desc": "«Abito Red Carpet in crépe con stampa pitone — Nero» (Elisabetta Franchi): لم تظهر في صفحة المتجر المعتمدة (الصفحة ٢) عند التحقق",
+   "cause": "لم يُحدَّد السبب بعد.",
+   "verification": "الفحص الآلي في 2026-12-09 11:47 UTC أعاد التحقق ووجد المشكلة غير موجودة.",
+   "related": [],
+   "brand": "Elisabetta Franchi",
+   "priority": "high",
+   "investigation": "الفحص الآلي فتح صفحة Elisabetta Franchi المعتمدة (الصفحة ٢) في متصفح حقيقي وقارن السعر الأصلي والخصم والسعر بعد الخصم."
   },
   {
    "key": "stale:full.json",
