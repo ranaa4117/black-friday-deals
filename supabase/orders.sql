@@ -19,6 +19,8 @@ create table if not exists public.orders (
 alter table public.orders add column if not exists order_no text not null default '';
 alter table public.orders add column if not exists kind text not null default 'regular';   -- regular | makeup (makeup orders show only in طلبات الميكب)
 alter table public.orders add column if not exists status text not null default '';   -- makeup tab only: '' | تم الطلب | تم الشحن
+alter table public.orders add column if not exists ordered boolean not null default false;   -- makeup tab check mark «تم الطلب»
+alter table public.orders add column if not exists shipped boolean not null default false;   -- makeup tab check mark «تم الشحن»
 alter table public.orders enable row level security;
 revoke all on public.orders from anon, authenticated;
 
@@ -47,6 +49,8 @@ begin
       order_no = left(coalesce(p_row->>'order_no', order_no),60),
       kind = case when p_row ? 'kind' then v_kind else kind end,
       status = case when p_row->>'status' in ('','تم الطلب','تم الشحن') then p_row->>'status' else status end,
+      ordered = case when p_row ? 'ordered' then coalesce((p_row->>'ordered')::boolean, false) else ordered end,
+      shipped = case when p_row ? 'shipped' then coalesce((p_row->>'shipped')::boolean, false) else shipped end,
       customer = left(coalesce(p_row->>'customer', customer),200), phone = left(coalesce(p_row->>'phone', phone),40),
       details = left(coalesce(p_row->>'details', details),2000), item = left(coalesce(p_row->>'item', item),300),
       price = case when p_row ? 'price' then nullif(p_row->>'price','')::numeric else price end,
