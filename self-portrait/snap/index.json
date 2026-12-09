@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-09T17:15:28Z",
- "sig": "61354a6e03727867",
+ "generatedAt": "2026-12-09T17:47:40Z",
+ "sig": "724c1ba6b13709e0",
  "rate": 3.75,
  "add": 248,
  "products": 18,
  "images": [
   {
-   "file": "vs-pajamas-12091715-01.jpg",
+   "file": "vs-pajamas-12091747-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091715-02.jpg",
+   "file": "vs-pajamas-12091747-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -64,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091715-03.jpg",
+   "file": "vs-pajamas-12091747-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091715-04.jpg",
+   "file": "vs-pajamas-12091747-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091715-05.jpg",
+   "file": "vs-pajamas-12091747-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -151,7 +151,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091715-06.jpg",
+   "file": "vs-pajamas-12091747-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091715-07.jpg",
+   "file": "vs-pajamas-12091747-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -198,8 +198,8 @@
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
-     "color": "Heather Violet Haze",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/08/12/00/112911807SZ6_OF_F.jpg",
+     "color": "Blue",
+     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/08/23/10/1128624133M3_OF_F.jpg",
      "usd": 54.99,
      "usdWas": 79.95,
      "pct": 31,
@@ -209,7 +209,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091715-08.jpg",
+   "file": "vs-pajamas-12091747-08.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -238,7 +238,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12091715-09.jpg",
+   "file": "vs-pajamas-12091747-09.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
