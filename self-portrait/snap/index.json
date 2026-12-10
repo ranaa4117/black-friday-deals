@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-10T14:22:38Z",
- "sig": "54eaef97e24c0259",
+ "generatedAt": "2026-12-10T15:46:52Z",
+ "sig": "b6014b07fb2e274e",
  "rate": 3.75,
  "add": 248,
- "products": 9,
+ "products": 8,
  "images": [
   {
-   "file": "vs-pajamas-12101422-01.jpg",
+   "file": "vs-pajamas-12101546-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12101422-02.jpg",
+   "file": "vs-pajamas-12101546-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -64,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12101422-03.jpg",
+   "file": "vs-pajamas-12101546-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -93,21 +93,10 @@
    ]
   },
   {
-   "file": "vs-pajamas-12101422-04.jpg",
+   "file": "vs-pajamas-12101546-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
-    {
-     "h": "vs-5000000279",
-     "title": "Signature Satin Long Pajama Set",
-     "color": "Yacht Blue",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/02/17/01/1127044541K3_OF_F.jpg",
-     "usd": 54.99,
-     "usdWas": 89.95,
-     "pct": 39,
-     "now": 454,
-     "was": 585
-    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -118,19 +107,12 @@
      "pct": 40,
      "now": 473,
      "was": 623
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12101422-05.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
-     "color": "Noir Navy",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/09/03/01/112912094X0K_OF_F.jpg",
+     "color": "Party On Purple & Scuba Blue",
+     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/06/25/01/112910777UUS_OF_F.jpg",
      "usd": 59.99,
      "usdWas": 89.95,
      "pct": 33,
