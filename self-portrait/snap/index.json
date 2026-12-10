@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-10T17:48:58Z",
- "sig": "2ea7447f47acb4ab",
+ "generatedAt": "2026-12-10T22:20:18Z",
+ "sig": "0139ab34009e9600",
  "rate": 3.75,
  "add": 248,
- "products": 6,
+ "products": 7,
  "images": [
   {
-   "file": "vs-pajamas-12101748-01.jpg",
+   "file": "vs-pajamas-12102220-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12101748-02.jpg",
+   "file": "vs-pajamas-12102220-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -64,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12101748-03.jpg",
+   "file": "vs-pajamas-12102220-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -89,6 +89,24 @@
      "pct": 40,
      "now": 473,
      "was": 623
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12102220-04.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
+    {
+     "h": "vs-5000000279",
+     "title": "Signature Satin Long Pajama Set",
+     "color": "Noir Navy",
+     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/09/03/01/112912094X0K_OF_F.jpg",
+     "usd": 59.99,
+     "usdWas": 89.95,
+     "pct": 33,
+     "now": 473,
+     "was": 585
     }
    ]
   }
