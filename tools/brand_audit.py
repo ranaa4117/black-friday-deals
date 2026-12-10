@@ -167,8 +167,12 @@ class Fixes:
         cur = self.latest(key)
         ts = now()
         if cur and cur.get("status") != "resolved":
+            old_text = cur.get("problem", "")
             cur.update(problem=text, status=status, fix=fix, updated=ts)
-            if not cur.get("desc"):
+            # an automatic description that only repeats the title (e.g. "not updated for N hours") follows the
+            # title, so the Admin page never shows an old figure next to a new one; hand-written ones are kept
+            d = cur.get("desc", "")
+            if not d or d == old_text or (key.startswith("stale:") and re.fullmatch(r"[^\n]*: لم تتحدّث منذ \d+ ساعة", d)):
                 cur["desc"] = text
             for k, v in self.meta_for(key).items():   # fill any missing detail field
                 cur.setdefault(k, v)
