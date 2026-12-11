@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-10T22:20:18Z",
- "sig": "0139ab34009e9600",
+ "generatedAt": "2026-12-11T00:23:10Z",
+ "sig": "35383ef025d48212",
  "rate": 3.75,
  "add": 248,
- "products": 7,
+ "products": 6,
  "images": [
   {
-   "file": "vs-pajamas-12102220-01.jpg",
+   "file": "vs-pajamas-12110023-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,21 +35,10 @@
    ]
   },
   {
-   "file": "vs-pajamas-12102220-02.jpg",
+   "file": "vs-pajamas-12110023-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
-    {
-     "h": "vs-5000007337",
-     "title": "SoSoft™ Modal Long Pajama Set",
-     "color": "Vs White Key Bow Print",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/06/19/01/112507207THA_OF_F.jpg",
-     "usd": 54.99,
-     "usdWas": 79.95,
-     "pct": 31,
-     "now": 454,
-     "was": 548
-    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -60,14 +49,7 @@
      "pct": 33,
      "now": 473,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12102220-03.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -78,7 +60,14 @@
      "pct": 44,
      "now": 435,
      "was": 585
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12110023-03.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -89,19 +78,12 @@
      "pct": 40,
      "now": 473,
      "was": 623
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12102220-04.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
-     "color": "Noir Navy",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/09/03/01/112912094X0K_OF_F.jpg",
+     "color": "Party On Purple & Scuba Blue",
+     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/06/25/01/112910777UUS_OF_F.jpg",
      "usd": 59.99,
      "usdWas": 89.95,
      "pct": 33,
