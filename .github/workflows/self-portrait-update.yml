@@ -121,6 +121,10 @@ jobs:
         run: |
           pip install -q playwright==1.48.0 || true
           mkdir -p /tmp/vs && python3 tools/vs_probe.py
+      - name: Self-Portrait feed access diagnostics (read-only)
+        if: ${{ github.event.inputs.ef_probe == '14' }}
+        continue-on-error: true
+        run: python3 tools/sp_probe.py
       - name: Victoria's Secret colour stability diagnostics (read-only)
         if: ${{ github.event.inputs.ef_probe == '13' }}
         continue-on-error: true
