@@ -421,7 +421,15 @@ def build(pid, catalog, section, name, pd):
                              "a": any(r["a"] for r in rows), "price": vp, "compare": vo,
                              "discPct": round((1 - vp / vo) * 100) if vo and vp < vo else 0, "sizes": rows})
     if not variants:
-        return None, "no colours with a price and pictures on the page"
+        # say exactly which part of the page's own data was missing, so a repeat can be traced to its cause
+        ch = [c for g in groups for c in (g.get("choices") or {}).values()]
+        szs = [sz for c in ch for sz in (c.get("availableSizes") or {}).values()]
+        flags = sorted({f"{k}={g.get(k)}" for g in groups for k in g if re.search(r"stock|avail", k, re.I) and not isinstance(g.get(k), (dict, list))})
+        return None, ("no colours with a price and pictures on the page (colours %d, with sizes %d, sizes %d, priced %d, "
+                      "with pictures %d%s)" % (len(ch), sum(1 for c in ch if c.get("availableSizes")), len(szs),
+                                               sum(1 for sz in szs if sz.get("originalPriceNumerical")),
+                                               sum(1 for c in ch if gallery_for(c.get("images") or [], section)),
+                                               ("; " + ", ".join(flags)[:160]) if flags else ""))
     variants.sort(key=lambda v: (not v["a"], not v["productOnly"]))
     tally = collections.Counter((v["compare"], v["price"]) for v in variants if v["a"]) or collections.Counter((v["compare"], v["price"]) for v in variants)
     (orig, sale) = tally.most_common(1)[0][0]
