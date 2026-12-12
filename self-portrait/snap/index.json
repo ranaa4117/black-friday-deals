@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-12T02:47:11Z",
- "sig": "da0437f162d931d9",
+ "generatedAt": "2026-12-12T03:21:43Z",
+ "sig": "2e83195bed64794a",
  "rate": 3.75,
  "add": 248,
- "products": 10,
+ "products": 7,
  "images": [
   {
-   "file": "vs-pajamas-12120247-01.jpg",
+   "file": "vs-pajamas-12120321-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,21 +35,10 @@
    ]
   },
   {
-   "file": "vs-pajamas-12120247-02.jpg",
+   "file": "vs-pajamas-12120321-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
-    {
-     "h": "vs-5000007337",
-     "title": "SoSoft™ Modal Long Pajama Set",
-     "color": "Pink Sugar",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/03/24/02/112862417PGZ_OF_F.jpg",
-     "usd": 44.99,
-     "usdWas": 79.95,
-     "pct": 44,
-     "now": 417,
-     "was": 548
-    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -60,14 +49,7 @@
      "pct": 33,
      "now": 473,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12120247-03.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -78,36 +60,14 @@
      "pct": 44,
      "now": 435,
      "was": 585
-    },
-    {
-     "h": "vs-5000000279",
-     "title": "Signature Satin Long Pajama Set",
-     "color": "Classic Smoke Snakes",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/08/28/01/112541417TLP_OF_F.jpg",
-     "usd": 59.99,
-     "usdWas": 89.95,
-     "pct": 33,
-     "now": 473,
-     "was": 585
     }
    ]
   },
   {
-   "file": "vs-pajamas-12120247-04.jpg",
+   "file": "vs-pajamas-12120321-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
-    {
-     "h": "vs-5000000279",
-     "title": "Signature Satin Long Pajama Set",
-     "color": "Shine Red Lacquer",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/06/08/02/112716046H0A_OF_F.jpg",
-     "usd": 59.99,
-     "usdWas": 99.95,
-     "pct": 40,
-     "now": 473,
-     "was": 623
-    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -118,14 +78,7 @@
      "pct": 50,
      "now": 417,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12120247-05.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -136,7 +89,14 @@
      "pct": 44,
      "now": 435,
      "was": 585
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12120321-04.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
