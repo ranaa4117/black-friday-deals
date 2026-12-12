@@ -1,15 +1,26 @@
 {
- "generatedAt": "2026-12-12T06:19:38Z",
- "sig": "275a549064b98711",
+ "generatedAt": "2026-12-12T08:52:59Z",
+ "sig": "becfd5236b45415a",
  "rate": 3.75,
  "add": 248,
- "products": 3,
+ "products": 4,
  "images": [
   {
-   "file": "vs-pajamas-12120619-01.jpg",
+   "file": "vs-pajamas-12120852-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
+    {
+     "h": "vs-5000007337",
+     "title": "SoSoft™ Modal Long Pajama Set",
+     "color": "Angel Pink",
+     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/25/04/11/02/112507202HMN_OF_F.jpg",
+     "usd": 39.99,
+     "usdWas": 79.95,
+     "pct": 50,
+     "now": 398,
+     "was": 548
+    },
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
@@ -20,7 +31,14 @@
      "pct": 44,
      "now": 417,
      "was": 548
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12120852-02.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -31,14 +49,7 @@
      "pct": 33,
      "now": 473,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12120619-02.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
