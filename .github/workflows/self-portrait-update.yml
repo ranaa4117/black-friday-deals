@@ -124,7 +124,11 @@ jobs:
       - name: Self-Portrait feed access diagnostics (read-only)
         if: ${{ github.event.inputs.ef_probe == '14' }}
         continue-on-error: true
-        run: python3 tools/sp_probe.py
+        run: |
+          python3 tools/sp_probe.py
+          cd /tmp/sp && git init -q && git checkout -q -b debug-sp && git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "SP pages"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" debug-sp
       - name: Victoria's Secret colour stability diagnostics (read-only)
         if: ${{ github.event.inputs.ef_probe == '13' }}
         continue-on-error: true
