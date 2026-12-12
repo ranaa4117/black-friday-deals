@@ -139,15 +139,146 @@ def normalize(p, cat, retain=False):
 
 
 def fetch_collection(handle):
+    """The sale collection from the store's data feed. Since 11 Dec 2026 the store's Cloudflare protection answers the
+    update server's data-feed requests with 403 (challenge) while the same collection's normal web page (the one
+    shoppers open) still opens — so on a 403 the collection is read from its official web pages instead."""
     items, page = [], 1
-    while page <= 30:
-        batch = get_json(f"{STORE}/collections/{handle}/products.json?limit=250&page={page}").get("products") or []
-        items += batch
-        if len(batch) < 250:
+    try:
+        while page <= 30:
+            batch = get_json(f"{STORE}/collections/{handle}/products.json?limit=250&page={page}").get("products") or []
+            items += batch
+            if len(batch) < 250:
+                break
+            page += 1
+            time.sleep(2)
+        return items
+    except urllib.error.HTTPError as e:
+        if e.code != 403:
+            raise
+        print(f"  {handle}: data feed refused (403) — reading the official collection web pages instead")
+        return fetch_collection_html(handle)
+
+
+KNOWN_SP = {}   # handle -> last confirmed record (set by main) — photos / description for cards that show prices only
+
+
+def _eur(x):
+    return float(x.replace(".", "").replace(",", ".")) if x else None
+
+
+def _page_meta(h):
+    m = re.search(r"var meta = (\{.*?\});\s*\n", h)
+    try:
+        return {p["handle"]: p for p in json.loads(m.group(1)).get("products", [])} if m else {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+CARD_RE = re.compile(r'<article\s+class="prd-Card[^"]*"\s+data-product-card-el="card"\s+data-available="(\w+)"\s+'
+                     r'data-handle="([^"]+)"(.*?)</article>', re.S)
+
+
+def parse_cards(h):
+    """Product cards of an official collection web page: handle, title, type, sale / regular price shown, and every
+    size with its own sold-out mark (the size names come from the page's own product data)."""
+    meta, out = _page_meta(h), []
+    for m in CARD_RE.finditer(h):
+        _av, handle, body = m.groups()
+        pm = meta.get(handle) or {}
+        names = {str(v["id"]): (v.get("public_title") or "").strip() for v in pm.get("variants") or []}
+        cents = {str(v["id"]): v.get("price") for v in pm.get("variants") or []}
+        sale = re.search(r'prd-Card_SalePrice"[^>]*>\s*€\s*([\d.,]+)', body)
+        reg = re.search(r'prd-Card_RegularPrice"[^>]*>\s*€\s*([\d.,]+)', body)
+        title = re.search(r'<h3 class="prd-Card_Title"[^>]*>\s*(.*?)\s*</h3>', body, re.S)
+        if not sale or not title:
+            continue
+        sale, reg = _eur(sale[1]), _eur(reg[1]) if reg else None
+        variants = []
+        for b in re.finditer(r'<button([^>]*data-product-card-el="option"[^>]*)>\s*([^<]+?)\s*</button>', body):
+            attrs, txt = b.groups()
+            vid = re.search(r'data-variant-id="(\d+)"', attrs)
+            vid = vid[1] if vid else ""
+            pr = cents.get(vid)
+            variants.append({"id": vid, "option1": names.get(vid) or txt.strip(),
+                             "price": f"{pr / 100:.2f}" if isinstance(pr, (int, float)) else f"{sale:.2f}",
+                             "compare_at_price": f"{reg:.2f}" if reg else None, "available": "soldOut" not in attrs})
+        if not variants:
+            variants = [{"id": "", "option1": "One Size", "price": f"{sale:.2f}",
+                         "compare_at_price": f"{reg:.2f}" if reg else None, "available": _av == "true"}]
+        imgs = []
+        for u in re.findall(r'<img src="(//[^"]+/cdn/shop/files/[^"?]+)', body):
+            u = "https:" + u
+            if u not in imgs:
+                imgs.append(u)
+        out.append({"handle": handle, "title": html.unescape(re.sub(r"<[^>]+>", "", title[1])).strip(),
+                    "product_type": pm.get("type") or "", "variants": variants, "images": [{"src": u} for u in imgs],
+                    "body_html": "", "published_at": "", "_from": "html"})
+    return out
+
+
+def fetch_collection_html(handle):
+    items, seen = [], set()
+    for page in range(1, 16):
+        h, _ = fetch_page(f"{STORE}/collections/{handle}" + (f"?page={page}" if page > 1 else ""))
+        cards = [c for c in parse_cards(h) if c["handle"] not in seen]
+        if not cards:
             break
-        page += 1
+        for c in cards:
+            seen.add(c["handle"])
+            old = KNOWN_SP.get(c["handle"])
+            if old and old.get("images"):
+                # a known product: its photos, description and date stay as last read from its own page
+                c.update(images=[{"src": u} for u in old["images"]], body_html=(old.get("details") or "").replace("\n", "<br>"),
+                         published_at=old.get("publishedAt") or "")
+            else:
+                try:   # a new product: its own official page gives the photos, description and full size list
+                    full = product_from_page(STORE, c["handle"])
+                    if full:
+                        for v in full["variants"]:
+                            v["compare_at_price"] = v.get("compare_at_price") or None
+                        c.update(images=full["images"] or c["images"], body_html=full["body_html"],
+                                 variants=full["variants"], product_type=c["product_type"] or full["product_type"])
+                except Exception as e:  # noqa: BLE001
+                    print("  new product page could not be read (card data used):", c["handle"], e)
+                time.sleep(1)
+            items.append(c)
+        if len(cards) < 24:
+            break
         time.sleep(2)
+    if not items:
+        raise RuntimeError("collection web page showed no products")
     return items
+
+
+def product_from_page(store, handle):
+    """One product from its own official web page (the page shoppers open): the per-size data the page carries
+    (price, original price, in stock), title, description and photos. None when the page sends the visitor elsewhere."""
+    h, final = fetch_page(f"{store}/products/{handle}?_rc={int(time.time())}")
+    if "/products/" not in urllib.parse.urlsplit(final or "").path:
+        return None
+    m = re.search(r'<script type="application/json" data-variant-radios-el="data">\s*(\[.*?\])\s*</script>', h, re.S)
+    if not m:
+        raise RuntimeError("product page has no size data")
+    variants = []
+    for v in json.loads(m.group(1)):
+        variants.append({"id": v.get("id"), "option1": v.get("option1") or v.get("title"), "title": v.get("title"),
+                         "price": f"{v['price'] / 100:.2f}" if v.get("price") is not None else None,
+                         "compare_at_price": f"{v['compare_at_price'] / 100:.2f}" if v.get("compare_at_price") else None,
+                         "available": bool(v.get("available"))})
+    ld = {}
+    for s in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S):
+        try:
+            d = json.loads(s)
+        except Exception:  # noqa: BLE001
+            continue
+        if isinstance(d, dict) and d.get("@type") == "Product":
+            ld = d
+            break
+    imgs = [re.sub(r"[?&]width=\d+", "", u) for u in (ld.get("image") or []) if isinstance(u, str)]
+    pm = _page_meta(h).get(handle) or {}
+    return {"handle": handle, "title": html.unescape(ld.get("name") or handle).strip(), "product_type": pm.get("type") or "",
+            "body_html": html.escape(ld.get("description") or ""), "images": [{"src": u} for u in imgs],
+            "variants": variants, "published_at": ""}
 
 
 # ---------- Mac Duggal (official US store, maxi dresses) ----------
@@ -745,7 +876,14 @@ def product_json(store, handle):
     """One product from a Shopify store's own page data. /products/<h>.json has no stock flags,
     so stock is taken from the same product's /products/<h>.js (per variant)."""
     bust = int(time.time())
-    raw = get_json(f"{store}/products/{handle}.json?_rc={bust}").get("product")
+    try:
+        raw = get_json(f"{store}/products/{handle}.json?_rc={bust}").get("product")
+    except urllib.error.HTTPError as e:
+        if e.code != 403 or store != STORE:
+            raise
+        # Self-Portrait's protection refuses the data feed (403) but the product's own web page opens
+        raw = product_from_page(store, handle)
+        return raw and dict(raw, _from="page")
     if raw:
         try:
             js = get_json(f"{store}/products/{handle}.js?_rc={bust}")
@@ -765,6 +903,10 @@ def refresh_product(p, bf_handles):
         if brand == "sp":
             raw = product_json(STORE, p["handle"])
             n = raw and normalize(raw, p.get("cat", "midi"), retain=True)
+            if n and raw.get("_from") == "page" and p.get("images"):
+                # read from its web page: prices and sizes are fresh; photos / description stay as last read
+                n.update(image=p.get("image") or n["image"], images=p["images"], details=p.get("details") or n["details"],
+                         publishedAt=p.get("publishedAt") or n["publishedAt"])
         elif brand == "md":
             raw = product_json(MD_STORE, p["handle"][3:])
             n = raw and normalize_md(raw, bf_handles, retain=True)
@@ -1030,6 +1172,8 @@ def main():
 
     owner_items = merge_owner_added(prev, meta, ts)
     old = {p["handle"]: dict(p, cat=p.get("cat", "midi")) for p in prev.get("products", [])}
+    KNOWN_SP.clear()
+    KNOWN_SP.update({h: p for h, p in old.items() if p.get("brand", "sp") == "sp"})
     grp = lambda p: p.get("brand", "sp") + ":" + p["cat"]
     fresh, ok_cats, errors, raw_counts = {}, set(), [], {}
     for cat, handle in CATEGORIES:
