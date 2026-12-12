@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-12T04:21:21Z",
- "sig": "2d3ea625bae12b67",
+ "generatedAt": "2026-12-12T05:21:48Z",
+ "sig": "275a549064b98711",
  "rate": 3.75,
  "add": 248,
- "products": 4,
+ "products": 3,
  "images": [
   {
-   "file": "vs-pajamas-12120421-01.jpg",
+   "file": "vs-pajamas-12120521-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12120421-02.jpg",
+   "file": "vs-pajamas-12120521-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -48,17 +48,6 @@
      "usdWas": 89.95,
      "pct": 44,
      "now": 435,
-     "was": 585
-    },
-    {
-     "h": "vs-5000000279",
-     "title": "Signature Satin Long Pajama Set",
-     "color": "Sexy Little Pink & Pink Fire",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/07/27/01/112910777UUR_OF_F.jpg",
-     "usd": 44.99,
-     "usdWas": 89.95,
-     "pct": 50,
-     "now": 417,
      "was": 585
     }
    ]
