@@ -176,6 +176,29 @@ def read_page(url, tries=3):
     raise RuntimeError(str(last))
 
 
+async def browser_stock(url):
+    """Open the official page in a real browser and read what the shopper sees on the buy button.
+    out=True only when the page itself shows a sold-out message and no enabled Add to Bag button."""
+    from playwright.async_api import async_playwright
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome"), args=["--no-sandbox"])
+        try:
+            pg = await b.new_page(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+            r = await pg.goto(url, wait_until="domcontentloaded", timeout=90000)
+            if r is None or r.status != 200:
+                return {"out": None, "note": "page status %s" % (r.status if r else "-")}
+            await pg.wait_for_timeout(8000)
+            txt = await pg.inner_text("body")
+            btns = await pg.eval_on_selector_all("button", "e => e.map(x => [x.innerText.trim().slice(0,40), x.disabled || x.getAttribute('aria-disabled') === 'true'])")
+            sold = re.findall(r"(?i)\b(sold out|out of stock|no longer available|notify me[^\n]{0,30}|currently unavailable)", txt)
+            add = [t for t, d in btns if re.search(r"(?i)add to bag", t)]
+            add_on = [t for t, d in btns if re.search(r"(?i)add to bag", t) and not d]
+            note = "sold-out text %s, Add to Bag buttons %d (enabled %d)" % (sorted({x.lower() for x in sold})[:3], len(add), len(add_on))
+            return {"out": True if (sold and not add_on) else None, "note": note}
+        finally:
+            await b.close()
+
+
 async def browser_page_data(url):
     """The official product page opened in a real browser; returns the same productData the page itself carries."""
     from playwright.async_api import async_playwright
@@ -745,6 +768,13 @@ def main():
                 if st.get("out") is True:
                     raise SoldOut("page shows no sizes and the store's product API says isOutOfStock")
                 why += "; product API: " + st.get("note", "-")
+                try:   # the same official page opened in a real browser, as a shopper sees it
+                    bs = asyncio.run(browser_stock(f"{SITE}/us/vs/{catalog}/{pid}"))
+                except Exception as e:  # noqa: BLE001
+                    bs = {"out": None, "note": "browser failed (%s)" % str(e)[:60]}
+                if bs.get("out") is True:
+                    raise SoldOut("page shows no sizes and the official page says: " + bs.get("note", ""))
+                why += "; browser: " + bs.get("note", "-")
             if not n:
                 raise RuntimeError(why)
             if section == "vsscarves":
