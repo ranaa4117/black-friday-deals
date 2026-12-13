@@ -133,6 +133,9 @@ def api_stock(url):
     avail = [x for x in sizes if isinstance(x, dict) and x.get("isAvailable") is True]
     oos = pr.get("isOutOfStock")
     note = "isOutOfStock=%s, choices %d, sizes %d, available sizes %d" % (oos, len(sel.get("choice") or []), len(sizes), len(avail))
+    if os.environ.get("VS_API_DUMP", "1") == "1":   # what the store's API says about each size (for tracing the cause)
+        note += "; size items: " + json.dumps([{k: v for k, v in x.items() if not isinstance(v, (dict, list))} for x in sizes if isinstance(x, dict)], ensure_ascii=False)[:400]
+        note += "; product keys: " + json.dumps({k: v for k, v in pr.items() if re.search(r"stock|avail|sold|price|status", k, re.I) and not isinstance(v, (dict, list))}, ensure_ascii=False)[:300]
     return {"out": True if (oos is True and not avail) else (False if oos is False else None), "note": note}
 
 
