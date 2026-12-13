@@ -133,7 +133,7 @@ def api_stock(url):
     avail = [x for x in sizes if isinstance(x, dict) and x.get("isAvailable") is True]
     oos = pr.get("isOutOfStock")
     note = "isOutOfStock=%s, choices %d, sizes %d, available sizes %d" % (oos, len(sel.get("choice") or []), len(sizes), len(avail))
-    if os.environ.get("VS_API_DUMP", "1") == "1":   # what the store's API says about each size (for tracing the cause)
+    if os.environ.get("VS_API_DUMP") == "1":   # what the store's API says about each size (for tracing the cause)
         note += "; size items: " + json.dumps([{k: v for k, v in x.items() if not isinstance(v, (dict, list))} for x in sizes if isinstance(x, dict)], ensure_ascii=False)[:400]
         note += "; product keys: " + json.dumps({k: v for k, v in pr.items() if re.search(r"stock|avail|sold|price|status", k, re.I) and not isinstance(v, (dict, list))}, ensure_ascii=False)[:300]
     return {"out": True if (oos is True and not avail) else (False if oos is False else None), "note": note}
@@ -194,7 +194,8 @@ async def browser_stock(url):
             add = [t for t, d in btns if re.search(r"(?i)add to bag", t)]
             add_on = [t for t, d in btns if re.search(r"(?i)add to bag", t) and not d]
             note = "sold-out text %s, Add to Bag buttons %d (enabled %d)" % (sorted({x.lower() for x in sold})[:3], len(add), len(add_on))
-            note += "; title %s; buttons %s; text %s" % ((await pg.title())[:60], json.dumps([t for t, d in btns if t][:12], ensure_ascii=False)[:300],
+            if os.environ.get("VS_API_DUMP") == "1":
+                note += "; title %s; buttons %s; text %s" % ((await pg.title())[:60], json.dumps([t for t, d in btns if t][:12], ensure_ascii=False)[:300],
                                                      re.sub(r"\s+", " ", await pg.evaluate("(() => { let h = document.querySelector('h1'); if (!h) return ''; let e = h; for (let i = 0; i < 6 && e.parentElement && e.innerText.length < 400; i++) e = e.parentElement; return e.innerText; })()"))[:600])
             return {"out": True if (sold and not add_on) else None, "note": note}
         finally:
