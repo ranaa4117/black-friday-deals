@@ -194,6 +194,8 @@ async def browser_stock(url):
             add = [t for t, d in btns if re.search(r"(?i)add to bag", t)]
             add_on = [t for t, d in btns if re.search(r"(?i)add to bag", t) and not d]
             note = "sold-out text %s, Add to Bag buttons %d (enabled %d)" % (sorted({x.lower() for x in sold})[:3], len(add), len(add_on))
+            note += "; title %s; buttons %s; text %s" % ((await pg.title())[:60], json.dumps([t for t, d in btns if t][:12], ensure_ascii=False)[:300],
+                                                     re.sub(r"\s+", " ", txt)[:300])
             return {"out": True if (sold and not add_on) else None, "note": note}
         finally:
             await b.close()
