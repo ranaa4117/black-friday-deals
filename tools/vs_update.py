@@ -114,6 +114,28 @@ def api_sold_out(url, html):
     return str(pr.get("id")) == pid and pr.get("isOutOfStock") is True and empty
 
 
+def api_stock(url):
+    """The store's own product API answer for this exact id: {"out": True/False/None, "note": short text}."""
+    pid = re.search(r"/(\d{8,})(?:[?#]|$)", url)
+    if not pid:
+        return {"out": None, "note": "no id"}
+    pid = pid.group(1)
+    try:
+        d = json.loads(U.fetch("https://api.victoriassecret.com/products/v37/page/" + pid
+                               + "?isWishlistEnabled=true&activeCountry=US&brand=vs&platform=web&isDomestic=true"))
+    except Exception as e:  # noqa: BLE001
+        return {"out": None, "note": "unreadable (%s)" % str(e)[:60]}
+    pr = (d or {}).get("product") or {}
+    if str(pr.get("id")) != pid:
+        return {"out": None, "note": "answered for another id"}
+    sel = pr.get("selectors") or {}
+    sizes = (sel.get("size1") or {}).get("items") or []
+    avail = [x for x in sizes if isinstance(x, dict) and x.get("isAvailable") is True]
+    oos = pr.get("isOutOfStock")
+    note = "isOutOfStock=%s, choices %d, sizes %d, available sizes %d" % (oos, len(sel.get("choice") or []), len(sizes), len(avail))
+    return {"out": True if (oos is True and not avail) else (False if oos is False else None), "note": note}
+
+
 def read_page(url, tries=3):
     """The product's own official page. Returns productData, raises U.Gone on 404/410, SoldOut when the store's
     own product data says nothing can be bought, RuntimeError when unreadable."""
@@ -712,6 +734,14 @@ def main():
             if os.environ.get("VS_DEBUG") == "1":
                 GAL[h] = [{"g": g.get("label"), "choice": code, "color": c.get("label"), "images": c.get("images")}
                           for g in pd.values() if (g.get("shortDescription") or "").strip() == name for code, c in (g.get("choices") or {}).items()]
+            if not n and "no colours with a price" in why and ", sizes 0," in why:
+                # The page shows the product but no size can be bought. Ask the store's own product API (same data the
+                # page loads): when it answers isOutOfStock = true for this exact id, the product is sold out — kept on
+                # the site with its last confirmed prices, never deleted and its discount never ended.
+                st = api_stock(f"{SITE}/us/vs/{catalog}/{pid}")
+                if st.get("out") is True:
+                    raise SoldOut("page shows no sizes and the store's product API says isOutOfStock")
+                why += "; product API: " + st.get("note", "-")
             if not n:
                 raise RuntimeError(why)
             if section == "vsscarves":
