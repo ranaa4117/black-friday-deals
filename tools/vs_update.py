@@ -136,7 +136,8 @@ def api_stock(url):
     if os.environ.get("VS_API_DUMP") == "1":   # what the store's API says about each size (for tracing the cause)
         note += "; size items: " + json.dumps([{k: v for k, v in x.items() if not isinstance(v, (dict, list))} for x in sizes if isinstance(x, dict)], ensure_ascii=False)[:400]
         note += "; product keys: " + json.dumps({k: v for k, v in pr.items() if re.search(r"stock|avail|sold|price|status", k, re.I) and not isinstance(v, (dict, list))}, ensure_ascii=False)[:300]
-    return {"out": True if (oos is True and not avail) else (False if oos is False else None), "note": note}
+    return {"out": True if (oos is True and not avail) else (False if oos is False else None), "note": note,
+            "allSizesOff": bool(sizes) and not avail}
 
 
 def read_page(url, tries=3):
@@ -197,7 +198,7 @@ async def browser_stock(url):
             if os.environ.get("VS_API_DUMP") == "1":
                 note += "; title %s; buttons %s; text %s" % ((await pg.title())[:60], json.dumps([t for t, d in btns if t][:12], ensure_ascii=False)[:300],
                                                      re.sub(r"\s+", " ", await pg.evaluate("(() => { let h = document.querySelector('h1'); if (!h) return ''; let e = h; for (let i = 0; i < 6 && e.parentElement && e.innerText.length < 400; i++) e = e.parentElement; return e.innerText; })()"))[:600])
-            return {"out": True if (sold and not add_on) else None, "note": note}
+            return {"out": True if (sold and not add_on) else None, "note": note, "addOn": len(add_on)}
         finally:
             await b.close()
 
@@ -777,6 +778,12 @@ def main():
                     bs = {"out": None, "note": "browser failed (%s)" % str(e)[:60]}
                 if bs.get("out") is True:
                     raise SoldOut("page shows no sizes and the official page says: " + bs.get("note", ""))
+                if st.get("allSizesOff") and bs.get("addOn") == 0:
+                    # Three official views agree nothing can be bought: the page lists no size, the store's own product
+                    # API marks every size as not available, and the live page has no usable Add to Bag button.
+                    # Shown as sold out (kept, last confirmed price, discount not ended) instead of as buyable.
+                    raise SoldOut("page shows no sizes, the store's product API marks every size unavailable ("
+                                  + st.get("note", "") + ") and the live page has no Add to Bag button")
                 why += "; browser: " + bs.get("note", "-")
             if not n:
                 raise RuntimeError(why)
