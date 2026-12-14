@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-14T04:07:42Z",
- "sig": "340d0dcd429453ee",
+ "generatedAt": "2026-12-14T04:36:51Z",
+ "sig": "b0d4030b6d93f379",
  "rate": 3.75,
  "add": 248,
- "products": 42,
+ "products": 40,
  "images": [
   {
-   "file": "vs-pajamas-12140407-01.jpg",
+   "file": "vs-pajamas-12140436-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12140407-02.jpg",
+   "file": "vs-pajamas-12140436-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -44,35 +44,6 @@
      "title": "CozyFlannel™ Cotton Long Pajama Set",
      "color": "Blue Skiing Print W Bombshell Pink",
      "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/11/13/04/112534027ZBN_OF_F.jpg",
-     "usd": 35,
-     "usdWas": 79.95,
-     "pct": 56,
-     "now": 379,
-     "was": 548
-    },
-    {
-     "h": "vs-5000000360",
-     "title": "CozyFlannel™ Cotton Long Pajama Set",
-     "color": "White Candy Cane Stripes",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/10/12/01/112534037USV_OF_F.jpg",
-     "usd": 35,
-     "usdWas": 79.95,
-     "pct": 56,
-     "now": 379,
-     "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12140407-03.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
-    {
-     "h": "vs-5000000360",
-     "title": "CozyFlannel™ Cotton Long Pajama Set",
-     "color": "Pink Mixed Heritage Stripes",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/09/01/17/112542777ZCH_OF_F.jpg",
      "usd": 35,
      "usdWas": 79.95,
      "pct": 56,
@@ -93,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12140407-04.jpg",
+   "file": "vs-pajamas-12140436-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,7 +93,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12140407-05.jpg",
+   "file": "vs-pajamas-12140436-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -151,7 +122,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12140407-06.jpg",
+   "file": "vs-pajamas-12140436-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -180,7 +151,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12140407-07.jpg",
+   "file": "vs-pajamas-12140436-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -209,7 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12140407-08.jpg",
+   "file": "vs-pajamas-12140436-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -238,7 +209,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12140407-09.jpg",
+   "file": "vs-pajamas-12140436-08.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -267,7 +238,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12140407-10.jpg",
+   "file": "vs-pajamas-12140436-09.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -296,7 +267,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12140407-11.jpg",
+   "file": "vs-pajamas-12140436-10.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -325,7 +296,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12140407-12.jpg",
+   "file": "vs-pajamas-12140436-11.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -354,7 +325,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12140407-13.jpg",
+   "file": "vs-pajamas-12140436-12.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -383,7 +354,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12140407-14.jpg",
+   "file": "vs-pajamas-12140436-13.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -412,7 +383,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12140407-15.jpg",
+   "file": "vs-pajamas-12140436-14.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -441,7 +412,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12140407-16.jpg",
+   "file": "vs-pajamas-12140436-15.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -470,7 +441,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12140407-17.jpg",
+   "file": "vs-pajamas-12140436-16.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -499,7 +470,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12140407-18.jpg",
+   "file": "vs-pajamas-12140436-17.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -528,7 +499,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12140407-19.jpg",
+   "file": "vs-pajamas-12140436-18.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -557,7 +528,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12140407-20.jpg",
+   "file": "vs-pajamas-12140436-19.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -586,7 +557,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12140407-21.jpg",
+   "file": "vs-pajamas-12140436-20.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
