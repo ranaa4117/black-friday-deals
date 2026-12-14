@@ -1,17 +1,11 @@
 {
- "at": "2026-12-14T13:51:26Z",
+ "at": "2026-12-14T14:49:24Z",
  "ok": true,
  "page": "https://outlet.elisabettafranchi.com/it-it/abbigliamento/abiti/abiti-lunghi/?page=2",
  "listed": 23,
  "read": 23,
  "error": "",
  "items": {
-  "ef-abr2257e2360": {
-   "orig": 890.0,
-   "pct": 35,
-   "sale": 579.0,
-   "shown": "€ 890 -35% € 579"
-  },
   "ef-abr0557e2222": {
    "orig": 750.0,
    "pct": 35,
@@ -143,6 +137,12 @@
    "pct": 35,
    "sale": 514.0,
    "shown": "€ 790 -35% € 514"
+  },
+  "ef-ab05560eoh85": {
+   "orig": 450.0,
+   "pct": 0,
+   "sale": 450.0,
+   "shown": "€ 450"
   }
  }
 }
