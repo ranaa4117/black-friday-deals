@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-15T04:35:31Z",
- "sig": "070f5cc25972c74b",
+ "generatedAt": "2026-12-15T05:08:04Z",
+ "sig": "0a5620b0cfb11555",
  "rate": 3.75,
  "add": 248,
- "products": 39,
+ "products": 37,
  "images": [
   {
-   "file": "vs-pajamas-12150435-01.jpg",
+   "file": "vs-pajamas-12150507-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12150435-02.jpg",
+   "file": "vs-pajamas-12150507-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -64,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12150435-03.jpg",
+   "file": "vs-pajamas-12150507-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12150435-04.jpg",
+   "file": "vs-pajamas-12150507-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12150435-05.jpg",
+   "file": "vs-pajamas-12150507-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -151,36 +151,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12150435-06.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
-    {
-     "h": "vs-5000007337",
-     "title": "SoSoft™ Modal Long Pajama Set",
-     "color": "Print",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/07/27/01/112507207RMU_OF_F.jpg",
-     "usd": 44.99,
-     "usdWas": 79.95,
-     "pct": 44,
-     "now": 417,
-     "was": 548
-    },
-    {
-     "h": "vs-5000007337",
-     "title": "SoSoft™ Modal Long Pajama Set",
-     "color": "Black Heart Stripes",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/06/08/02/112507207T0E_OF_F.jpg",
-     "usd": 44.99,
-     "usdWas": 79.95,
-     "pct": 44,
-     "now": 417,
-     "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12150435-07.jpg",
+   "file": "vs-pajamas-12150507-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -209,7 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12150435-08.jpg",
+   "file": "vs-pajamas-12150507-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -238,7 +209,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12150435-09.jpg",
+   "file": "vs-pajamas-12150507-08.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -267,7 +238,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12150435-10.jpg",
+   "file": "vs-pajamas-12150507-09.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -296,7 +267,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12150435-11.jpg",
+   "file": "vs-pajamas-12150507-10.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -325,7 +296,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12150435-12.jpg",
+   "file": "vs-pajamas-12150507-11.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -354,7 +325,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12150435-13.jpg",
+   "file": "vs-pajamas-12150507-12.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -383,7 +354,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12150435-14.jpg",
+   "file": "vs-pajamas-12150507-13.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -412,7 +383,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12150435-15.jpg",
+   "file": "vs-pajamas-12150507-14.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -441,7 +412,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12150435-16.jpg",
+   "file": "vs-pajamas-12150507-15.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -470,7 +441,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12150435-17.jpg",
+   "file": "vs-pajamas-12150507-16.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -499,7 +470,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12150435-18.jpg",
+   "file": "vs-pajamas-12150507-17.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -528,7 +499,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12150435-19.jpg",
+   "file": "vs-pajamas-12150507-18.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -557,7 +528,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12150435-20.jpg",
+   "file": "vs-pajamas-12150507-19.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
