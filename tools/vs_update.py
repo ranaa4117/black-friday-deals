@@ -249,7 +249,7 @@ def product_only(img):
 def gallery(images, section):
     """Pajamas/robes: product-only pictures (no models) + the fabric card at the end when the gallery has one.
     Slippers: product-only when there are any. Bags: every picture (they are product shots)."""
-    names = [i.get("image", "") for i in images]
+    names = [n for n in (str(i.get("image") or "").strip() for i in images) if n]   # an entry with no picture name is skipped (it made a broken ".../760x1013/.jpg" link)
     if section in ("pajamas", "robes"):
         rank = lambda n: 0 if "_OF_F" in n else 1 if "_OF_B" in n else 2
         prod = sorted([n for n in names if product_only(n)], key=rank)   # whole product first, then back, then close-ups
@@ -269,7 +269,7 @@ def gallery_for(images, section):
     g = gallery(images, section)
     if g:
         return g
-    names = [i.get("image", "") for i in images if "_alt" not in i.get("image", "")]
+    names = [n for n in (str(i.get("image") or "").strip() for i in images) if n and "_alt" not in n]
     return names
 
 
