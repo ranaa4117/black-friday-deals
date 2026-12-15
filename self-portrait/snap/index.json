@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-15T12:56:16Z",
- "sig": "a69392aecc91ba9f",
+ "generatedAt": "2026-12-15T13:23:31Z",
+ "sig": "3f51f195d42bbc82",
  "rate": 3.75,
  "add": 248,
- "products": 60,
+ "products": 56,
  "images": [
   {
-   "file": "vs-pajamas-12151255-01.jpg",
+   "file": "vs-pajamas-12151323-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-02.jpg",
+   "file": "vs-pajamas-12151323-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -64,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-03.jpg",
+   "file": "vs-pajamas-12151323-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-04.jpg",
+   "file": "vs-pajamas-12151323-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-05.jpg",
+   "file": "vs-pajamas-12151323-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -140,8 +140,8 @@
     {
      "h": "vs-5000000360",
      "title": "CozyFlannel™ Cotton Long Pajama Set",
-     "color": "Sexy Little Pink Plaid",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/08/28/01/112744597UR3_OF_F.jpg",
+     "color": "Kiss Kiss Red Cheerful Plaid",
+     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/11/08/23/112744597ZET_OF_F.jpg",
      "usd": 35,
      "usdWas": 79.95,
      "pct": 56,
@@ -151,21 +151,10 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-06.jpg",
+   "file": "vs-pajamas-12151323-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
-    {
-     "h": "vs-5000000360",
-     "title": "CozyFlannel™ Cotton Long Pajama Set",
-     "color": "Kiss Kiss Red Cheerful Plaid",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/11/08/23/112744597ZET_OF_F.jpg",
-     "usd": 35,
-     "usdWas": 79.95,
-     "pct": 56,
-     "now": 379,
-     "was": 548
-    },
     {
      "h": "vs-5000000360",
      "title": "CozyFlannel™ Cotton Long Pajama Set",
@@ -176,14 +165,7 @@
      "pct": 56,
      "now": 379,
      "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12151255-07.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000360",
      "title": "CozyFlannel™ Cotton Long Pajama Set",
@@ -194,7 +176,14 @@
      "pct": 56,
      "now": 379,
      "was": 548
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12151323-07.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000000360",
      "title": "CozyFlannel™ Cotton Long Pajama Set",
@@ -205,14 +194,7 @@
      "pct": 56,
      "now": 379,
      "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12151255-08.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000360",
      "title": "CozyFlannel™ Cotton Long Pajama Set",
@@ -223,7 +205,14 @@
      "pct": 56,
      "now": 379,
      "was": 548
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12151323-08.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
@@ -234,14 +223,7 @@
      "pct": 50,
      "now": 398,
      "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12151255-09.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
@@ -252,22 +234,11 @@
      "pct": 40,
      "now": 428,
      "was": 548
-    },
-    {
-     "h": "vs-5000007337",
-     "title": "SoSoft™ Modal Long Pajama Set",
-     "color": "Heather Pink Petal",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/03/02/01/112507205AQA_OF_F.jpg",
-     "usd": 47.97,
-     "usdWas": 79.95,
-     "pct": 40,
-     "now": 428,
-     "was": 548
     }
    ]
   },
   {
-   "file": "vs-pajamas-12151255-10.jpg",
+   "file": "vs-pajamas-12151323-09.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -296,7 +267,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-11.jpg",
+   "file": "vs-pajamas-12151323-10.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -325,7 +296,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-12.jpg",
+   "file": "vs-pajamas-12151323-11.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -354,7 +325,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-13.jpg",
+   "file": "vs-pajamas-12151323-12.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -383,21 +354,10 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-14.jpg",
+   "file": "vs-pajamas-12151323-13.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
-    {
-     "h": "vs-5000007337",
-     "title": "SoSoft™ Modal Long Pajama Set",
-     "color": "Kir",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/10/12/01/112507207ZBT_OF_F.jpg",
-     "usd": 47.97,
-     "usdWas": 79.95,
-     "pct": 40,
-     "now": 428,
-     "was": 548
-    },
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
@@ -408,14 +368,7 @@
      "pct": 40,
      "now": 428,
      "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12151255-15.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
@@ -426,7 +379,14 @@
      "pct": 40,
      "now": 428,
      "was": 548
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12151323-14.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
@@ -437,14 +397,7 @@
      "pct": 40,
      "now": 428,
      "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12151255-16.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
@@ -455,7 +408,14 @@
      "pct": 40,
      "now": 428,
      "was": 548
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12151323-15.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
@@ -465,24 +425,6 @@
      "usdWas": 79.95,
      "pct": 40,
      "now": 428,
-     "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12151255-17.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
-    {
-     "h": "vs-5000007337",
-     "title": "SoSoft™ Modal Long Pajama Set",
-     "color": "Pink Sugar",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/03/24/02/112862417PGZ_OF_F.jpg",
-     "usd": 44.99,
-     "usdWas": 79.95,
-     "pct": 44,
-     "now": 417,
      "was": 548
     },
     {
@@ -499,7 +441,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-18.jpg",
+   "file": "vs-pajamas-12151323-16.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -528,7 +470,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-19.jpg",
+   "file": "vs-pajamas-12151323-17.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -557,7 +499,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-20.jpg",
+   "file": "vs-pajamas-12151323-18.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -586,7 +528,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-21.jpg",
+   "file": "vs-pajamas-12151323-19.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -615,7 +557,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-22.jpg",
+   "file": "vs-pajamas-12151323-20.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -644,7 +586,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-23.jpg",
+   "file": "vs-pajamas-12151323-21.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -673,7 +615,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-24.jpg",
+   "file": "vs-pajamas-12151323-22.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -702,7 +644,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-25.jpg",
+   "file": "vs-pajamas-12151323-23.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -731,7 +673,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-26.jpg",
+   "file": "vs-pajamas-12151323-24.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -760,7 +702,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-27.jpg",
+   "file": "vs-pajamas-12151323-25.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -789,7 +731,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-28.jpg",
+   "file": "vs-pajamas-12151323-26.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -818,7 +760,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-29.jpg",
+   "file": "vs-pajamas-12151323-27.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -847,7 +789,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12151255-30.jpg",
+   "file": "vs-pajamas-12151323-28.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
