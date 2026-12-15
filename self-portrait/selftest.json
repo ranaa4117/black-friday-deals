@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T05:37:54Z",
+ "at": "2026-12-15T11:38:21Z",
  "results": [
   {
    "n": 1,
@@ -41,7 +41,7 @@
    "n": 7,
    "test": "Permanently removed from the official site",
    "result": "PASS",
-   "detail": "«Yellow Lace Maxi Dress»: data and official page both 'not found' → kept on 1st check, deleted only after 3 checks over 24h"
+   "detail": "«Brown Textured Knit Midi Dress»: data and official page both 'not found' → kept on 1st check, deleted only after 3 checks over 24h"
   },
   {
    "n": 8,
