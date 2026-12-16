@@ -594,6 +594,18 @@ def ef_shown_sale(handle, orig, pct, sale):
     return sale
 
 
+def ef_browser(handle):
+    """This product's price exactly as its official outlet page shows it in a real browser (ef_verify.json, read within
+    the last 6 hours): ({"orig", "pct", "sale"} or None, reading time). (None, "") when no fresh reading exists."""
+    try:
+        ev = json.load(open(os.path.join(HERE, "..", "self-portrait", "ef_verify.json"), encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return None, ""
+    if not ev.get("ok") or age_s(ev.get("at", "")) > 6 * 3600:
+        return None, ""
+    return (ev.get("items") or {}).get(handle), ev.get("at", "")
+
+
 def ef_record(d, code):
     """Original price = the outlet's listed price; sale price = original × (1 − promotion %) when the product carries
     the outlet's own percentage promotion (what its page shows as "€ 650 -35% € 422.50")."""
@@ -606,6 +618,18 @@ def ef_record(d, code):
         # still shows "€ 650 -35% € 423". The sale price is the store's own figure (never computed here).
         pct = int(round((1 - d["price"] / orig) * 100))
         promo_src = "store sale price"
+    browser_at, browser_unread = "", False
+    if not pct:
+        # Some outlet products (e.g. AB05560EOH85, Dec 2026) publish only their original price in the page data, while
+        # the store applies its -35% in the shopper's browser ("€ 450 -35% € 293" on the product's own page). Use the
+        # store's own browser reading of THIS product, only when its original price is ours and its sale price is the
+        # shown % of it (± €1 rounding). No fresh reading → nothing is concluded ("browserUnread").
+        v, browser_at = ef_browser("ef-" + code.lower())
+        orig0 = round(max(d["price"], d["compare"] or 0), 2)
+        if v is None:
+            browser_unread = True
+        elif v.get("pct") and abs(v["orig"] - orig0) < 0.011 and abs(orig0 * (1 - v["pct"] / 100) - v["sale"]) < 1:
+            pct, promo_src = int(v["pct"]), "store page"
     if promo_src == "store sale price":
         sale = round(d["price"], 2)
     else:
@@ -618,7 +642,7 @@ def ef_record(d, code):
             "compare": orig if orig > sale else sale, "discPct": pct, "promoIds": d.get("promoIds", []), "promoSrc": promo_src,
             "promoStatus": "active" if pct else ("unverified" if d.get("promoUnclear") else "none"),
             "colors": [d["color"]] if d["color"] else [], "sizes": [{"s": "IT " + k, "a": a} for k, a in d["sizes"].items()],
-            "lengthCm": d["length"], "publishedAt": "",
+            "lengthCm": d["length"], "publishedAt": "", "browserAt": browser_at, "browserUnread": browser_unread,
     }
 
 
@@ -913,7 +937,7 @@ def refresh_product(p, bf_handles):
         elif brand == "ef":
             d = ef_product(p["url"].replace(EF_SITE, ""))
             r = ef_record(d, p["handle"][3:]) if d["price"] else None
-            n = dict(p, **{k: r[k] for k in ("price", "compare", "discPct", "promoIds", "promoSrc", "promoStatus", "sizes")}) if r else None
+            n = dict(p, **{k: r[k] for k in ("price", "compare", "discPct", "promoIds", "promoSrc", "promoStatus", "sizes", "browserAt", "browserUnread")}) if r else None
         else:
             return None
     except urllib.error.HTTPError as e:
@@ -949,11 +973,29 @@ def ef_promo_decide(n, o, ts, fresh_read=True):
     orig = n.get("compare") or n.get("price")
     if n.get("discPct"):
         n.pop("discMiss", None)
+        n.pop("discMissAt", None)
         n.pop("promoEndedAt", None)
         n["promoCheckedAt"] = ts
         return n
     keep = lambda status, **kw: n.update(price=ef_shown_sale(n.get("handle", ""), orig, had, round(orig * (1 - had / 100), 2)),
                                          compare=orig, discPct=had, promoStatus=status, **kw)
+    if had and o.get("promoSrc") == "store page":
+        # this discount is shown by the store only in the browser: its data never carries it, so only the browser
+        # reading can end it. No fresh browser reading → kept; the same reading is counted once.
+        if not fresh_read or n.get("browserUnread") or not n.get("browserAt"):
+            keep("unverified", promoSrc="store page")
+            return n
+        if n.get("browserAt") == o.get("discMissAt"):
+            keep("unverified", promoSrc="store page", discMiss=o.get("discMiss", 0), discMissAt=o.get("discMissAt"))
+            return n
+        miss = o.get("discMiss", 0) + 1
+        if miss < 3:
+            keep("unverified", promoSrc="store page", discMiss=miss, discMissAt=n["browserAt"], promoCheckedAt=ts)
+            return n
+        n.pop("discMiss", None)
+        n.pop("discMissAt", None)
+        n.update(promoStatus="expired", promoEndedAt=ts, promoCheckedAt=ts)
+        return n
     if had and (not fresh_read or n.get("promoStatus") == "unverified"):
         keep("unverified")
         return n
@@ -1044,7 +1086,7 @@ def size_msgs(old, new):
     return [f"{x['s']} {'back in stock' if x['a'] else 'sold out'}" for x in new if x["s"] in o and o[x["s"]] != x["a"]]
 
 
-HEAVY = ("images", "details", "guide", "guideImg", "guideAt", "changes", "verifiedAt", "goneChecks", "promoTag", "promoCheckedAt", "promoLabel")
+HEAVY = ("images", "details", "guide", "guideImg", "guideAt", "changes", "verifiedAt", "goneChecks", "promoTag", "promoCheckedAt", "promoLabel", "browserAt", "browserUnread", "discMissAt")
 
 
 def _dump(path, obj):
