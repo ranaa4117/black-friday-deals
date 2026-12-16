@@ -146,7 +146,7 @@ jobs:
         if: ${{ github.event.inputs.ef_probe == '3' }}
         run: |
           pip install -q playwright==1.48.0
-          python3 tools/ef_render_probe.py
+          EF_CODES=AB05560EOH85,AM17S56E2EA6 python3 tools/ef_render_probe.py
       - name: Mac Duggal diagnostics
         continue-on-error: true
         if: ${{ github.event.inputs.md_probe == '1' }}
