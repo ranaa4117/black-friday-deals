@@ -17,6 +17,10 @@ for href in u.ef_page_links()[:23]:
     promos = re.findall(r'"productPromotions":(\[[^\]]*\])', h)
     prices = sorted(set(re.findall(r'"price":([\d.]+)', h)))
     print("PRODUCT", href.rsplit("/", 1)[-1], "| promos:", promos[:2], "| prices:", prices, "| finals:", re.findall(r'product-price__\w+">([^<]+)<', h)[:4])
+    if not any(x.strip("[]") for x in promos):
+        # no promotion id on this product's page: show where its price / promotion data sits
+        for kw in [r'"pricebook"', r'[Pp]romo\w*', r'-?35\s*%', r'"sales?Price"', r'"listPrice"', r'"price":\{']:
+            print(f"   [no-promo] {kw}: {len(re.findall(kw, h))}"); ctx(h, kw, 3, 220)
     time.sleep(1)
 h = u.fetch(u.EF_SITE + u.ef_page_links()[0], accept="text/html")
 for kw in [r"calloutMsg", r"promotionalPrice", r"promo_outlet", r"35\s*%", r"product-price__(?!final)\w+", r"strikethrough|crossed|list-price"]:
