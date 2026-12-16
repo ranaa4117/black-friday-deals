@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-16T17:26:36Z",
- "sig": "e4ac3a463cadb67e",
+ "generatedAt": "2026-12-16T17:47:56Z",
+ "sig": "4e8e88b1d73d8b0e",
  "rate": 3.75,
  "add": 248,
- "products": 50,
+ "products": 48,
  "images": [
   {
-   "file": "vs-pajamas-12161726-01.jpg",
+   "file": "vs-pajamas-12161747-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161726-02.jpg",
+   "file": "vs-pajamas-12161747-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -64,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161726-03.jpg",
+   "file": "vs-pajamas-12161747-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161726-04.jpg",
+   "file": "vs-pajamas-12161747-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161726-05.jpg",
+   "file": "vs-pajamas-12161747-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -151,7 +151,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161726-06.jpg",
+   "file": "vs-pajamas-12161747-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161726-07.jpg",
+   "file": "vs-pajamas-12161747-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -209,7 +209,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161726-08.jpg",
+   "file": "vs-pajamas-12161747-08.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -227,24 +227,6 @@
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
-     "color": "VS White Dots",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/05/15/01/112507207M58_OF_F.jpg",
-     "usd": 39.99,
-     "usdWas": 79.95,
-     "pct": 50,
-     "now": 398,
-     "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161726-09.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
-    {
-     "h": "vs-5000007337",
-     "title": "SoSoft™ Modal Long Pajama Set",
      "color": "Angel Pink Logo Script",
      "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/10/21/01/112507207OPE_OF_F.jpg",
      "usd": 47.97,
@@ -252,7 +234,14 @@
      "pct": 40,
      "now": 428,
      "was": 548
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12161747-09.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
@@ -263,14 +252,7 @@
      "pct": 40,
      "now": 428,
      "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161726-10.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
@@ -281,7 +263,14 @@
      "pct": 40,
      "now": 428,
      "was": 548
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12161747-10.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
@@ -292,14 +281,7 @@
      "pct": 40,
      "now": 428,
      "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161726-11.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
@@ -310,30 +292,19 @@
      "pct": 40,
      "now": 428,
      "was": 548
-    },
-    {
-     "h": "vs-5000007337",
-     "title": "SoSoft™ Modal Long Pajama Set",
-     "color": "Lipstick Candy Cane Stripes",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/10/26/01/112507207ZBY_OF_F.jpg",
-     "usd": 47.97,
-     "usdWas": 79.95,
-     "pct": 40,
-     "now": 428,
-     "was": 548
     }
    ]
   },
   {
-   "file": "vs-pajamas-12161726-12.jpg",
+   "file": "vs-pajamas-12161747-11.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
-     "color": "Black Dots",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/10/05/00/112507207ZCC_OF_F.jpg",
+     "color": "Lipstick Candy Cane Stripes",
+     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/10/26/01/112507207ZBY_OF_F.jpg",
      "usd": 47.97,
      "usdWas": 79.95,
      "pct": 40,
@@ -354,7 +325,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161726-13.jpg",
+   "file": "vs-pajamas-12161747-12.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -383,7 +354,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161726-14.jpg",
+   "file": "vs-pajamas-12161747-13.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -412,7 +383,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161726-15.jpg",
+   "file": "vs-pajamas-12161747-14.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -441,7 +412,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161726-16.jpg",
+   "file": "vs-pajamas-12161747-15.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -470,7 +441,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161726-17.jpg",
+   "file": "vs-pajamas-12161747-16.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -499,7 +470,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161726-18.jpg",
+   "file": "vs-pajamas-12161747-17.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -528,7 +499,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161726-19.jpg",
+   "file": "vs-pajamas-12161747-18.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -557,7 +528,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161726-20.jpg",
+   "file": "vs-pajamas-12161747-19.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -586,7 +557,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161726-21.jpg",
+   "file": "vs-pajamas-12161747-20.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -615,7 +586,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161726-22.jpg",
+   "file": "vs-pajamas-12161747-21.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -644,7 +615,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161726-23.jpg",
+   "file": "vs-pajamas-12161747-22.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -673,7 +644,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161726-24.jpg",
+   "file": "vs-pajamas-12161747-23.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -702,7 +673,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161726-25.jpg",
+   "file": "vs-pajamas-12161747-24.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
