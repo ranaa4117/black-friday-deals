@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-16T11:56:39Z",
- "sig": "23c2bb649d6148e8",
+ "generatedAt": "2026-12-16T12:27:52Z",
+ "sig": "1620232c58495711",
  "rate": 3.75,
  "add": 248,
- "products": 63,
+ "products": 60,
  "images": [
   {
-   "file": "vs-pajamas-12161156-01.jpg",
+   "file": "vs-pajamas-12161227-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-02.jpg",
+   "file": "vs-pajamas-12161227-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -64,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-03.jpg",
+   "file": "vs-pajamas-12161227-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-04.jpg",
+   "file": "vs-pajamas-12161227-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-05.jpg",
+   "file": "vs-pajamas-12161227-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -151,7 +151,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-06.jpg",
+   "file": "vs-pajamas-12161227-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-07.jpg",
+   "file": "vs-pajamas-12161227-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -209,21 +209,10 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-08.jpg",
+   "file": "vs-pajamas-12161227-08.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
-    {
-     "h": "vs-5000000360",
-     "title": "CozyFlannel™ Cotton Long Pajama Set",
-     "color": "Lipstick Plaid",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/10/05/00/112946857VZ4_OF_F.jpg",
-     "usd": 35,
-     "usdWas": 79.95,
-     "pct": 56,
-     "now": 379,
-     "was": 548
-    },
     {
      "h": "vs-5000000360",
      "title": "CozyFlannel™ Cotton Long Pajama Set",
@@ -234,11 +223,22 @@
      "pct": 56,
      "now": 379,
      "was": 548
+    },
+    {
+     "h": "vs-5000000360",
+     "title": "CozyFlannel™ Cotton Long Pajama Set",
+     "color": "Heather Grey Logos",
+     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/09/28/02/112946877WTB_OF_F.jpg",
+     "usd": 35,
+     "usdWas": 79.95,
+     "pct": 56,
+     "now": 379,
+     "was": 548
     }
    ]
   },
   {
-   "file": "vs-pajamas-12161156-09.jpg",
+   "file": "vs-pajamas-12161227-09.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -267,7 +267,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-10.jpg",
+   "file": "vs-pajamas-12161227-10.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -281,14 +281,7 @@
      "pct": 50,
      "now": 398,
      "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161140-10.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
@@ -303,7 +296,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-11.jpg",
+   "file": "vs-pajamas-12161227-11.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -317,32 +310,7 @@
      "pct": 40,
      "now": 428,
      "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161140-11.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
-    {
-     "h": "vs-5000007337",
-     "title": "SoSoft™ Modal Long Pajama Set",
-     "color": "Heather Pearl Stone",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/11/23/23/112507207LIR_OF_F.jpg",
-     "usd": 47.97,
-     "usdWas": 79.95,
-     "pct": 40,
-     "now": 428,
-     "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161156-12.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
@@ -357,25 +325,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161140-12.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
-    {
-     "h": "vs-5000007337",
-     "title": "SoSoft™ Modal Long Pajama Set",
-     "color": "Canvas/Vintage Tan Leopard",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/06/08/02/112507207LZ4_OF_F.jpg",
-     "usd": 47.97,
-     "usdWas": 79.95,
-     "pct": 40,
-     "now": 428,
-     "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161156-13.jpg",
+   "file": "vs-pajamas-12161227-12.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -389,14 +339,7 @@
      "pct": 50,
      "now": 398,
      "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161140-13.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
@@ -411,7 +354,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-14.jpg",
+   "file": "vs-pajamas-12161227-13.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -425,14 +368,7 @@
      "pct": 40,
      "now": 428,
      "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161140-14.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
@@ -447,7 +383,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-15.jpg",
+   "file": "vs-pajamas-12161227-14.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -461,14 +397,7 @@
      "pct": 40,
      "now": 428,
      "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161140-15.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
@@ -483,7 +412,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-16.jpg",
+   "file": "vs-pajamas-12161227-15.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -497,14 +426,7 @@
      "pct": 40,
      "now": 428,
      "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161140-16.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
@@ -519,7 +441,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-17.jpg",
+   "file": "vs-pajamas-12161227-16.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -533,14 +455,7 @@
      "pct": 40,
      "now": 428,
      "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161140-17.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
@@ -555,7 +470,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-18.jpg",
+   "file": "vs-pajamas-12161227-17.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -569,14 +484,7 @@
      "pct": 40,
      "now": 428,
      "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161140-18.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000007337",
      "title": "SoSoft™ Modal Long Pajama Set",
@@ -591,7 +499,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-19.jpg",
+   "file": "vs-pajamas-12161227-18.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -605,14 +513,7 @@
      "pct": 40,
      "now": 428,
      "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161140-19.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -627,7 +528,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-20.jpg",
+   "file": "vs-pajamas-12161227-19.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -641,14 +542,7 @@
      "pct": 33,
      "now": 473,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161140-20.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -663,7 +557,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-21.jpg",
+   "file": "vs-pajamas-12161227-20.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -677,14 +571,7 @@
      "pct": 40,
      "now": 450,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161140-21.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -699,7 +586,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-22.jpg",
+   "file": "vs-pajamas-12161227-21.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -713,14 +600,7 @@
      "pct": 40,
      "now": 450,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161140-22.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -735,7 +615,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-23.jpg",
+   "file": "vs-pajamas-12161227-22.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -749,14 +629,7 @@
      "pct": 40,
      "now": 450,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161140-23.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -771,7 +644,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-24.jpg",
+   "file": "vs-pajamas-12161227-23.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -785,14 +658,7 @@
      "pct": 40,
      "now": 450,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161140-24.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -807,7 +673,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-25.jpg",
+   "file": "vs-pajamas-12161227-24.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -821,14 +687,7 @@
      "pct": 40,
      "now": 450,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161140-25.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -843,25 +702,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161156-26.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
-    {
-     "h": "vs-5000000279",
-     "title": "Signature Satin Long Pajama Set",
-     "color": "Yacht Blue",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/02/17/01/1127044541K3_OF_F.jpg",
-     "usd": 54.99,
-     "usdWas": 89.95,
-     "pct": 39,
-     "now": 454,
-     "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161140-26.jpg",
+   "file": "vs-pajamas-12161227-25.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -875,14 +716,7 @@
      "pct": 40,
      "now": 450,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161156-27.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -897,7 +731,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161140-27.jpg",
+   "file": "vs-pajamas-12161227-26.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -911,14 +745,7 @@
      "pct": 40,
      "now": 450,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161156-28.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -933,7 +760,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161140-28.jpg",
+   "file": "vs-pajamas-12161227-27.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -947,14 +774,7 @@
      "pct": 40,
      "now": 450,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161156-29.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -969,7 +789,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161140-29.jpg",
+   "file": "vs-pajamas-12161227-28.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -983,14 +803,7 @@
      "pct": 40,
      "now": 450,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161156-30.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -1005,7 +818,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161140-30.jpg",
+   "file": "vs-pajamas-12161227-29.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -1019,14 +832,7 @@
      "pct": 40,
      "now": 450,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161156-31.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
@@ -1041,7 +847,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12161140-31.jpg",
+   "file": "vs-pajamas-12161227-30.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -1055,14 +861,7 @@
      "pct": 40,
      "now": 450,
      "was": 585
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12161156-32.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
