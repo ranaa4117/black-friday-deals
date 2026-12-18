@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-18T19:22:14Z",
- "sig": "b6faec3f28624993",
+ "generatedAt": "2026-12-18T19:51:42Z",
+ "sig": "2c8084e1db6843d8",
  "rate": 3.75,
  "add": 248,
  "products": 14,
  "images": [
   {
-   "file": "vs-pajamas-12181922-01.jpg",
+   "file": "vs-pajamas-12181951-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,10 +35,21 @@
    ]
   },
   {
-   "file": "vs-pajamas-12181922-02.jpg",
+   "file": "vs-pajamas-12181951-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
+    {
+     "h": "vs-5000000360",
+     "title": "CozyFlannel™ Cotton Long Pajama Set",
+     "color": "Lipstick Dots",
+     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/10/21/01/112534027ZCG_OF_F.jpg",
+     "usd": 45,
+     "usdWas": 79.95,
+     "pct": 44,
+     "now": 417,
+     "was": 548
+    },
     {
      "h": "vs-5000000360",
      "title": "CozyFlannel™ Cotton Long Pajama Set",
@@ -49,7 +60,14 @@
      "pct": 44,
      "now": 417,
      "was": 548
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12181951-03.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000000360",
      "title": "CozyFlannel™ Cotton Long Pajama Set",
@@ -60,14 +78,7 @@
      "pct": 44,
      "now": 417,
      "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12181922-03.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000360",
      "title": "CozyFlannel™ Cotton Long Pajama Set",
@@ -78,22 +89,11 @@
      "pct": 44,
      "now": 417,
      "was": 548
-    },
-    {
-     "h": "vs-5000000360",
-     "title": "CozyFlannel™ Cotton Long Pajama Set",
-     "color": "Kiss Kiss Red Cheerful Plaid",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/11/08/23/112744597ZET_OF_F.jpg",
-     "usd": 45,
-     "usdWas": 79.95,
-     "pct": 44,
-     "now": 417,
-     "was": 548
     }
    ]
   },
   {
-   "file": "vs-pajamas-12181922-04.jpg",
+   "file": "vs-pajamas-12181951-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,10 +122,21 @@
    ]
   },
   {
-   "file": "vs-pajamas-12181922-05.jpg",
+   "file": "vs-pajamas-12181951-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
+    {
+     "h": "vs-5000000360",
+     "title": "CozyFlannel™ Cotton Long Pajama Set",
+     "color": "Lipstick Plaid",
+     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/10/05/00/112946857VZ4_OF_F.jpg",
+     "usd": 45,
+     "usdWas": 79.95,
+     "pct": 44,
+     "now": 417,
+     "was": 548
+    },
     {
      "h": "vs-5000000360",
      "title": "CozyFlannel™ Cotton Long Pajama Set",
@@ -136,22 +147,11 @@
      "pct": 44,
      "now": 417,
      "was": 548
-    },
-    {
-     "h": "vs-5000007337",
-     "title": "SoSoft™ Modal Long Pajama Set",
-     "color": "Angel Pink",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/25/04/11/02/112507202HMN_OF_F.jpg",
-     "usd": 39.99,
-     "usdWas": 79.95,
-     "pct": 50,
-     "now": 398,
-     "was": 548
     }
    ]
   },
   {
-   "file": "vs-pajamas-12181922-06.jpg",
+   "file": "vs-pajamas-12181951-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12181922-07.jpg",
+   "file": "vs-pajamas-12181951-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
