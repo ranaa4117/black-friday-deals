@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-18T11:47:25Z",
- "sig": "0589833e3159dce8",
+ "generatedAt": "2026-12-18T12:25:06Z",
+ "sig": "3ac5d94fe85045c8",
  "rate": 3.75,
  "add": 248,
- "products": 22,
+ "products": 21,
  "images": [
   {
-   "file": "vs-pajamas-12181147-01.jpg",
+   "file": "vs-pajamas-12181224-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -35,7 +35,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12181147-02.jpg",
+   "file": "vs-pajamas-12181224-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -64,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12181147-03.jpg",
+   "file": "vs-pajamas-12181224-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12181147-04.jpg",
+   "file": "vs-pajamas-12181224-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12181147-05.jpg",
+   "file": "vs-pajamas-12181224-05.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -151,7 +151,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12181147-06.jpg",
+   "file": "vs-pajamas-12181224-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12181147-07.jpg",
+   "file": "vs-pajamas-12181224-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -209,7 +209,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12181147-08.jpg",
+   "file": "vs-pajamas-12181224-08.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -238,7 +238,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12181147-09.jpg",
+   "file": "vs-pajamas-12181224-09.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -267,7 +267,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12181147-10.jpg",
+   "file": "vs-pajamas-12181224-10.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -296,21 +296,10 @@
    ]
   },
   {
-   "file": "vs-pajamas-12181147-11.jpg",
+   "file": "vs-pajamas-12181224-11.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
-    {
-     "h": "vs-5000000279",
-     "title": "Signature Satin Long Pajama Set",
-     "color": "Shine Red Lacquer",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/06/08/02/112716046H0A_OF_F.jpg",
-     "usd": 59.99,
-     "usdWas": 99.95,
-     "pct": 40,
-     "now": 473,
-     "was": 623
-    },
     {
      "h": "vs-5000000279",
      "title": "Signature Satin Long Pajama Set",
