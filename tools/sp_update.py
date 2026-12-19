@@ -329,10 +329,11 @@ def fetch_md_promos(tries=6):
     Read fresh (cache-busted) from two official pages that must agree. Returns [] only when both pages were read
     and show no label; raises when they can't be read or disagree — that is "unverified", never "expired".
     Labels that say "Price as marked" are not an extra discount.
-    The store's pages sometimes leave a live label out of one request and show it on the next, so one empty read is
-    not enough: a label counts as shown when both pages agree on it in any attempt of this check, and [] is returned
-    only when at least 3 attempts were read, both pages agreed on "no label" and no page showed a label at all."""
-    last, empty, seen, log = None, 0, False, []
+    The store's pages leave a live label out of some requests at random (seen 19 Dec: the same page shows
+    "Extra15" on one request and nothing on the next, seconds apart), so each page is read several times and a page
+    "shows" a label when any of its reads shows it. The two pages must then agree on the labels they show. [] only
+    when every page was read at least 5 times and no read showed any label."""
+    seen_a, seen_b, reads_a, reads_b, log = {}, {}, 0, 0, []
     for i in range(tries):
         bust = "%d%d" % (time.time(), i)
         a = _md_labels(fetch(f"{MD_STORE}/?_rc={bust}", accept="text/html"))
@@ -340,20 +341,24 @@ def fetch_md_promos(tries=6):
         b = _md_labels(fetch(f"{MD_STORE}/collections/{MD_MAXI}?_rc={bust}", accept="text/html"))
         log.append("%s/%s" % ("-" if a is None else ",".join(x["tag"] for x in a) or "none",
                               "-" if b is None else ",".join(x["tag"] for x in b) or "none"))
-        if a is not None and b is not None and sorted(map(str, a)) == sorted(map(str, b)):
-            if a:
-                print("md promo reads:", log)
-                return a
-            empty += 1
-        seen = seen or bool(a) or bool(b)
-        last = (a, b)
-        if empty >= 3 and not seen:
-            break
+        if a is not None:
+            reads_a += 1
+            for x in a:
+                seen_a.setdefault(x["tag"], x)
+        if b is not None:
+            reads_b += 1
+            for x in b:
+                seen_b.setdefault(x["tag"], x)
+        if seen_a and sorted(seen_a) == sorted(seen_b) and \
+                all(seen_a[t]["pct"] == seen_b[t]["pct"] for t in seen_a):
+            print("md promo reads:", log)
+            return [seen_a[t] for t in seen_a]
+        if reads_a >= 5 and reads_b >= 5 and not seen_a and not seen_b:
+            print("md promo reads:", log)
+            return []
         time.sleep(3)
     print("md promo reads:", log)
-    if empty >= 3 and not seen:
-        return []
-    raise RuntimeError(f"promotion labels unreadable or inconsistent: {log} last={last}")
+    raise RuntimeError(f"promotion labels unreadable or inconsistent: {log}")
 
 
 def fetch_md_promo():
