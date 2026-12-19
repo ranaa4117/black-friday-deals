@@ -1,26 +1,15 @@
 {
- "generatedAt": "2026-12-19T17:52:10Z",
- "sig": "0e93e6cd764c9c75",
+ "generatedAt": "2026-12-19T18:27:46Z",
+ "sig": "d4afd619eb75bf98",
  "rate": 3.75,
  "add": 248,
- "products": 17,
+ "products": 15,
  "images": [
   {
-   "file": "vs-pajamas-12191752-01.jpg",
+   "file": "vs-pajamas-12191827-01.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
-    {
-     "h": "vs-5000000360",
-     "title": "CozyFlannel™ Cotton Long Pajama Set",
-     "color": "Pink Penguins",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/10/26/01/112534027WAF_OF_F.jpg",
-     "usd": 45,
-     "usdWas": 79.95,
-     "pct": 44,
-     "now": 417,
-     "was": 548
-    },
     {
      "h": "vs-5000000360",
      "title": "CozyFlannel™ Cotton Long Pajama Set",
@@ -31,14 +20,7 @@
      "pct": 44,
      "now": 417,
      "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12191752-02.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000360",
      "title": "CozyFlannel™ Cotton Long Pajama Set",
@@ -49,22 +31,11 @@
      "pct": 44,
      "now": 417,
      "was": 548
-    },
-    {
-     "h": "vs-5000000360",
-     "title": "CozyFlannel™ Cotton Long Pajama Set",
-     "color": "Green Dots",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/10/21/01/112534027ZCI_OF_F.jpg",
-     "usd": 45,
-     "usdWas": 79.95,
-     "pct": 44,
-     "now": 417,
-     "was": 548
     }
    ]
   },
   {
-   "file": "vs-pajamas-12191752-03.jpg",
+   "file": "vs-pajamas-12191827-02.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -93,7 +64,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12191752-04.jpg",
+   "file": "vs-pajamas-12191827-03.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -111,8 +82,8 @@
     {
      "h": "vs-5000000360",
      "title": "CozyFlannel™ Cotton Long Pajama Set",
-     "color": "Black & White Dots",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/08/28/01/112912127SZL_OF_F.jpg",
+     "color": "Velvet Pine Tartan",
+     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/11/13/04/112744597ZCK_OF_F.jpg",
      "usd": 45,
      "usdWas": 79.95,
      "pct": 44,
@@ -122,10 +93,21 @@
    ]
   },
   {
-   "file": "vs-pajamas-12191752-05.jpg",
+   "file": "vs-pajamas-12191827-04.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
+    {
+     "h": "vs-5000000360",
+     "title": "CozyFlannel™ Cotton Long Pajama Set",
+     "color": "Black & White Dots",
+     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/08/28/01/112912127SZL_OF_F.jpg",
+     "usd": 45,
+     "usdWas": 79.95,
+     "pct": 44,
+     "now": 417,
+     "was": 548
+    },
     {
      "h": "vs-5000000360",
      "title": "CozyFlannel™ Cotton Long Pajama Set",
@@ -136,7 +118,14 @@
      "pct": 44,
      "now": 417,
      "was": 548
-    },
+    }
+   ]
+  },
+  {
+   "file": "vs-pajamas-12191827-05.jpg",
+   "w": 1080,
+   "h": 1920,
+   "items": [
     {
      "h": "vs-5000000360",
      "title": "CozyFlannel™ Cotton Long Pajama Set",
@@ -147,14 +136,7 @@
      "pct": 44,
      "now": 417,
      "was": 548
-    }
-   ]
-  },
-  {
-   "file": "vs-pajamas-12191752-06.jpg",
-   "w": 1080,
-   "h": 1920,
-   "items": [
+    },
     {
      "h": "vs-5000000360",
      "title": "CozyFlannel™ Cotton Long Pajama Set",
@@ -165,22 +147,11 @@
      "pct": 44,
      "now": 417,
      "was": 548
-    },
-    {
-     "h": "vs-5000000360",
-     "title": "CozyFlannel™ Cotton Long Pajama Set",
-     "color": "Heather Grey Logos",
-     "image": "https://www.victoriassecret.com/p/760x1013/png/zz/26/09/28/02/112946877WTB_OF_F.jpg",
-     "usd": 45,
-     "usdWas": 79.95,
-     "pct": 44,
-     "now": 417,
-     "was": 548
     }
    ]
   },
   {
-   "file": "vs-pajamas-12191752-07.jpg",
+   "file": "vs-pajamas-12191827-06.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -209,7 +180,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12191752-08.jpg",
+   "file": "vs-pajamas-12191827-07.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
@@ -238,7 +209,7 @@
    ]
   },
   {
-   "file": "vs-pajamas-12191752-09.jpg",
+   "file": "vs-pajamas-12191827-08.jpg",
    "w": 1080,
    "h": 1920,
    "items": [
