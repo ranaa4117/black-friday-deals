@@ -323,23 +323,37 @@ def _md_labels(html_text):
     return out
 
 
-def fetch_md_promos(tries=3):
+def fetch_md_promos(tries=6):
     """Mac Duggal's own product-label promotions (window.cardHighlights, the data the official product pages use to
     show labels such as "Extra 25% Off"): which product tag gets which extra % off, for the main (core) market.
     Read fresh (cache-busted) from two official pages that must agree. Returns [] only when both pages were read
     and show no label; raises when they can't be read or disagree — that is "unverified", never "expired".
-    Labels that say "Price as marked" are not an extra discount."""
-    last = None
+    Labels that say "Price as marked" are not an extra discount.
+    The store's pages sometimes leave a live label out of one request and show it on the next, so one empty read is
+    not enough: a label counts as shown when both pages agree on it in any attempt of this check, and [] is returned
+    only when at least 3 attempts were read, both pages agreed on "no label" and no page showed a label at all."""
+    last, empty, seen, log = None, 0, False, []
     for i in range(tries):
         bust = "%d%d" % (time.time(), i)
         a = _md_labels(fetch(f"{MD_STORE}/?_rc={bust}", accept="text/html"))
         time.sleep(1)
         b = _md_labels(fetch(f"{MD_STORE}/collections/{MD_MAXI}?_rc={bust}", accept="text/html"))
+        log.append("%s/%s" % ("-" if a is None else ",".join(x["tag"] for x in a) or "none",
+                              "-" if b is None else ",".join(x["tag"] for x in b) or "none"))
         if a is not None and b is not None and sorted(map(str, a)) == sorted(map(str, b)):
-            return a
+            if a:
+                print("md promo reads:", log)
+                return a
+            empty += 1
+        seen = seen or bool(a) or bool(b)
         last = (a, b)
+        if empty >= 3 and not seen:
+            break
         time.sleep(3)
-    raise RuntimeError(f"promotion labels unreadable or inconsistent: {last}")
+    print("md promo reads:", log)
+    if empty >= 3 and not seen:
+        return []
+    raise RuntimeError(f"promotion labels unreadable or inconsistent: {log} last={last}")
 
 
 def fetch_md_promo():
